@@ -69,8 +69,21 @@ export const CubeFaces = component$(() => {
  * name and holds ".ca". `height` is the height of the lettering's line; `mark` gives the four
  * blocks alone.
  */
-export const Logo = component$<{ height?: number; class?: string; mark?: boolean }>(
-  ({ height = 32, mark, ...props }) => {
+export const Logo = component$<{ height?: number; class?: string; mark?: boolean; variant?: 'blocks' | 'pairs' }>(
+  ({ height = 32, mark, variant = 'blocks', ...props }) => {
+    // A second drawing of the same idea: the name itself is cut into the four blocks, two
+    // letters to a colour, with the red block again holding ".ca".
+    if (variant === 'pairs') {
+      return (
+        <span class={cn('wd-logo wd-logo--pairs', props.class)} role="img" aria-label="webdev.ca" style={{ fontSize: `${Math.round(height * 0.6)}px` }}>
+          {(mark ? ['w', 'd', '', 'ca'] : ['we', 'bd', 'ev', '.ca']).map((pair, n) => (
+            <span key={n} class={`wd-logo__pair is-${n}`} aria-hidden="true">
+              <span>{pair}</span>
+            </span>
+          ))}
+        </span>
+      );
+    }
     // The four palette blocks, as on the design card: blue, teal and yellow lead the name,
     // and the red one closes it, carrying ".ca".
     const size = Math.round(height * 0.66);

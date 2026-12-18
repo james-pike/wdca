@@ -3789,20 +3789,20 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 @keyframes wd-slice-cut { 0% { stroke-dashoffset: 1; opacity: 1; } 28% { stroke-dashoffset: 0; opacity: 1; } 44%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes wd-slice-reveal { 0%, 84% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .from-0 .wd-body--hex.is-on :is(.wd-slice, .wd-slice__cut, .wd-layer) { animation-duration: 1.8s; }
-  .from-0 .wd-body--hex.is-on > g > .wd-face { animation-duration: 1.8s; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.t { animation: wd-morph-0t 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.l { animation: wd-morph-0l 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.f { animation: wd-morph-0f 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.r { animation: wd-morph-0r 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.t { animation: wd-morph-1t 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.l { animation: wd-morph-1l 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.f { animation: wd-morph-1f 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.r { animation: wd-morph-1r 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.t { animation: wd-morph-2t 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.l { animation: wd-morph-2l 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.f { animation: wd-morph-2f 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.r { animation: wd-morph-2r 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .from-0 .wd-body--hex.is-on :is(.wd-slice, .wd-slice__cut, .wd-layer) { animation-duration: 0.85s; }
+  .from-0 .wd-body--hex.is-on > g > .wd-face { animation-duration: 0.85s; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.t { animation: wd-morph-0t 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.l { animation: wd-morph-0l 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.f { animation: wd-morph-0f 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 path.r { animation: wd-morph-0r 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.t { animation: wd-morph-1t 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.l { animation: wd-morph-1l 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.f { animation: wd-morph-1f 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 path.r { animation: wd-morph-1r 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.t { animation: wd-morph-2t 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.l { animation: wd-morph-2l 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.f { animation: wd-morph-2f 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-2 path.r { animation: wd-morph-2r 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
 }
 
 /* ===== the cuts are drawn on the Design cube itself, with its faces still
@@ -3810,8 +3810,8 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 @keyframes wd-cube-linger { 0%, 29% { opacity: 1; visibility: visible; } 34%, 100% { opacity: 0; visibility: hidden; } }
 @keyframes wd-slab-in { 0%, 28% { opacity: 0; } 33%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  .wd-hero-cube.from-0.is-r1 .wd-body--cube { animation: wd-cube-linger 1.8s linear both !important; transition: none !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab { animation: wd-slab-in 1.8s linear both !important; }
+  .wd-hero-cube.from-0.is-r1 .wd-body--cube { animation: wd-cube-linger 0.85s linear both !important; transition: none !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab { animation: wd-slab-in 0.85s linear both !important; }
 }
 
 
@@ -3829,11 +3829,11 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-slice__cut--l { transform: var(--pl, none); }
 .wd-slice__cut--r { transform: var(--pr, none); }
 @media (prefers-reduced-motion: no-preference) {
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-t { animation: wd-pose-t 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-l { animation: wd-pose-l 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-r { animation: wd-pose-r 1.8s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__cut--l { animation: wd-cut-l 1.8s ease both; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__cut--r { animation: wd-cut-r 1.8s ease both; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-t { animation: wd-pose-t 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-l { animation: wd-pose-l 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab .wd-slice__pose.is-r { animation: wd-pose-r 0.85s cubic-bezier(0.4, 0, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__cut--l { animation: wd-cut-l 0.85s ease both; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__cut--r { animation: wd-cut-r 0.85s ease both; }
 }
 
 /* Design to Development is its own hand-over: the whole solid does not also "settle" */
@@ -3985,8 +3985,8 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 @keyframes wd-slab-part-0 { 0%, 36% { transform: none; } 60%, 100% { transform: translateY(1.25px); } }
 @keyframes wd-slab-part-1 { 0%, 36% { transform: none; } 60%, 100% { transform: translateY(-1.25px); } }
 @media (prefers-reduced-motion: no-preference) {
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 { animation: wd-slab-in 1.8s linear both, wd-slab-part-0 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) both !important; }
-  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 { animation: wd-slab-in 1.8s linear both, wd-slab-part-1 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-0 { animation: wd-slab-in 0.85s linear both, wd-slab-part-0 0.85s cubic-bezier(0.3, 0.7, 0.2, 1) both !important; }
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice .wd-slice__slab.is-1 { animation: wd-slab-in 0.85s linear both, wd-slab-part-1 0.85s cubic-bezier(0.3, 0.7, 0.2, 1) both !important; }
 }
 .dark .wd-hero-cube .wd-body--hex .wd-body__faces .o.l { fill: url(#wdd-cl2); }
 .dark .wd-hero-cube .wd-body--hex .wd-body__faces .o.r { fill: url(#wdd-cr2); }
@@ -5021,3 +5021,1332 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 /* nothing behind a symbol shows through it */
 .dark .wd-hero-cube .wd-body--cube .wd-body__faces .wd-body__back { fill: #070b22 !important; stroke: #070b22 !important; stroke-width: 0.3 !important; opacity: 1 !important; }
 .wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: #080d2a !important; }
+
+/* =============== logo, second drawing: two letters of the name in each colour */
+.wd-logo--pairs { display: inline-flex; align-items: stretch; gap: 0.1em; line-height: 1; font-family: var(--brand-font); }
+.wd-logo__pair { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.55em; padding: 0 0.22em; transform: skewX(-12deg); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.wd-logo__pair > span { display: block; transform: skewX(12deg); font-weight: 700; letter-spacing: -0.02em; }
+.wd-logo__pair.is-0 { background: linear-gradient(180deg, #4a7dff, #2450d8); color: #fff; }
+.wd-logo__pair.is-1 { background: linear-gradient(180deg, #4fdccf, #1fa99d); color: #06122e; }
+.wd-logo__pair.is-2 { background: linear-gradient(180deg, #f5c75a, #d99a1c); color: #06122e; }
+.wd-logo__pair.is-3 { background: linear-gradient(180deg, #ea4753, #b9222f); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  a:hover > .wd-logo--pairs .wd-logo__pair { transform: skewX(-12deg) translateY(-0.1em); }
+  a:hover > .wd-logo--pairs .wd-logo__pair.is-1 { transition-delay: 0.04s; }
+  a:hover > .wd-logo--pairs .wd-logo__pair.is-2 { transition-delay: 0.08s; }
+  a:hover > .wd-logo--pairs .wd-logo__pair.is-3 { transition-delay: 0.12s; }
+}
+
+/* logo, refined: blocks and the .ca tile share one height matched to the
+   lettering, tighter spacing, and .ca set at the same size as the name */
+.wd-logo--blocks { gap: 0.34em; }
+.wd-logo__swatches { gap: 0.11em; }
+.wd-logo__swatches i { width: 0.4em; height: 0.96em; }
+.wd-logo__word { font-weight: 700; letter-spacing: -0.025em; font-size: 1.08em; }
+.wd-logo__ca { height: 0.96em; padding: 0 0.26em 0 0.2em; margin-left: -0.2em; }
+.wd-logo__ca > span { font-size: 0.86em; letter-spacing: -0.02em; }
+.wd-logo__swatches .is-web { background: linear-gradient(180deg, #4f82ff, #2a57e0); }
+
+/* phones: the "webdev.ca is a design studio for the web." line stays on one line */
+@media (max-width: 639px) {
+  .wd-hero .wd-hero__sub { font-size: 1rem; }
+  .wd-hero .wd-hero__sub strong { white-space: nowrap; font-size: min(1.3rem, 4.1vw); }
+}
+
+/* stack: four larger technologies a wall */
+.wd-hero-cube .wd-stack__label { font-size: 2.45px; }
+
+.wd-hero-cube .wd-stack__label { font-size: 2.2px; }
+/* phones: the subtitle is the one bold line only */
+.wd-hero .wd-hero__sub2 { display: none; }
+@media (min-width: 640px) and (max-width: 1023px) { .wd-hero .wd-hero__sub strong { white-space: nowrap; } }
+
+/* ===== Marketing: four towers on the cube's footprint */
+.wd-hero-cube .wd-body--stairs .wd-slab__name { font-size: 2.5px; }
+.wd-hero-cube .wd-body--stairs .wd-tw__title { font-size: 3.5px; }
+.wd-tw__cap { fill-opacity: 0.42; }
+.wd-tw__cap.is-0 { fill: var(--web); } .wd-tw__cap.is-1 { fill: var(--go); } .wd-tw__cap.is-2 { fill: var(--zap); } .wd-tw__cap.is-3 { fill: var(--ca); }
+@media (min-width: 1280px) { .wd-hero-cube .wd-body.wd-body--stairs { transform: translate(2px, -2.2px) !important; } }
+
+/* ===== turn keyframes for the hero cube, stack and grids at the current viewing angle (13.5 / 54) */
+@keyframes wd-turn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  12.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  18.75% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  25.00% { transform: matrix(0.9981, 0.0192, -0.1945, 0.9981, 4.7601, -0.9136); }
+  31.25% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  37.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  43.75% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  62.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  68.75% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  75.00% { transform: matrix(0.9981, -0.0192, 0.1945, 0.9981, -4.5736, 1.0031); }
+  81.25% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  87.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  93.75% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  12.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  18.75% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  25.00% { transform: matrix(0.9371, 0.0186, 0.0000, 1.0000, 0.5206, -0.9542); }
+  31.25% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  37.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  43.75% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  62.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  68.75% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  75.00% { transform: matrix(1.0592, -0.0198, 0.0000, 1.0000, -0.3341, 0.9624); }
+  81.25% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  87.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  93.75% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  12.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  18.75% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  25.00% { transform: matrix(1.0592, 0.0198, 0.0000, 1.0000, -5.5843, -1.0128); }
+  31.25% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  37.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  43.75% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  62.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  68.75% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  75.00% { transform: matrix(0.9371, -0.0186, -0.0000, 1.0000, 5.7708, 0.9039); }
+  81.25% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  87.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  93.75% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+
+/* Marketing towers: turn keyframes */
+@keyframes wd-tw-t0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3070, -0.6878); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.7291, -1.1978); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.3861, -1.5008); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 16.6761, -1.6000); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.3861, -1.5008); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.7291, -1.1978); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3070, -0.6878); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.1977, 0.7796); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.3561, 1.5111); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.7497, 2.0353); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -15.9307, 2.2261); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.7497, 2.0353); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.3561, 1.5111); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.1977, 0.7796); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t2 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.6467, -0.6779); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 14.2025, -1.1642); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.6149, -1.4436); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 20.1697, -1.5329); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.6149, -1.4436); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 14.2025, -1.1642); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.6467, -0.6779); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.5375, 0.7894); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.8296, 1.5446); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.9785, 2.0926); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -19.4243, 2.2932); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.9785, 2.0926); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.8296, 1.5446); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.5375, 0.7894); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t3 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 23.6633, -1.4658); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -22.9179, 2.3603); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-l0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 2.3915, -0.7165); }
+  12.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 4.5006, -1.2959); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 5.9499, -1.6682); }
+  25.00% { transform: matrix(0.8707, 0.0359, -0.0000, 1.0000, 6.4662, -1.7961); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 5.9499, -1.6682); }
+  37.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 4.5006, -1.2959); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 2.3915, -0.7165); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -2.2822, 0.7508); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -4.1276, 1.4130); }
+  68.75% { transform: matrix(1.1063, -0.0374, -0.0000, 1.0000, -5.3135, 1.8680); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -5.7208, 2.0301); }
+  81.25% { transform: matrix(1.1063, -0.0374, -0.0000, 1.0000, -5.3135, 1.8680); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -4.1276, 1.4130); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -2.2822, 0.7508); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-l1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-r0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2822, -0.7508); }
+  12.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -4.1276, -1.4130); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.3135, -1.8680); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -5.7208, -2.0301); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.3135, -1.8680); }
+  37.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -4.1276, -1.4130); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2822, -0.7508); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 2.3915, 0.7165); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.5006, 1.2959); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 5.9499, 1.6682); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 6.4662, 1.7961); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 5.9499, 1.6682); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.5006, 1.2959); }
+  93.75% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 2.3915, 0.7165); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-r1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--stairs.is-on .wd-tw--t0 { animation: wd-tw-t0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t1 { animation: wd-tw-t1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t2 { animation: wd-tw-t2 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t3 { animation: wd-tw-t3 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--l0 { animation: wd-tw-l0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--l1 { animation: wd-tw-l1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--r0 { animation: wd-tw-r0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--r1 { animation: wd-tw-r1 16s steps(12) infinite; }
+}
+
+/* cube → stack: the slice runs in half the time */
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-cube.from-0.is-r1 .wd-body--cube,
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice,
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-slice *,
+  .wd-hero-cube.from-0 .wd-body--hex.is-on .wd-layer,
+  .wd-hero-cube.from-0 .wd-body--hex.is-on > g > .wd-face { animation-duration: 0.85s !important; }
+}
+
+/* ===== turn keyframes for the hero cube, stack and grids at the current viewing angle (13.5 / 54) */
+@keyframes wd-turn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  12.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  18.75% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  25.00% { transform: matrix(0.9981, 0.0192, -0.1945, 0.9981, 4.7601, -0.9136); }
+  31.25% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  37.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  43.75% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  62.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  68.75% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  75.00% { transform: matrix(0.9981, -0.0192, 0.1945, 0.9981, -4.5736, 1.0031); }
+  81.25% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  87.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  93.75% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  12.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  18.75% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  25.00% { transform: matrix(0.9371, 0.0186, 0.0000, 1.0000, 0.5206, -0.9542); }
+  31.25% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  37.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  43.75% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  62.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  68.75% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  75.00% { transform: matrix(1.0592, -0.0198, 0.0000, 1.0000, -0.3341, 0.9624); }
+  81.25% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  87.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  93.75% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  12.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  18.75% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  25.00% { transform: matrix(1.0592, 0.0198, 0.0000, 1.0000, -5.5843, -1.0128); }
+  31.25% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  37.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  43.75% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  62.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  68.75% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  75.00% { transform: matrix(0.9371, -0.0186, -0.0000, 1.0000, 5.7708, 0.9039); }
+  81.25% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  87.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  93.75% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+
+/* Marketing towers: each grows and settles in a loop */
+@keyframes wd-tw-c0 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -7.875px); } }
+@keyframes wd-tw-w0l { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, -0.0458, 0.0000, 1.1458, 0.0000, -9.0858); } }
+@keyframes wd-tw-w0r { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, 0.0458, 0.0000, 1.1458, 0.0000, -13.6642); } }
+@keyframes wd-tw-c1 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -5.175px); } }
+@keyframes wd-tw-w1l { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, -0.0451, 0.0000, 1.1437, 0.0000, -10.8966); } }
+@keyframes wd-tw-w1r { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, 0.0451, 0.0000, 1.1438, 0.0000, -13.4690); } }
+@keyframes wd-tw-c2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -4.050px); } }
+@keyframes wd-tw-w2l { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, -0.0471, 0.0000, 1.1500, 0.0000, -9.3453); } }
+@keyframes wd-tw-w2r { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, 0.0471, 0.0000, 1.1500, 0.0000, -16.0797); } }
+@keyframes wd-tw-c3 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -2.475px); } }
+@keyframes wd-tw-w3l { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, -0.0432, 0.0000, 1.1375, 0.0000, -10.4228); } }
+@keyframes wd-tw-w3r { 0%, 100% { transform: matrix(1, 0, 0, 1, 0, 0); } 50% { transform: matrix(1.0000, 0.0432, 0.0000, 1.1375, 0.0000, -14.7397); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--stairs.is-on .wd-tw--c0 { animation: wd-tw-c0 7s ease-in-out -7s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w0l { animation: wd-tw-w0l 7s ease-in-out -7s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w0r { animation: wd-tw-w0r 7s ease-in-out -7s infinite; }
+  .wd-body--stairs.is-on .wd-tw--c1 { animation: wd-tw-c1 7s ease-in-out -6.55s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w1l { animation: wd-tw-w1l 7s ease-in-out -6.55s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w1r { animation: wd-tw-w1r 7s ease-in-out -6.55s infinite; }
+  .wd-body--stairs.is-on .wd-tw--c2 { animation: wd-tw-c2 7s ease-in-out -6.1s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w2l { animation: wd-tw-w2l 7s ease-in-out -6.1s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w2r { animation: wd-tw-w2r 7s ease-in-out -6.1s infinite; }
+  .wd-body--stairs.is-on .wd-tw--c3 { animation: wd-tw-c3 7s ease-in-out -5.65s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w3l { animation: wd-tw-w3l 7s ease-in-out -5.65s infinite; }
+  .wd-body--stairs.is-on .wd-tw--w3r { animation: wd-tw-w3r 7s ease-in-out -5.65s infinite; }
+}
+
+/* ===== turn keyframes for the hero cube, stack and grids at the current viewing angle (13.5 / 54) */
+@keyframes wd-turn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  12.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  18.75% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  25.00% { transform: matrix(0.9981, 0.0192, -0.1945, 0.9981, 4.7601, -0.9136); }
+  31.25% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  37.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  43.75% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  62.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  68.75% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  75.00% { transform: matrix(0.9981, -0.0192, 0.1945, 0.9981, -4.5736, 1.0031); }
+  81.25% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  87.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  93.75% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  12.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  18.75% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  25.00% { transform: matrix(0.9371, 0.0186, 0.0000, 1.0000, 0.5206, -0.9542); }
+  31.25% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  37.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  43.75% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  62.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  68.75% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  75.00% { transform: matrix(1.0592, -0.0198, 0.0000, 1.0000, -0.3341, 0.9624); }
+  81.25% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  87.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  93.75% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  12.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  18.75% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  25.00% { transform: matrix(1.0592, 0.0198, 0.0000, 1.0000, -5.5843, -1.0128); }
+  31.25% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  37.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  43.75% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  62.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  68.75% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  75.00% { transform: matrix(0.9371, -0.0186, -0.0000, 1.0000, 5.7708, 0.9039); }
+  81.25% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  87.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  93.75% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+
+/* Marketing towers: turn keyframes */
+@keyframes wd-tw-t0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3070, -0.6878); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.7291, -1.1978); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.3861, -1.5008); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 16.6761, -1.6000); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.3861, -1.5008); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.7291, -1.1978); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3070, -0.6878); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.1977, 0.7796); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.3561, 1.5111); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.7497, 2.0353); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -15.9307, 2.2261); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.7497, 2.0353); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.3561, 1.5111); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.1977, 0.7796); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t2 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.6467, -0.6779); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 14.2025, -1.1642); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.6149, -1.4436); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 20.1697, -1.5329); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.6149, -1.4436); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 14.2025, -1.1642); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.6467, -0.6779); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.5375, 0.7894); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.8296, 1.5446); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.9785, 2.0926); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -19.4243, 2.2932); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.9785, 2.0926); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.8296, 1.5446); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.5375, 0.7894); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-t3 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 23.6633, -1.4658); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -22.9179, 2.3603); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-l0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 2.3915, -0.7165); }
+  12.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 4.5006, -1.2959); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 5.9499, -1.6682); }
+  25.00% { transform: matrix(0.8707, 0.0359, -0.0000, 1.0000, 6.4662, -1.7961); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 5.9499, -1.6682); }
+  37.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 4.5006, -1.2959); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 2.3915, -0.7165); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -2.2822, 0.7508); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -4.1276, 1.4130); }
+  68.75% { transform: matrix(1.1063, -0.0374, -0.0000, 1.0000, -5.3135, 1.8680); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -5.7208, 2.0301); }
+  81.25% { transform: matrix(1.1063, -0.0374, -0.0000, 1.0000, -5.3135, 1.8680); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -4.1276, 1.4130); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -2.2822, 0.7508); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-l1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-r0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2822, -0.7508); }
+  12.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -4.1276, -1.4130); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.3135, -1.8680); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -5.7208, -2.0301); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.3135, -1.8680); }
+  37.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -4.1276, -1.4130); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2822, -0.7508); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 2.3915, 0.7165); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.5006, 1.2959); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 5.9499, 1.6682); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 6.4662, 1.7961); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 5.9499, 1.6682); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.5006, 1.2959); }
+  93.75% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 2.3915, 0.7165); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-tw-r1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--stairs.is-on .wd-tw--t0 { animation: wd-tw-t0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t1 { animation: wd-tw-t1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t2 { animation: wd-tw-t2 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--t3 { animation: wd-tw-t3 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--l0 { animation: wd-tw-l0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--l1 { animation: wd-tw-l1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--r0 { animation: wd-tw-r0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-tw--r1 { animation: wd-tw-r1 16s steps(12) infinite; }
+}
+
+/* ===== Marketing: a chart set */
+.wd-hero-cube .wd-body--stairs .wd-mk__title { font-size: 4.6px; }
+.wd-hero-cube .wd-body--stairs .wd-slab__name { font-size: 2.3px; }
+.wd-mk__cap { fill-opacity: 0.5; stroke: none; }
+.wd-mk__cap.is-0, .wd-mk__ring.is-0, .wd-mk__col.is-0 { fill: var(--web); stroke: var(--web); }
+.wd-mk__cap.is-1, .wd-mk__ring.is-1, .wd-mk__col.is-1 { fill: var(--go); stroke: var(--go); }
+.wd-mk__cap.is-2, .wd-mk__ring.is-2, .wd-mk__col.is-2 { fill: var(--zap); stroke: var(--zap); }
+.wd-mk__cap.is-3, .wd-mk__col.is-3 { fill: var(--ca); stroke: var(--ca); }
+.wd-mk__cap, .wd-mk__col { stroke: none !important; }
+.wd-mk__col { fill-opacity: 0.8; }
+.wd-mk__ring { fill: none !important; stroke-width: 4.2; }
+.wd-mk__ring.is-base { stroke: rgb(150 185 255 / 0.14); }
+.wd-mk__panel { fill: #0a1030; fill-opacity: 0.86; stroke: rgb(150 185 255 / 0.5); stroke-width: 0.25; }
+.wd-mk__grid { fill: none; stroke: rgb(150 185 255 / 0.14); stroke-width: 0.15; }
+.wd-mk__area { fill: var(--go); fill-opacity: 0.13; }
+.wd-mk__line { fill: none; stroke: var(--go); stroke-width: 0.7; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
+.wd-mk__dot { fill: var(--zap); }
+@keyframes wd-mk-draw { 0% { stroke-dashoffset: 1; } 30%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) { .wd-body--stairs.is-on .wd-mk__line { animation: wd-mk-draw 6s ease-out infinite; } }
+
+/* ===== turn keyframes for the hero cube, stack and grids at the current viewing angle (13.5 / 54) */
+@keyframes wd-turn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  12.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  18.75% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  25.00% { transform: matrix(0.9981, 0.0192, -0.1945, 0.9981, 4.7601, -0.9136); }
+  31.25% { transform: matrix(0.9984, 0.0177, -0.1797, 0.9984, 4.3916, -0.8472); }
+  37.50% { transform: matrix(0.9991, 0.0136, -0.1375, 0.9991, 3.3476, -0.6555); }
+  43.75% { transform: matrix(0.9997, 0.0073, -0.0745, 0.9997, 1.8005, -0.3604); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  62.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  68.75% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  75.00% { transform: matrix(0.9981, -0.0192, 0.1945, 0.9981, -4.5736, 1.0031); }
+  81.25% { transform: matrix(0.9984, -0.0177, 0.1797, 0.9984, -4.2324, 0.9237); }
+  87.50% { transform: matrix(0.9991, -0.0136, 0.1375, 0.9991, -3.2543, 0.7002); }
+  93.75% { transform: matrix(0.9997, -0.0073, 0.0745, 0.9997, -1.7732, 0.3735); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-l {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  12.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  18.75% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  25.00% { transform: matrix(0.9371, 0.0186, 0.0000, 1.0000, 0.5206, -0.9542); }
+  31.25% { transform: matrix(0.9420, 0.0172, -0.0000, 1.0000, 0.4745, -0.8820); }
+  37.50% { transform: matrix(0.9559, 0.0133, -0.0000, 1.0000, 0.3489, -0.6758); }
+  43.75% { transform: matrix(0.9764, 0.0073, -0.0000, 1.0000, 0.1773, -0.3663); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  62.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  68.75% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  75.00% { transform: matrix(1.0592, -0.0198, 0.0000, 1.0000, -0.3341, 0.9624); }
+  81.25% { transform: matrix(1.0548, -0.0182, 0.0000, 1.0000, -0.3152, 0.8890); }
+  87.50% { transform: matrix(1.0422, -0.0138, 0.0000, 1.0000, -0.2556, 0.6799); }
+  93.75% { transform: matrix(1.0231, -0.0074, 0.0000, 1.0000, -0.1500, 0.3675); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-hexturn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  12.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  18.75% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  25.00% { transform: matrix(1.0592, 0.0198, 0.0000, 1.0000, -5.5843, -1.0128); }
+  31.25% { transform: matrix(1.0548, 0.0182, -0.0000, 1.0000, -5.1662, -0.9319); }
+  37.50% { transform: matrix(1.0422, 0.0138, 0.0000, 1.0000, -3.9692, -0.7051); }
+  43.75% { transform: matrix(1.0231, 0.0074, 0.0000, 1.0000, -2.1602, -0.3749); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  62.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  68.75% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  75.00% { transform: matrix(0.9371, -0.0186, -0.0000, 1.0000, 5.7708, 0.9039); }
+  81.25% { transform: matrix(0.9420, -0.0172, 0.0000, 1.0000, 5.3254, 0.8390); }
+  87.50% { transform: matrix(0.9559, -0.0133, 0.0000, 1.0000, 4.0625, 0.6506); }
+  93.75% { transform: matrix(0.9764, -0.0073, 0.0000, 1.0000, 2.1875, 0.3590); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+
+/* Marketing charts: turn keyframes */
+@keyframes wd-mk-t0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 23.6633, -1.4658); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 21.8437, -1.3863); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 16.6759, -1.1307); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 8.9865, -0.6681); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -22.9179, 2.3603); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -21.2074, 2.1499); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -16.3030, 1.5782); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -8.8772, 0.7992); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-l0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  12.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 1.2258, -1.8967); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 1.1066, -1.7541); }
+  37.50% { transform: matrix(0.9100, 0.0259, -0.0000, 1.0000, 0.7904, -1.3462); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 0.3818, -0.7313); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -0.4804, 1.9294); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -0.4703, 1.7821); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -0.4175, 1.3626); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -0.2725, 0.7361); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-l1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 3.1953, -0.7106); }
+  12.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 5.9846, -1.2757); }
+  18.75% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 7.8872, -1.6338); }
+  25.00% { transform: matrix(0.8707, 0.0359, 0.0000, 1.0000, 8.5623, -1.7558); }
+  31.25% { transform: matrix(0.8810, 0.0334, 0.0000, 1.0000, 7.8872, -1.6338); }
+  37.50% { transform: matrix(0.9100, 0.0259, 0.0000, 1.0000, 5.9846, -1.2757); }
+  43.75% { transform: matrix(0.9522, 0.0143, 0.0000, 1.0000, 3.1953, -0.7106); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -3.0861, 0.7567); }
+  62.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -5.6117, 1.4331); }
+  68.75% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -7.2508, 1.9023); }
+  75.00% { transform: matrix(1.1144, -0.0406, 0.0000, 1.0000, -7.8169, 2.0703); }
+  81.25% { transform: matrix(1.1063, -0.0374, 0.0000, 1.0000, -7.2508, 1.9023); }
+  87.50% { transform: matrix(1.0826, -0.0283, 0.0000, 1.0000, -5.6117, 1.4331); }
+  93.75% { transform: matrix(1.0456, -0.0150, 0.0000, 1.0000, -3.0861, 0.7567); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r0 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -10.9612, -2.1307); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -10.1568, -1.9539); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.8378, -1.4633); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.2919, -0.7656); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 11.7065, 1.6954); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 10.7931, 1.5823); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 8.2107, 1.2455); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 4.4011, 0.7017); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-t1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.4860, -0.6791); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 13.9057, -1.1683); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.2274, -1.4504); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 19.7505, -1.5410); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 18.2274, -1.4504); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 13.9057, -1.1683); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 7.4860, -0.6791); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.3767, 0.7882); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.5328, 1.5406); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.5911, 2.0857); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -19.0051, 2.2852); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -17.5911, 2.0857); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -13.5328, 1.5406); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -7.3767, 0.7882); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r1 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, -0.0000, 1.0000, -1.2774, -0.7434); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -2.2726, -1.3878); }
+  18.75% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -2.8919, -1.8250); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -3.1006, -1.9798); }
+  31.25% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -2.8919, -1.8250); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -2.2726, -1.3878); }
+  43.75% { transform: matrix(1.0456, 0.0150, -0.0000, 1.0000, -1.2774, -0.7434); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 1.3866, 0.7239); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 2.6455, 1.3211); }
+  68.75% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 3.5282, 1.7111); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 3.8460, 1.8464); }
+  81.25% { transform: matrix(0.8810, -0.0334, -0.0000, 1.0000, 3.5282, 1.7111); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 2.6455, 1.3211); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 1.3866, 0.7239); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-t2 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3605, -0.6874); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.8280, -1.1965); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.5152, -1.4985); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 16.8158, -1.5973); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 15.5152, -1.4985); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 11.8280, -1.1965); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 6.3605, -0.6874); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.2513, 0.7799); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.4551, 1.5124); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.8789, 2.0376); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -16.0705, 2.2288); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -14.8789, 2.0376); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -11.4551, 1.5124); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -6.2513, 0.7799); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r2 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2018, -0.7502); }
+  12.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -3.9792, -1.4110); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.1198, -1.8645); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -5.5112, -2.0260); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -5.1198, -1.8645); }
+  37.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -3.9792, -1.4110); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -2.2018, -0.7502); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 2.3111, 0.7171); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.3522, 1.2979); }
+  68.75% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 5.7561, 1.6716); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 6.2565, 1.8001); }
+  81.25% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 5.7561, 1.6716); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 4.3522, 1.2979); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 2.3111, 0.7171); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-t3 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 5.0744, -0.6968); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 9.4535, -1.2287); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 12.4155, -1.5535); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 13.4620, -1.6617); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 12.4155, -1.5535); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 9.4535, -1.2287); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 5.0744, -0.6968); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -4.9651, 0.7705); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -9.0806, 1.4802); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -11.7792, 1.9827); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -12.7166, 2.1644); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -11.7792, 1.9827); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -9.0806, 1.4802); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -4.9651, 0.7705); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r3 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -3.1263, -0.7570); }
+  12.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -5.6859, -1.4341); }
+  18.75% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -7.3477, -1.9041); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -7.9217, -2.0723); }
+  31.25% { transform: matrix(1.1063, 0.0374, -0.0000, 1.0000, -7.3477, -1.9041); }
+  37.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -5.6859, -1.4341); }
+  43.75% { transform: matrix(1.0456, 0.0150, -0.0000, 1.0000, -3.1263, -0.7570); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 3.2355, 0.7103); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 6.0588, 1.2747); }
+  68.75% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 7.9840, 1.6321); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 8.6671, 1.7538); }
+  81.25% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 7.9840, 1.6321); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 6.0588, 1.2747); }
+  93.75% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 3.2355, 0.7103); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-t4 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  12.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  18.75% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  25.00% { transform: matrix(0.9925, 0.0383, -0.3882, 0.9925, 9.6889, -1.7342); }
+  31.25% { transform: matrix(0.9936, 0.0354, -0.3588, 0.9936, 8.9284, -1.6154); }
+  37.50% { transform: matrix(0.9963, 0.0271, -0.2748, 0.9963, 6.7822, -1.2649); }
+  43.75% { transform: matrix(0.9989, 0.0147, -0.1489, 0.9989, 3.6274, -0.7074); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  62.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  68.75% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  75.00% { transform: matrix(0.9925, -0.0383, 0.3882, 0.9925, -8.9435, 2.0920); }
+  81.25% { transform: matrix(0.9936, -0.0354, 0.3588, 0.9936, -8.2920, 1.9208); }
+  87.50% { transform: matrix(0.9963, -0.0271, 0.2748, 0.9963, -6.4093, 1.4439); }
+  93.75% { transform: matrix(0.9989, -0.0147, 0.1489, 0.9989, -3.5181, 0.7599); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r4 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.0507, -0.7638); }
+  12.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.3925, -1.4573); }
+  18.75% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -9.5756, -1.9436); }
+  25.00% { transform: matrix(1.1144, 0.0406, -0.0000, 1.0000, -10.3323, -2.1186); }
+  31.25% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -9.5756, -1.9436); }
+  37.50% { transform: matrix(1.0826, 0.0283, -0.0000, 1.0000, -7.3925, -1.4573); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -4.0507, -0.7638); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 4.1600, 0.7035); }
+  62.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 7.7655, 1.2516); }
+  68.75% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 10.2119, 1.5926); }
+  75.00% { transform: matrix(0.8707, -0.0359, -0.0000, 1.0000, 11.0777, 1.7075); }
+  81.25% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 10.2119, 1.5926); }
+  87.50% { transform: matrix(0.9100, -0.0259, 0.0000, 1.0000, 7.7655, 1.2516); }
+  93.75% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 4.1600, 0.7035); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-mk-r5 {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -0.6745, -0.7390); }
+  12.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -1.1595, -1.3727); }
+  18.75% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -1.4389, -1.7993); }
+  25.00% { transform: matrix(1.1144, 0.0406, 0.0000, 1.0000, -1.5285, -1.9496); }
+  31.25% { transform: matrix(1.1063, 0.0374, 0.0000, 1.0000, -1.4389, -1.7993); }
+  37.50% { transform: matrix(1.0826, 0.0283, 0.0000, 1.0000, -1.1595, -1.3727); }
+  43.75% { transform: matrix(1.0456, 0.0150, 0.0000, 1.0000, -0.6745, -0.7390); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0143, 0.0000, 1.0000, 0.7837, 0.7283); }
+  62.50% { transform: matrix(0.9100, -0.0259, -0.0000, 1.0000, 1.5325, 1.3362); }
+  68.75% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 2.0753, 1.7369); }
+  75.00% { transform: matrix(0.8707, -0.0359, 0.0000, 1.0000, 2.2739, 1.8766); }
+  81.25% { transform: matrix(0.8810, -0.0334, 0.0000, 1.0000, 2.0753, 1.7369); }
+  87.50% { transform: matrix(0.9100, -0.0259, -0.0000, 1.0000, 1.5325, 1.3362); }
+  93.75% { transform: matrix(0.9522, -0.0143, -0.0000, 1.0000, 0.7837, 0.7283); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--stairs.is-on .wd-mk--t0 { animation: wd-mk-t0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--l0 { animation: wd-mk-l0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--l1 { animation: wd-mk-l1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r0 { animation: wd-mk-r0 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--t1 { animation: wd-mk-t1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r1 { animation: wd-mk-r1 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--t2 { animation: wd-mk-t2 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r2 { animation: wd-mk-r2 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--t3 { animation: wd-mk-t3 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r3 { animation: wd-mk-r3 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--t4 { animation: wd-mk-t4 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r4 { animation: wd-mk-r4 16s steps(12) infinite; }
+  .wd-body--stairs.is-on .wd-mk--r5 { animation: wd-mk-r5 16s steps(12) infinite; }
+}
+
+/* ===== movement in the symbols' content, in the spirit of the design face's curve */
+@keyframes wd-mk-ring { 0% { stroke-dasharray: 0 100; } 28%, 100% { stroke-dasharray: var(--len) calc(100 - var(--len)); } }
+@keyframes wd-mk-col { 0%, 100% { transform: scaleY(0.55); } 50% { transform: scaleY(1); } }
+@keyframes wd-mk-cap { 0%, 60%, 100% { fill-opacity: 0.38; } 20% { fill-opacity: 0.85; } }
+@keyframes wd-mk-dot { 0%, 22% { opacity: 0; transform: scale(0.2); } 32%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes wd-tick-beat { 0%, 70%, 100% { transform: scaleY(1); opacity: 0.75; } 12% { transform: scaleY(1.55); opacity: 1; } }
+@keyframes wd-logo-beat { 0%, 60%, 100% { opacity: 0.78; transform: scale(1); } 14% { opacity: 1; transform: scale(1.12); } }
+@keyframes wd-code-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wd-code-caret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.wd-mk__col, .wd-mk__dot, .wd-hero-cube .wd-face__tick, .wd-stack__logo { transform-box: fill-box; }
+.wd-mk__col { transform-origin: 50% 100%; }
+.wd-mk__dot, .wd-hero-cube .wd-face__tick, .wd-stack__logo { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--stairs.is-on .wd-mk__ring:not(.is-base) { animation: wd-mk-ring 6s cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--k) * 0.25s) infinite both; }
+  .wd-body--stairs.is-on .wd-mk__col { animation: wd-mk-col 3.2s ease-in-out calc(var(--k) * -0.4s) infinite; }
+  .wd-body--stairs.is-on .wd-mk__cap { animation: wd-mk-cap 4.8s ease-in-out infinite; }
+  .wd-body--stairs.is-on .wd-mk__cap.is-1 { animation-delay: 0.35s; }
+  .wd-body--stairs.is-on .wd-mk__cap.is-2 { animation-delay: 0.7s; }
+  .wd-body--stairs.is-on .wd-mk__cap.is-3 { animation-delay: 1.05s; }
+  .wd-body--stairs.is-on .wd-mk__dot { animation: wd-mk-dot 6s ease-out infinite both; }
+  .wd-body--stairs.is-on .wd-mk__dot:nth-of-type(2) { animation-delay: 0.25s; }
+  .wd-body--stairs.is-on .wd-mk__dot:nth-of-type(3) { animation-delay: 0.5s; }
+  /* list ticks take turns, on every symbol that has a list */
+  .wd-hero-cube .wd-body.is-on g:nth-child(1) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out infinite; }
+  .wd-hero-cube .wd-body.is-on g:nth-child(2) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out 0.3s infinite; }
+  .wd-hero-cube .wd-body.is-on g:nth-child(3) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out 0.6s infinite; }
+  .wd-hero-cube .wd-body.is-on g:nth-child(4) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out 0.9s infinite; }
+  .wd-hero-cube .wd-body.is-on g:nth-child(5) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out 1.2s infinite; }
+  .wd-hero-cube .wd-body.is-on g:nth-child(6) > .wd-face__tick { animation: wd-tick-beat 4.8s ease-in-out 1.5s infinite; }
+  /* stack: the logos light in turn; the code types itself in */
+  .wd-body--hex.is-on .wd-stack__tech .wd-stack__logo { animation: wd-logo-beat 5.6s ease-in-out infinite; }
+  .wd-body--hex.is-on .wd-stack__tech:nth-of-type(2) .wd-stack__logo { animation-delay: 0.35s; }
+  .wd-body--hex.is-on .wd-stack__tech:nth-of-type(3) .wd-stack__logo { animation-delay: 0.7s; }
+  .wd-body--hex.is-on .wd-stack__tech:nth-of-type(4) .wd-stack__logo { animation-delay: 1.05s; }
+  .wd-body--hex.is-on .r .wd-stack__tech .wd-stack__logo { animation-duration: 5.6s; animation-name: wd-logo-beat; }
+  .wd-hero-cube .wd-code .wd-code__line { animation: wd-code-type 0.45s steps(18) calc((var(--y) - 12) * 0.045s) both; }
+}
+
+/* ===== design face: a shimmer along the placeholder lines, and the swatches hop in turn */
+.wd-face__art .fa-shim { fill: none; stroke: #fff; stroke-width: 0.5; stroke-linecap: round; stroke-dasharray: 0.3 1; stroke-dashoffset: 0.3; opacity: 0; }
+.wd-face__art .fa-hop { transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wd-fa-shim { 0% { stroke-dashoffset: 0.3; opacity: 0; } 6% { opacity: 0.9; } 30% { opacity: 0.9; } 36%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes wd-fa-hop { 0%, 22%, 100% { transform: translateY(0) scale(1); } 9% { transform: translateY(-0.9px) scale(1.08); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-face.is-on .fa-shim { animation: wd-fa-shim 3.6s ease-in-out calc(var(--k) * 0.14s) infinite; }
+  .wd-face.is-on .fa-hop { animation: wd-fa-hop 5.2s cubic-bezier(0.3, 0.7, 0.2, 1) calc(1s + var(--k) * 0.16s) infinite; }
+}
+
+/* ===== shorter hero now the subtitle is one line: tabs and pages sit higher, symbols a size down */
+@media (min-width: 1280px) {
+  .wd-hero > .wd-wrap > div:first-child { min-height: 28.5rem; }
+  .wd-hero-cubewrap { --cube: 36.75rem; top: calc(1.05rem + 28.5rem * 0.56 - var(--cube) * 1.02 * 0.48 - 1.75rem); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wd-hero > .wd-wrap > div:first-child { min-height: 28.5rem; }
+  .wd-hero-cubewrap { --cube: 32rem; top: calc(1.05rem + 28.5rem * 0.56 - var(--cube) * 1.02 * 0.48 - 1.35rem); }
+}
+
+/* ===== Hosting: no words on the globe, only nodes, routes and pings */
+.wd-hero-cube .wd-body--ball .wd-turn { display: none !important; }
+.wd-ping__route { fill: none; stroke: rgb(170 200 255 / 0.3); stroke-width: 0.22; }
+.wd-ping__pulse { fill: none; stroke-width: 0.6; stroke-linecap: round; stroke-dasharray: 0.16 1; stroke-dashoffset: 0.16; opacity: 0; }
+.wd-ping__node { stroke: none; }
+.wd-ping__ring { fill: none; stroke-width: 0.3; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.wd-ping :is(.is-0) { stroke: #6f9bff; } .wd-ping :is(.is-1) { stroke: var(--go); } .wd-ping :is(.is-2) { stroke: var(--zap); } .wd-ping :is(.is-3) { stroke: #ff6b76; }
+.wd-ping__node.is-0 { fill: #6f9bff; } .wd-ping__node.is-1 { fill: var(--go); } .wd-ping__node.is-2 { fill: var(--zap); } .wd-ping__node.is-3 { fill: #ff6b76; }
+.wd-ping__ring.is-hub { stroke: #fff; }
+.wd-ping__hub { fill: #0a1030; stroke: #fff; stroke-width: 0.35; }
+.wd-ping__core { fill: #fff; }
+@keyframes wd-ping-pulse { 0% { stroke-dashoffset: 0.16; opacity: 0; } 5% { opacity: 1; } 26% { opacity: 1; } 30%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes wd-ping-ring { 0%, 28% { transform: scale(0.3); opacity: 0; } 32% { opacity: 0.9; } 55%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes wd-ping-hub { 0% { transform: scale(0.4); opacity: 0.8; } 60%, 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes wd-ping-core { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--ball.is-on .wd-ping__pulse { animation: wd-ping-pulse 5.5s linear calc(var(--k) * 0.5s) infinite; }
+  .wd-body--ball.is-on .wd-ping__ring:not(.is-hub) { animation: wd-ping-ring 5.5s ease-out calc(var(--k) * 0.5s) infinite; }
+  .wd-body--ball.is-on .wd-ping__ring.is-hub { animation: wd-ping-hub 3s ease-out calc(var(--k) * 0.43s) infinite; }
+  .wd-body--ball.is-on .wd-ping__core { animation: wd-ping-core 1.5s ease-in-out infinite; }
+}
+
+/* ===== Hosting globe, instrumented: scan ring, orbits with craft, reticle hub, glowing routes */
+.wd-ping__route { stroke: rgb(120 200 255 / 0.34); stroke-width: 0.2; }
+.wd-ping__trail { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.3 1; stroke-dashoffset: 0.3; opacity: 0; }
+.wd-ping__pulse { stroke: #fff !important; stroke-width: 0.5; stroke-dasharray: 0.07 1; stroke-dashoffset: 0.07; }
+.wd-ping__n.is-0 { color: #6f9bff; } .wd-ping__n.is-1 { color: #3fe0d0; } .wd-ping__n.is-2 { color: #ffcb3d; } .wd-ping__n.is-3 { color: #ff6b76; }
+.wd-ping__halo { fill: currentColor; fill-opacity: 0.14; stroke: none; }
+.wd-ping__halo.is-hub { fill: #7fd8ff; fill-opacity: 0.1; }
+.wd-ping__node { fill: #fff !important; stroke: currentColor; stroke-width: 0.5; }
+.wd-ping__ring { stroke: currentColor !important; }
+.wd-ping__brk { fill: none; stroke: currentColor; stroke-width: 0.22; opacity: 0.8; }
+.wd-ping__ret { fill: none; stroke: #9be7ff; stroke-width: 0.3; transform-box: fill-box; transform-origin: 50% 50%; }
+.wd-ping__ret.is-a { stroke-dasharray: 1.2 1.52; }
+.wd-ping__ret.is-b { stroke-dasharray: 7 4.62; stroke-width: 0.22; opacity: 0.8; }
+.wd-ping__cross { fill: none; stroke: #9be7ff; stroke-width: 0.25; opacity: 0.7; }
+.wd-ping__hub { fill: #071030; stroke: #fff; stroke-width: 0.35; }
+.wd-ping__core { fill: #9be7ff; }
+.wd-ping__grad { fill: none; stroke: rgb(155 231 255 / 0.4); stroke-width: 1.1; stroke-dasharray: 0.18 2.05; }
+.wd-ping__scanline { fill: none; stroke: #7ff3e4; stroke-width: 0.35; }
+.wd-ping__scanglow { fill: none; stroke: #3fe0d0; stroke-width: 3.2; opacity: 0.16; }
+.wd-ping__scan { opacity: 0; }
+.wd-ping__hud { fill: none; stroke: rgb(155 231 255 / 0.55); transform-box: fill-box; transform-origin: 50% 50%; }
+.wd-ping__hud.is-a { stroke-width: 0.7; stroke-dasharray: 0.2 1.9; }
+.wd-ping__hud.is-b { stroke-width: 0.25; stroke-dasharray: 26 12 3 12 40 14; opacity: 0.75; }
+.wd-ping__orbit { fill: none; stroke: rgb(155 231 255 / 0.6); stroke-width: 0.25; }
+.wd-ping__orbit.is-far { stroke: rgb(155 231 255 / 0.22); stroke-dasharray: 0.8 1; }
+.wd-ping__craft { color: #9be7ff; offset-rotate: 0deg; }
+.wd-ping__craft.is-1 { color: #ffcb3d; }
+.wd-ping__craftdot { fill: #fff; stroke: currentColor; stroke-width: 0.4; }
+@keyframes wd-ping-trail { 0% { stroke-dashoffset: 0.3; opacity: 0; } 5% { opacity: 0.55; } 26% { opacity: 0.55; } 32%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes wd-ping-head { 0% { stroke-dashoffset: 0.07; opacity: 0; } 5% { opacity: 1; } 26% { opacity: 1; } 30%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes wd-ping-scan { 0% { transform: translateY(2px); opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateY(100px); opacity: 0; } }
+@keyframes wd-ping-spin { to { transform: rotate(360deg); } }
+@keyframes wd-ping-craft { 0% { offset-distance: 0%; opacity: 1; } 48% { opacity: 1; } 52% { opacity: 0.18; } 96% { opacity: 0.18; } 100% { offset-distance: 100%; opacity: 1; } }
+@keyframes wd-ping-brk { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.25); opacity: 0.35; } }
+.wd-ping__brk { transform-box: fill-box; transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--ball.is-on .wd-ping__trail { animation: wd-ping-trail 5.5s linear calc(var(--k) * 0.5s) infinite; }
+  .wd-body--ball.is-on .wd-ping__pulse { animation: wd-ping-head 5.5s linear calc(var(--k) * 0.5s + 0.06s) infinite; }
+  .wd-body--ball.is-on .wd-ping__scan { animation: wd-ping-scan 6s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+  .wd-body--ball.is-on .wd-ping__ret.is-a { animation: wd-ping-spin 9s linear infinite; }
+  .wd-body--ball.is-on .wd-ping__ret.is-b { animation: wd-ping-spin 14s linear infinite reverse; }
+  .wd-body--ball.is-on .wd-ping__hud.is-a { animation: wd-ping-spin 60s linear infinite; }
+  .wd-body--ball.is-on .wd-ping__hud.is-b { animation: wd-ping-spin 40s linear infinite reverse; }
+  .wd-body--ball.is-on .wd-ping__craft.is-0 { animation: wd-ping-craft 11s linear infinite; }
+  .wd-body--ball.is-on .wd-ping__craft.is-1 { animation: wd-ping-craft 15s linear -6s infinite; }
+  .wd-body--ball.is-on .wd-ping__brk { animation: wd-ping-brk 2.8s ease-in-out infinite; }
+}
+
+/* ===== line work on the hero symbols drawn at the weight of the fine dot screen:
+   hairlines about one dot wide, coloured accent lines about two. */
+.wd-hero-cube { --ln: 0.13; --ln-fine: 0.1; --ln-accent: 0.32; --facet-edge-w: 0.14px; }
+.wd-hero-cube .wd-face__art :is(.fa-h, .fa-box, .fa-node, .fa-ring) { stroke-width: var(--ln) !important; }
+.wd-hero-cube .wd-face__art .fa-dash { stroke-dasharray: 0.45 0.45; }
+.wd-hero-cube .wd-face__art :is(.fa-m, .fa-flow) { stroke-width: var(--ln-accent) !important; }
+.wd-hero-cube .wd-face__art .fa-shim { stroke-width: 0.2 !important; }
+.wd-hero-cube .wd-face .tickmarks, .wd-hero-cube .wd-slabmark--tick { stroke-width: var(--ln) !important; }
+.wd-hero-cube .wd-face .grid, .wd-hero-cube .wd-slabmark--rule { stroke-width: 0.08 !important; }
+.wd-hero-cube .wd-face .rule, .wd-hero-cube .wd-body--stairs .wd-slab__seam { stroke-width: var(--ln-fine) !important; }
+.wd-hero-cube .wd-body__line { stroke-width: var(--ln) !important; }
+.wd-hero-cube :is(.wd-code__win, .wd-code__bar) { stroke-width: var(--ln) !important; }
+/* stack */
+.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { stroke-width: var(--ln-accent) !important; }
+.wd-hero-cube .wd-slice__cut { stroke-width: 0.24 !important; }
+/* marketing */
+.wd-hero-cube .wd-mk__panel { stroke-width: var(--ln) !important; }
+.wd-hero-cube .wd-mk__grid { stroke-width: 0.08 !important; }
+.wd-hero-cube .wd-mk__line { stroke-width: var(--ln-accent) !important; }
+/* hosting globe */
+.wd-hero-cube .wd-sphere :is(.lat, .mer), .dark .wd-hero-cube .wd-body__faces .wd-sphere :is(.lat, .mer) { stroke-width: var(--ln) !important; }
+.wd-hero-cube .wd-sphere__rim { stroke-width: var(--ln) !important; }
+.wd-hero-cube :is(.wd-ping__route, .wd-ping__brk, .wd-ping__orbit, .wd-ping__cross, .wd-ping__ret.is-b, .wd-ping__hud.is-b) { stroke-width: var(--ln) !important; }
+.wd-hero-cube :is(.wd-ping__ret, .wd-ping__ring, .wd-ping__scanline) { stroke-width: 0.17 !important; }
+.wd-hero-cube :is(.wd-ping__hub, .wd-ping__node, .wd-ping__craftdot) { stroke-width: 0.2 !important; }
+.wd-hero-cube .wd-ping__pulse { stroke-width: 0.28 !important; }
+.wd-hero-cube .wd-ping__trail { stroke-width: 0.7 !important; }
+/* AI grids */
+.wd-hero-cube .wd-body--zeta .wd-mx__sheet { stroke-width: var(--ln) !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__cell { stroke-width: var(--ln-fine) !important; }
+
+/* ===== Design face: the graph panel cycles through five drawings on click */
+.wd-face__art .fa-bar { opacity: 0.85; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes wd-fa-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-face.is-on .fa-bar { animation: wd-fa-bar 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) calc(0.2s + var(--k) * 0.07s) both; }
+}
+
+/* stack logos only brighten in turn; no scaling, so they stay fixed to their wall */
+@keyframes wd-logo-glow { 0%, 60%, 100% { opacity: 0.78; } 14% { opacity: 1; } }
+.wd-hero-cube .wd-body--hex .wd-stack__logo { animation-name: wd-logo-glow !important; transform: none !important; }

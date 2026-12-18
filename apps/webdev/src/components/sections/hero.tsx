@@ -71,8 +71,8 @@ export const Hero = component$(() => {
             ))}
           </h1>
           <p class="wd-hero__sub mt-6 max-w-xl text-lg">
-            <strong>webdev.ca is a design studio for the web.</strong> One Canadian team draws,
-            codes and hosts every page.
+            <strong>webdev.ca is a design studio for the web.</strong>{' '}
+            <span class="wd-hero__sub2">One Canadian team, from sketch to server.</span>
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#start" class={cn(buttonVariants({ look: 'primary', size: 'lg' }), 'wd-cta px-7')}>
