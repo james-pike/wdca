@@ -13,14 +13,10 @@ export const RouterHead = component$(() => {
       <link rel="canonical" href={`${SITE.url}${loc.url.pathname}`} />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      {/* The headline weight is on screen first, so fetch it early. */}
-      <link
-        rel="preload"
-        href="/fonts/poppins-700.woff2"
-        as="font"
-        type="font/woff2"
-        crossOrigin="anonymous"
-      />
+      {/* The headline weight is on screen first, then the body and menu weights; fetch all three early. */}
+      {['700', '400', '500'].map((w) => (
+        <link key={w} rel="preload" href={`/fonts/poppins-${w}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />
+      ))}
       <meta name="color-scheme" content="dark light" />
       <meta name="theme-color" content="#0a1230" />
       <meta name="description" content={SITE.description} />

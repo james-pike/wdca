@@ -21,7 +21,7 @@ export default component$(() => {
         (entries) => entries.forEach((e) => e.target.classList.toggle('wd-off', !e.isIntersecting)),
         { rootMargin: '80px' },
       );
-      document.querySelectorAll('main section, main > div, footer').forEach((el) => io.observe(el));
+      document.querySelectorAll('main section, main > div, footer, .wd-svcpage__art, .wd-hero-cubewrap').forEach((el) => io.observe(el));
       cleanup(() => io.disconnect());
     },
     { strategy: 'document-ready' },
