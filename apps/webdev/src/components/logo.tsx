@@ -65,22 +65,32 @@ export const CubeFaces = component$(() => {
 });
 
 /**
- * The logo: the brand cube, with the name set beside it so it still reads at
- * header size, where the words on the faces are only a few pixels tall.
- * `height` is the height of the lettering's line; the cube stands taller.
+ * The logo: the palette's four blocks and the name. Three blocks lead, the red block ends the
+ * name and holds ".ca". `height` is the height of the lettering's line; `mark` gives the four
+ * blocks alone.
  */
 export const Logo = component$<{ height?: number; class?: string; mark?: boolean }>(
   ({ height = 32, mark, ...props }) => {
-    const cube = Math.round(height * 1.45);
+    // The four palette blocks, as on the design card: blue, teal and yellow lead the name,
+    // and the red one closes it, carrying ".ca".
+    const size = Math.round(height * 0.66);
     return (
-      <span class={cn('wd-logo wd-logo--cube', props.class)} role="img" aria-label="webdev.ca">
-        <svg viewBox="0 0 100 102" width={Math.round((cube * 100) / 102)} height={cube} class="wd-brandcube wd-brandcube--logo" aria-hidden="true">
-          <CubeFaces />
-        </svg>
+      <span class={cn('wd-logo wd-logo--blocks', props.class)} role="img" aria-label="webdev.ca" style={{ fontSize: `${size}px` }}>
+        <span class="wd-logo__swatches" aria-hidden="true">
+          <i class="is-web" />
+          <i class="is-go" />
+          <i class="is-zap" />
+          {mark && <i class="is-ca" />}
+        </span>
         {!mark && (
-          <span class="wd-logo__name" style={{ fontSize: `${Math.round(height * 0.66)}px` }} aria-hidden="true">
-            web<b>dev</b><i>.ca</i>
-          </span>
+          <>
+            <span class="wd-logo__word" aria-hidden="true">
+              webdev
+            </span>
+            <span class="wd-logo__ca" aria-hidden="true">
+              <span>.ca</span>
+            </span>
+          </>
         )}
       </span>
     );

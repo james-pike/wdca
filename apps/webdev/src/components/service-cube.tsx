@@ -1,14 +1,39 @@
-import { component$, useContext, useVisibleTask$ } from '@builder.io/qwik';
+import { component$, useContext, useSignal, useTask$, useVisibleTask$ } from '@builder.io/qwik';
+import {
+  SiCloudflare,
+  SiCss3,
+  SiDocker,
+  SiGit,
+  SiGithub,
+  SiGo,
+  SiGraphql,
+  SiHtml5,
+  SiJavascript,
+  SiLinux,
+  SiNginx,
+  SiNodedotjs,
+  SiPlaywright,
+  SiPostgresql,
+  SiPython,
+  SiRedis,
+  SiRust,
+  SiSqlite,
+  SiStripe,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+  SiVite,
+} from '@qwikest/icons/simpleicons';
 import { SERVICES } from './sections/services';
 import { ServiceTabContext } from './service-tab';
 import { FACES, Face } from './shapes';
 
 /* Where the cube's faces sit in its 100-unit drawing, as transforms that lay
    flat artwork onto each face (u runs 0 to 43 across, v 0 to 48 down). */
-const ON_LEFT = 'matrix(1 0.5116 0 1 7 27)';
-const ON_RIGHT = 'matrix(1 -0.5116 0 1 50 49)';
+const ON_LEFT = 'matrix(1 0.3140 0 1.1250 7 24)';
+const ON_RIGHT = 'matrix(1 -0.3140 0 1.1250 50 37.5)';
 /* The top face, as a 48-unit square read from its back corner. */
-const ON_TOP = 'matrix(0.896 0.458 -0.896 0.458 50 5)';
+const ON_TOP = 'matrix(0.8958 0.2812 -0.8958 0.2812 50 10.5)';
 
 /**
  * The line drawing for one service (0 to 4, in the order of the tabs), or the
@@ -146,6 +171,48 @@ export const FacePic = ({ i, class: cls }: { i: number; class?: string }) => (
   </svg>
 );
 
+/** The list face: service name, one page of four items, and a square for each page. */
+const ListFace = ({ i, bare, page = 0 }: { i: number; bare?: boolean; page?: number }) => {
+  const s = SERVICES[i];
+  // four items to a page; clicking the face turns to the next page
+  const pages = Math.ceil(s.items.length / 4);
+  const at = page % pages;
+  return (
+    <>
+              {!bare && <path class="tickmarks" d="M1.5 5V1.5H5M38 1.5h3.5V5M1.5 43v3.5H5M38 46.5h3.5V43" />}
+              <path class="rule" d="M4 13.6h35" />
+              <text class="wd-face__title" x="4" y="11" style="--i:0;--n:12">
+                {s.name}
+              </text>
+              {/* The count shares the title's line, so it steps aside for a long name. */}
+              {s.name.length < 10 && (
+                <text class="wd-face__count" x="39" y="11" text-anchor="end" style="--i:0;--n:6">
+                  {`0${i + 1} / 05`}
+                </text>
+              )}
+              <g key={at} class="wd-face__page">
+              {s.items.slice(at * 4, at * 4 + 4).map(([title], n) => (
+                <g key={title} style={`--k:${n}`}>
+                  <rect class="wd-face__tick" x="4" y={17.5 + n * 6.2} width="1" height="2.2" />
+                  <text class="wd-face__item" x="6.6" y={19.6 + n * 6.2} style={`--i:${n + 1};--n:${title.length}`}>
+                    {title}
+                  </text>
+                  {n < 3 && <path class="rule" d={`M4 ${22.2 + n * 6.2}h35`} />}
+                </g>
+              ))}
+              </g>
+              <path class="rule" d="M4 41.4h35" />
+              {/* one square per page of the list */}
+              {Array.from({ length: pages }, (_, n) => (
+                <rect key={n} class={n === at ? 'wd-face__pip is-on' : 'wd-face__pip'} x={4 + n * 2.6} y="43.2" width="1.7" height="1.7" />
+              ))}
+              <text class="wd-face__count" x="39" y="44.8" text-anchor="end" style="--i:5;--n:10">
+                webdev.ca
+              </text>
+    </>
+  );
+};
+
 /**
  * One solid per service. Each has its faces, and where the three pieces of
  * content sit on it: `left` takes the list, `right` the drawing (Design swaps
@@ -154,25 +221,143 @@ export const FacePic = ({ i, class: cls }: { i: number; class?: string }) => (
  */
 const NONE = 'scale(0)';
 
-/** Development: three hexagonal layers with a gap between them, lowest first. */
-const r1 = (n: number) => Math.round(n * 10) / 10;
-const HEX_STACK: [string, string][] = [2, 1, 0].flatMap((n) => {
-  const h = 11;
-  const o = n * (h + 9.4);
-  return [
-    // an opaque backing, so the layer below does not show through this one
-    ['bk', `M8 ${r1(22 + o)}L29 ${r1(3.8 + o)}H71L92 ${r1(22 + o)}V${r1(22 + o + h)}L71 ${r1(40.2 + o + h)}H29L8 ${r1(22 + o + h)}z`],
-    ['t', `M92 ${r1(22 + o)}L71 ${r1(40.2 + o)}H29L8 ${r1(22 + o)} 29 ${r1(3.8 + o)}H71z`],
-    ['l', `M8 ${r1(22 + o)}L29 ${r1(40.2 + o)}V${r1(40.2 + o + h)}L8 ${r1(22 + o + h)}z`],
-    ['f', `M29 ${r1(40.2 + o)}H71V${r1(40.2 + o + h)}H29z`],
-    ['r', `M71 ${r1(40.2 + o)}L92 ${r1(22 + o)}V${r1(22 + o + h)}L71 ${r1(40.2 + o + h)}z`],
-  ] as [string, string][];
-});
-/** The sphere's meridians, by longitude: each swings between two widths as it turns. */
-const MERIDIANS = [-66, -44, -22, 0, 22, 44, 66].map((deg) => {
-  const at = (d: number) => Math.sin((d * Math.PI) / 180).toFixed(3);
-  return `--a:${at(deg - 7)};--b:${at(deg + 7)}`;
-});
+/** Development: one hexagonal layer; the body stacks three, turning in alternate directions. */
+const HEX_H = 27;
+const HEX_GAP = 2.5;
+/** The Qwik mark, in one colour (the simple-icons set has none). */
+const QwikMark = () => (
+  <svg viewBox="0 0 500 506" width="24" height="24">
+    <path d="M250 449.707L431.102 505.511L343.037 423.652L129.174 224.859L179.178 174.86L156.157 16.117L8.34822 193.702C-2.78296 212.982 -2.78273 236.736 8.34883 256.016L102.191 418.551C113.323 437.831 133.894 449.707 156.156 449.707L250 449.707Z" fill="currentColor" opacity="0.7" />
+    <path d="M343.843 0L156.157 1.74069e-05C133.894 1.94717e-05 113.323 11.8771 102.192 31.1573L8.34822 193.702L156.157 16.117L370.826 224.859L330.828 264.86L343.037 423.652L431.102 505.511C436.18 507.075 440.635 501.755 438.204 497.031L397.809 418.551L491.651 256.016C502.783 236.736 502.783 212.982 491.652 193.702L397.808 31.1572C386.677 11.8771 366.106 -2.06475e-06 343.843 0Z" fill="currentColor" />
+  </svg>
+);
+/** A few lines in each technology, shown on the stack's top face when its label is picked. */
+const TECH_CODE: Record<string, { file: string; lines: string[] }> = {
+  Qwik: { file: 'counter.tsx', lines: ['const n = useSignal(0);', 'return (', '  <b onClick$={() => n.value++}>', '    {n.value}', '  </b>', ');'] },
+  'Tailwind CSS': { file: 'button.html', lines: ['<a class="rounded-md bg-blue-600', '  px-4 py-2 text-white', '  hover:bg-blue-500">', '  Start a project', '</a>'] },
+  TypeScript: { file: 'service.ts', lines: ['type Service = {', '  name: string;', '  items: string[];', '};', 'const s: Service = load();'] },
+  Vite: { file: 'vite.config.ts', lines: ['export default defineConfig({', '  plugins: [qwikVite()],', "  build: { target: 'es2022' },", '});'] },
+  Rust: { file: 'main.rs', lines: ['fn main() {', '    let sites = load()?;', '    for s in &sites {', '        println!("{}", s.name);', '    }', '}'] },
+  Python: { file: 'report.py', lines: ['def top(pages, n=5):', '    ranked = sorted(pages,', '        key=lambda p: p.views)', '    return ranked[-n:]'] },
+  'Node.js': { file: 'server.js', lines: ["import http from 'node:http';", 'http.createServer((req, res) => {', "  res.end('ok');", '}).listen(3000);'] },
+  Docker: { file: 'Dockerfile', lines: ['FROM node:22-slim', 'WORKDIR /app', 'COPY . .', 'RUN pnpm install && pnpm build', 'CMD ["node", "server"]'] },
+  PostgreSQL: { file: 'orders.sql', lines: ['SELECT name, count(*) AS orders', 'FROM customers c', 'JOIN orders o ON o.cust = c.id', 'GROUP BY name', 'ORDER BY orders DESC;'] },
+  SQLite: { file: 'schema.sql', lines: ['CREATE TABLE notes (', '  id INTEGER PRIMARY KEY,', '  body TEXT NOT NULL', ');'] },
+  Redis: { file: 'cache.redis', lines: ['SET page:home "<html>" EX 600', 'GET page:home', 'INCR visits:today', 'EXPIRE visits:today 86400'] },
+  HTML: { file: 'index.html', lines: ['<main>', '  <h1>Websites, built in Canada</h1>', '  <a href="/contact">Start a project</a>', '</main>'] },
+  CSS: { file: 'site.css', lines: ['.card {', '  display: grid;', '  gap: 1rem;', '  border: 1px solid var(--line);', '}'] },
+  JavaScript: { file: 'menu.js', lines: ["const menu = document.querySelector('nav');", "button.addEventListener('click', () => {", "  menu.toggleAttribute('open');", '});'] },
+  Playwright: { file: 'home.spec.ts', lines: ["test('home loads', async ({ page }) => {", "  await page.goto('/');", '  await expect(page.locator("h1"))', '    .toBeVisible();', '});'] },
+  Go: { file: 'main.go', lines: ['func main() {', '  http.HandleFunc("/health", ok)', '  log.Fatal(', '    http.ListenAndServe(":8080", nil))', '}'] },
+  GraphQL: { file: 'orders.graphql', lines: ['query Orders($first: Int!) {', '  orders(first: $first) {', '    id', '    total', '  }', '}'] },
+  Stripe: { file: 'checkout.ts', lines: ['const session = await', '  stripe.checkout.sessions.create({', "    mode: 'payment',", '    line_items: cart,', '  });'] },
+  Git: { file: 'terminal', lines: ['git switch -c new-pricing-page', 'git add src/routes/pricing', 'git commit -m "Add pricing page"', 'git push origin HEAD'] },
+  Vercel: { file: 'vercel.json', lines: ['{', '  "buildCommand": "pnpm build",', '  "outputDirectory": "dist",', '  "cleanUrls": true', '}'] },
+  Nginx: { file: 'site.conf', lines: ['server {', '  listen 443 ssl;', '  server_name example.ca;', '  root /var/www/site;', '}'] },
+  Linux: { file: 'terminal', lines: ['systemctl status site', 'journalctl -u site --since today', 'df -h /var/www', 'uptime'] },
+  GitHub: { file: 'deploy.yml', lines: ['on: { push: { branches: [main] } }', 'jobs:', '  deploy:', '    runs-on: ubuntu-latest', '    steps: [{ run: pnpm build }]'] },
+  Cloudflare: { file: 'worker.js', lines: ['export default {', '  fetch: (req, env) =>', '    env.ASSETS.fetch(req),', '};'] },
+};
+/** One line of code: leading spaces become an indent, quoted strings take the accent colour. */
+const CodeLine = ({ text, y }: { text: string; y: number }) => {
+  const indent = text.length - text.trimStart().length;
+  const parts = text.trimStart().split(/("[^"]*"|'[^']*')/);
+  return (
+    <text class="wd-code__line" x={4.4 + indent * 1.26} y={y}>
+      {parts.map((part, n) => (n % 2 ? <tspan key={n} class="wd-code__str">{part}</tspan> : part))}
+    </text>
+  );
+};
+/** What each layer is made of, top layer first: two on the left side, two on the right. */
+const STACK_TECH = [
+  [
+    [['Qwik', QwikMark], ['Tailwind CSS', SiTailwindcss], ['TypeScript', SiTypescript], ['Vite', SiVite], ['HTML', SiHtml5], ['CSS', SiCss3]],
+    [['JavaScript', SiJavascript], ['Node.js', SiNodedotjs], ['Rust', SiRust], ['Python', SiPython], ['Playwright', SiPlaywright], ['Git', SiGit]],
+  ],
+  [
+    [['PostgreSQL', SiPostgresql], ['SQLite', SiSqlite], ['Redis', SiRedis], ['GraphQL', SiGraphql], ['Go', SiGo], ['Stripe', SiStripe]],
+    [['Docker', SiDocker], ['Linux', SiLinux], ['Nginx', SiNginx], ['Cloudflare', SiCloudflare], ['Vercel', SiVercel], ['GitHub', SiGithub]],
+  ],
+] as const;
+/** The hero cube's faces. Kept apart from the small cube used elsewhere on the site, so the
+ * hero's viewing angle can change without redrawing those. */
+const HERO_CUBE: [string, string][] = [
+  ['t', 'M50 10.5L93 24L50 37.5L7 24z'],
+  ['l', 'M7 24L50 37.5L50 91.5L7 78z'],
+  ['r', 'M50 37.5L93 24L93 78L50 91.5z'],
+];
+const HEX_LAYER: [string, string][] = [
+  ['t', 'M50 10.5L93 24L50 37.5L7 24z'],
+  ['l', `M7 24L50 37.5V${37.5 + HEX_H}L7 ${24 + HEX_H}z`],
+  ['r', `M50 37.5L93 24V${24 + HEX_H}L50 ${37.5 + HEX_H}z`],
+];
+/** Marketing: three separate long blocks side by side, each taller than the one in front, like bars in a chart. */
+const STAIRS: [string, string, string][] = [
+  ['t', 'wd-st wd-st--t0', 'M50 10.5L93 24L80.39 27.96L37.39 14.46z'],
+  ['l', 'wd-st wd-st--l0', 'M37.39 14.46L80.39 27.96L80.39 81.96L37.39 68.46z'],
+  ['r', 'wd-st wd-st--r', 'M80.39 27.96L93 24L93 78L80.39 81.96z'],
+  ['t', 'wd-st wd-st--t1', 'M34.81 33.27L77.81 46.77L65.19 50.73L22.19 37.23z'],
+  ['l', 'wd-st wd-st--l1', 'M22.19 37.23L65.19 50.73L65.19 86.73L22.19 73.23z'],
+  ['r', 'wd-st wd-st--r', 'M65.19 50.73L77.81 46.77L77.81 82.77L65.19 86.73z'],
+  ['t', 'wd-st wd-st--t2', 'M19.61 56.04L62.61 69.54L50 73.5L7 60z'],
+  ['l', 'wd-st wd-st--l2', 'M7 60L50 73.5L50 91.5L7 78z'],
+  ['r', 'wd-st wd-st--r', 'M50 73.5L62.61 69.54L62.61 87.54L50 91.5z'],
+];
+/** Each block's side and end, and how tall it is: [side placement, end placement, height]. Tallest first. */
+const STAIR_BLOCKS: [string, string, number][] = [
+  ['matrix(1 0.3140 0 1.1250 37.39 14.46)', 'matrix(1 -0.3140 0 1.1250 80.39 27.96)', 48],
+  ['matrix(1 0.3140 0 1.1250 22.19 37.23)', 'matrix(1 -0.3140 0 1.1250 65.19 50.73)', 32],
+  ['matrix(1 0.3140 0 1.1250 7.00 60.00)', 'matrix(1 -0.3140 0 1.1250 50.00 73.50)', 16],
+];
+/** Services beyond the four listed, so the tallest block reads as the full set. */
+const MARKETING_EXTRAS = ['Ads', 'Social'];
+const STAIR_END = 12.6;
+/** Hosting: a graphics card on its long edge. Fans on the big side, name on top, ports on the end. */
+const GPU: [string, string, string][] = [
+  ['t', 'wd-gp wd-gp--t', 'M37.1 16.4L80.1 38.4L62.9 47.2L19.9 25.2z'],
+  ['l', 'wd-gp wd-gp--l', 'M19.9 25.2L62.9 47.2L62.9 85.6L19.9 63.6z'],
+  ['r', 'wd-gp wd-gp--r', 'M62.9 47.2L80.1 38.4L80.1 76.8L62.9 85.6z'],
+];
+const GPU_L = 'matrix(1 0.5116 0 1 19.90 25.20)';
+const GPU_T = 'matrix(0.896 0.458 -0.896 0.458 37.10 16.40)';
+const GPU_R = 'matrix(1 -0.5116 0 1 62.90 47.20)';
+const FAN_BLADES = 'M1.90 0.00Q3.80 3.54 7.14 2.61 M1.18 1.49Q-0.40 5.18 2.41 7.21 M-0.42 1.85Q-4.30 2.92 -4.13 6.38 M-1.71 0.82Q-4.97 -1.54 -7.56 0.75 M-1.71 -0.82Q-1.89 -4.84 -5.30 -5.45 M-0.42 -1.85Q2.61 -4.50 0.95 -7.54 M1.18 -1.49Q5.14 -0.76 6.49 -3.96';
+/** Hosting, in the abstract: a hub with four nodes on a ring around it, one per service.
+ * `a`/`b` place a node relative to the turning axis; `u`/`w` are the same point on the ring's plane. */
+const NET_NODES = [
+  { item: 0, a: -0.541, b: -0.379, u: 1.94, w: 27.89, sx: 26.75, sy: 42.67, front: false },
+  { item: 1, a: 0.541, b: -0.379, u: 27.89, w: 1.94, sx: 73.25, sy: 42.67, front: false },
+  { item: 2, a: -0.541, b: 0.379, u: 20.11, w: 46.06, sx: 26.75, sy: 59.33, front: true },
+  { item: 3, a: 0.541, b: 0.379, u: 46.06, w: 20.11, sx: 73.25, sy: 59.33, front: true },
+];
+const NET_RING = 22.40;
+const NET_FRONT_ARC = 'M39.84 8.16A22.40 22.40 0 0 1 8.16 39.84';
+/** The cube cut into two slabs, lowest first: shown for a moment when Design gives way to
+ * Development. Each slab is drawn with six corners (two pairs lying on top of each other) and a
+ * front wall of no width, so its outline can narrow into the stack's six-sided layer.
+ * [slab, how far down its top is, top (drawn at the cube's top), left, front, right]. */
+const CUBE_SLABS: [number, number, string, string, string, string][] = [
+  [0, 27, 'M93 24L50 37.5L50 37.5L7 24L50 10.5L50 10.5z', 'M7 51L50 64.5L50 91.5L7 78z', 'M50 64.5L50 64.5L50 91.5L50 91.5z', 'M50 64.5L93 51L93 78L50 91.5z'],
+  [1, 0, 'M93 24L50 37.5L50 37.5L7 24L50 10.5L50 10.5z', 'M7 24L50 37.5L50 64.5L7 51z', 'M50 37.5L50 37.5L50 64.5L50 64.5z', 'M50 37.5L93 24L93 51L50 64.5z'],
+];
+const CUBE_CUT_L = 'M7 51L50 64.5';
+const CUBE_CUT_R = 'M50 64.5L93 51';
+/** The AI grids have their own, steeper view than the cube (they would be slivers otherwise). */
+const MX_TOP = 'matrix(0.896 0.458 -0.896 0.458 50 5)';
+const MX_SHEET = 'M50 5L93 27L50 49L7 27z';
+const MX_SHADOW = 'M50 9L93 31L50 53L7 31z';
+/** AI: a tensor. Three grids of cells, one above the other, like the layers of a model.
+ * Some cells fire: each lifts off its grid and glows, a little later on each layer down.
+ * [cell 0-35, colour 0-2, delay in seconds] per layer, top layer first. */
+const MATRIX_LIT: [number, number, number][][] = [
+  [[1, 0, 0.31], [3, 1, 0.25], [4, 0, 1.98], [6, 0, 2.98], [9, 0, 3.41], [11, 2, 3.41], [16, 2, 2.11], [17, 0, 3.51], [18, 0, 2.0], [20, 0, 1.04], [25, 0, 1.95], [26, 2, 1.11], [32, 0, 0.37]],
+  [[3, 1, 2.56], [4, 1, 1.75], [6, 0, 3.31], [10, 0, 0.74], [12, 0, 2.34], [13, 0, 3.08], [15, 0, 2.64], [17, 0, 0.88], [19, 1, 1.04], [21, 0, 1.0], [23, 1, 1.97], [24, 0, 3.2], [33, 2, 3.29]],
+  [[2, 0, 3.53], [8, 0, 3.23], [15, 1, 1.92], [20, 1, 4.09], [21, 0, 0.98], [22, 1, 2.18], [26, 2, 1.32], [28, 0, 1.69], [29, 0, 1.37], [30, 0, 2.33], [31, 1, 1.19], [33, 1, 2.35], [34, 0, 4.08]],
+];
+/** The cube's wall details at slab height (a wall is 43 wide, a slab 24 tall): crop marks in
+ * the four corners, and the same ruled lines the cube's walls carry. */
+const SLAB_TICKS = 'M1.5 5V1.5H5M38 1.5h3.5V5M1.5 19v3.5H5M38 22.5h3.5V19';
+const SLAB_RULES = 'M0 12h43M10.75 0v24M21.5 0v24M32.25 0v24';
 const BODIES: {
   name: string;
   faces: [string, string][];
@@ -184,20 +369,28 @@ const BODIES: {
   lines?: string;
   /** Drawn as a shaded, dotted sphere that turns slowly, not from flat faces. */
   sphere?: boolean;
+  /** Draw the faces this many times, as layers one above the other. */
+  stack?: number;
+  /** Drawn as the staircase, with the list cut across its risers. */
+  stairs?: boolean;
+  /** Drawn as the graphics card. */
+  gpu?: boolean;
+  /** Drawn as the network on its plate. */
+  net?: boolean;
+  /** Drawn as a round plate carrying the gradient-descent path. */
+  zeta?: boolean;
 }[] = [
   // Design: the cube.
-  { name: 'cube', faces: FACES.cube, top: ON_TOP, left: ON_LEFT, right: ON_RIGHT },
-  // Development: a six-sided prism. The list is on its front wall, the drawing lies on top.
-  { name: 'hex', faces: HEX_STACK, top: NONE, left: 'matrix(0.93 0 0 0.93 30.5 44.5)', right: 'matrix(0.93 0 0 0.66 30 6)' },
-  // Marketing: a block with a second one stepped up on its corner.
-  { name: 'step', faces: FACES.cube, wrap: 'translate(9 18) scale(0.82)', extra: 'translate(55 -21) scale(0.44)', top: ON_TOP, left: ON_LEFT, right: ON_RIGHT },
-  // Hosting: a drum. List and drawing sit side by side on its front, the line on its lid.
-  { name: 'cyl', faces: FACES.cyl, top: 'matrix(0.8 0 0 0.36 31 7.5)', left: 'matrix(0.78 0 0 0.78 14 42)', right: 'matrix(0.78 0 0 0.78 53 42)' },
-  // AI: a sphere.
+  { name: 'cube', faces: HERO_CUBE, top: ON_TOP, left: ON_LEFT, right: ON_RIGHT },
+  // Development: the cube cut into two slabs. Every wall carries technologies; the drawing or code lies on top.
+  { name: 'hex', faces: HEX_LAYER, stack: 2, wrap: 'translate(0 -1.25)', top: NONE, left: NONE, right: ON_TOP },
+  // Marketing: three blocks rising like the bars of a chart. The list runs along their sides.
+  { name: 'stairs', stairs: true, wrap: 'translate(5 9) scale(0.9)', faces: [], top: NONE, left: NONE, right: NONE },
+  // Hosting: a globe.
   {
     name: 'ball',
     sphere: true,
-    wrap: 'translate(8 11) scale(0.84)',
+    wrap: 'translate(2.25 5.13) scale(0.955)',
     faces: [
       ['r', 'M5 51A45 45 0 1 0 95 51A45 45 0 1 0 5 51z'],
       ['t', 'M10.2 30A45 45 0 0 1 89.8 30A52 16 0 0 1 10.2 30z'],
@@ -206,6 +399,15 @@ const BODIES: {
     top: 'matrix(0.62 0 0 0.62 35.5 6)',
     left: 'matrix(0.68 0 0 0.68 18 37)',
     right: 'matrix(0.68 0 0 0.68 53 37)',
+  },
+  // AI: a tensor of three grids whose cells fire. No text on it.
+  {
+    name: 'zeta',
+    zeta: true,
+    faces: [],
+    top: NONE,
+    left: NONE,
+    right: NONE,
   },
 ];
 
@@ -222,6 +424,28 @@ const BODIES: {
 export const HeroCube = component$(() => {
   const tab = useContext(ServiceTabContext);
   const active = tab.value ?? 0;
+  /* The technology picked on the Development stack; its code shows on the top face. */
+  const tech = useSignal('');
+  /* Which page of its list the solid is showing; a click on the list face turns the page. */
+  const page = useSignal(0);
+  /* Which solid was showing before this one, so a change can be drawn as a hand-over. */
+  const from = useSignal(-1);
+  const last = useSignal(tab.value ?? 0);
+  useTask$(({ track }) => {
+    const now = track(() => tab.value) ?? 0;
+    page.value = 0;
+    // Design to Development: the cube is sliced where it stands. Note the pose it has at this
+    // moment; the stylesheet holds the cube in it and gives it to the cuts and slabs drawn over it.
+    if (typeof document !== 'undefined' && last.value === 0 && now === 1) {
+      const svg = document.querySelector<SVGElement>('.wd-hero-cube');
+      for (const face of ['t', 'l', 'r']) {
+        const el = document.querySelector(`.wd-hero-cube .wd-body--cube .wd-body__faces > .${face}`);
+        svg?.style.setProperty(`--p${face}`, el ? getComputedStyle(el).transform : 'none');
+      }
+    }
+    from.value = last.value;
+    last.value = now;
+  });
   /* In light motion the solid only moves while it is "awake": for a few
      seconds after the page loads or a tab is picked (and while hovered, in CSS). */
   // eslint-disable-next-line qwik/no-use-visible-task
@@ -235,7 +459,7 @@ export const HeroCube = component$(() => {
   });
   return (
     <div class="wd-hero-cubewrap">
-      <svg viewBox="0 0 100 102" class={`wd-solid wd-solid--cube wd-hero-cube is-r${active}`} aria-hidden="true">
+      <svg viewBox="0 0 100 102" class={`wd-solid wd-solid--cube wd-hero-cube is-r${active} from-${from.value}`} aria-hidden="true">
         {SERVICES.map((s, i) => {
           const b = BODIES[i] ?? BODIES[0];
           return (
@@ -244,25 +468,200 @@ export const HeroCube = component$(() => {
           <g class="wd-body__faces">
             {b.sphere ? (
               <g class="wd-sphere">
+                <ellipse class="wd-sphere__shadow" cx="50" cy="98" rx="34" ry="4" />
                 <circle class="wd-sphere__body" cx="50" cy="51" r="45" />
                 <g mask="url(#wdm-ball)" clip-path="url(#wdc-ball)">
                   <rect class="wd-sphere__dots" x="-5" y="0" width="110" height="102" />
                 </g>
-                <g clip-path="url(#wdc-ball)">
-                  <g class="wd-sphere__spin">
-                    <path class="lat" d="M5 51A45 13 0 0 0 95 51M11 29A39 11 0 0 0 89 29M11 73A39 11 0 0 0 89 73" />
-                    {MERIDIANS.map((v) => (
-                      <path key={v} class="mer" d="M50 6A45 45 0 0 1 50 96" style={v} />
-                    ))}
-                  </g>
+                {/* A globe's grid, seen from a little above: latitudes stay put,
+                    meridians are great circles that turn with --yaw. */}
+                <g clip-path="url(#wdc-ball)" class="wd-sphere__grid">
+                  <ellipse class="lat" cx="50" cy="87.13" rx="22.50" ry="8.43" />
+                  <ellipse class="lat" cx="50" cy="71.86" rx="38.97" ry="14.60" />
+                  <ellipse class="lat" cx="50" cy="51.00" rx="45.00" ry="16.86" />
+                  <ellipse class="lat" cx="50" cy="30.14" rx="38.97" ry="14.60" />
+                  <ellipse class="lat" cx="50" cy="14.87" rx="22.50" ry="8.43" />
+                  {[0, 30, 60, 90, 120, 150].map((l) => (
+                    <circle key={l} class="mer" r="1" style={`--l:${l}deg`} />
+                  ))}
                 </g>
+                <circle class="wd-sphere__shade" cx="50" cy="51" r="45" />
                 <circle class="wd-sphere__shine" cx="50" cy="51" r="45" />
                 <circle class="wd-sphere__rim" cx="50" cy="51" r="45" />
               </g>
+            ) : b.zeta ? (
+              // lowest grid first, so the ones above overlap it
+              [2, 1, 0].map((k) => (
+                <g key={k} transform={`translate(0 ${8 + k * 13})`}>
+                  <g class="wd-mx__plane">
+                    <path class="wd-mx__shadow" d={MX_SHADOW} />
+                    <path class="wd-mx__sheet" d={MX_SHEET} />
+                    <g transform={MX_TOP}>
+                      {Array.from({ length: 36 }, (_, c) => (
+                        <rect key={c} class="wd-mx__cell" x={(c % 6) * 8 + 0.9} y={Math.floor(c / 6) * 8 + 0.9} width="6.2" height="6.2" />
+                      ))}
+                      {MATRIX_LIT[k].map(([c, tone, delay]) => (
+                        <rect
+                          key={c}
+                          class={`wd-mx__fire is-${tone}`}
+                          x={(c % 6) * 8 + 0.9}
+                          y={Math.floor(c / 6) * 8 + 0.9}
+                          width="6.2"
+                          height="6.2"
+                          style={`animation-delay:${-delay}s`}
+                        />
+                      ))}
+                    </g>
+                  </g>
+                </g>
+              ))
+            ) : b.net ? (
+              <>
+                {/* behind the hub: the whole ring and the far spokes */}
+                <g transform="translate(0 24)">
+                  <g class="wd-nt wd-nt--top">
+                    <g transform={ON_TOP}>
+                      <circle class="wd-nt__ring" cx="24" cy="24" r={NET_RING} />
+                      <circle class="wd-nt__ring wd-nt__ring--in" cx="24" cy="24" r={NET_RING * 0.62} />
+                      {NET_NODES.filter((n) => !n.front).map((n) => (
+                        <path key={n.item} class="wd-nt__link" d={`M24 24L${n.u} ${n.w}`} />
+                      ))}
+                    </g>
+                  </g>
+                </g>
+                {NET_NODES.filter((n) => !n.front).map((n) => (
+                  <g key={n.item} class="wd-nt__orbit" style={`--a:${n.a};--b:${n.b}`}>
+                    <circle class="wd-sphere__body" cx={n.sx} cy={n.sy} r="5" />
+                    <circle class={`wd-nt__rim is-${n.item}`} cx={n.sx} cy={n.sy} r="5" />
+                  </g>
+                ))}
+                <circle class="wd-sphere__body" cx="50" cy="51" r="15" />
+                <circle class="wd-sphere__shade" cx="50" cy="51" r="15" />
+                <circle class="wd-sphere__shine" cx="50" cy="51" r="15" />
+                <circle class="wd-sphere__rim" cx="50" cy="51" r="15" />
+                {/* in front of the hub: the near half of the ring, near spokes and their pulses */}
+                <g transform="translate(0 24)">
+                  <g class="wd-nt wd-nt--top">
+                    <g transform={ON_TOP}>
+                      <path class="wd-nt__ring" d={NET_FRONT_ARC} />
+                      {NET_NODES.filter((n) => n.front).map((n) => (
+                        <path key={n.item} class="wd-nt__link" d={`M24 24L${n.u} ${n.w}`} />
+                      ))}
+                      {NET_NODES.map((n) => (
+                        <path key={n.item} class={`wd-nt__pulse is-${n.item}`} d={`M24 24L${n.u} ${n.w}`} pathLength="1" />
+                      ))}
+                    </g>
+                  </g>
+                </g>
+                {NET_NODES.filter((n) => n.front).map((n) => (
+                  <g key={n.item} class="wd-nt__orbit" style={`--a:${n.a};--b:${n.b}`}>
+                    <circle class="wd-sphere__body" cx={n.sx} cy={n.sy} r="5" />
+                    <circle class={`wd-nt__rim is-${n.item}`} cx={n.sx} cy={n.sy} r="5" />
+                  </g>
+                ))}
+              </>
+            ) : b.gpu ? (
+              <>
+                {GPU.map(([face, cls, d]) => (
+                  <g key={cls} class={cls}>
+                    <Face face={face} d={d} />
+                  </g>
+                ))}
+                <g class="wd-gp wd-gp--l">
+                  <g transform={GPU_L}>
+                    <rect class="wd-gp__shroud" x="1.2" y="1.2" width="40.6" height="19" rx="1" />
+                    {[11.5, 31.5].map((cx) => (
+                      <g key={cx} transform={`translate(${cx} 10.7)`}>
+                        <circle class="wd-gp__ring" r="8.6" />
+                        <g class="wd-gp__fan">
+                          <path class="wd-gp__blade" d={FAN_BLADES} />
+                        </g>
+                        <circle class="wd-gp__hub" r="1.9" />
+                      </g>
+                    ))}
+                    <rect class="wd-gp__gold" x="5" y="36.4" width="22" height="2" />
+                    <path class="wd-gp__notch" d="M11 36.4v2M13 36.4v2M15 36.4v2M17 36.4v2M19 36.4v2M21 36.4v2M23 36.4v2" />
+                  </g>
+                </g>
+                <g class="wd-gp wd-gp--r">
+                  <g transform={GPU_R}>
+                    <rect class="wd-gp__shroud" x="1.6" y="2" width="14" height="34.4" />
+                    {[6, 13, 20].map((y) => (
+                      <rect key={y} class="wd-gp__port" x="4" y={y} width="9.2" height="4.2" rx="0.5" />
+                    ))}
+                    <path class="wd-gp__notch" d="M4 29h9.2M4 31h9.2M4 33h9.2" />
+                  </g>
+                </g>
+              </>
+            ) : b.stairs ? (
+              STAIRS.map(([face, cls, d]) => (
+                <g key={cls + d} class={cls}>
+                  <path class="wd-body__back" d={d} />
+                  <Face face={face} d={d} />
+                </g>
+              ))
+            ) : b.stack ? (
+              // lowest layer first; each face is backed so the layer below does not show through
+              Array.from({ length: b.stack }, (_, n) => b.stack! - 1 - n).map((n) => (
+                <g key={n} class={n % 2 ? 'wd-layer' : 'wd-layer wd-layer--back'} transform={`translate(0 ${(n * (HEX_H + HEX_GAP)).toFixed(1)})`}>
+                  {/* the layer's underside, and the shadow it throws on whatever is beneath it */}
+                  <g transform={`translate(0 ${HEX_H + HEX_GAP})`}>
+                    <path class="wd-layer__shadow t" d={b.faces[0][1]} />
+                  </g>
+                  <g transform={`translate(0 ${HEX_H})`}>
+                    <path class="wd-layer__under t" d={b.faces[0][1]} />
+                  </g>
+                  {b.faces.map(([face, d]) => (
+                    <path key={face} class={`wd-body__back ${face}`} d={d} />
+                  ))}
+                  {b.faces.map(([face, d]) => (
+                    <Face key={face} face={face} d={d} />
+                  ))}
+                  {/* Six technologies on each wall, two across and three down; they ride the wall. */}
+                  {(['l', 'r'] as const).map((side, c) => (
+                    <g key={side} class={side}>
+                      <g transform={side === 'l' ? ON_LEFT : ON_RIGHT}>
+                        {/* the cube's corner marks and ruled lines, cut to the slab's height */}
+                        <path class="wd-slabmark wd-slabmark--tick" d={SLAB_TICKS} />
+                        <path class="wd-slabmark wd-slabmark--rule" d={SLAB_RULES} />
+                        {(STACK_TECH[n]?.[c] ?? []).map(([name, Logo], r) => {
+                          const x = (r % 2) * 21.5;
+                          const y = Math.floor(r / 2) * 7.2;
+                          return (
+                            <g key={name} class={['wd-stack__tech', tech.value === name && 'is-on']}>
+                              <rect
+                                class="wd-stack__hit"
+                                x={x + 0.8}
+                                y={1.6 + y}
+                                width="19.9"
+                                height="5.6"
+                                onPointerEnter$={() => (tech.value = name)}
+                                onClick$={() => (tech.value = name)}
+                              />
+                              <svg class={`wd-stack__logo is-${(n * 2 + c + r) % 4}`} x={x + 2} y={2.7 + y} width="3.3" height="3.3" viewBox="0 0 24 24">
+                                <Logo />
+                              </svg>
+                              <text class="wd-stack__label" x={x + 6.4} y={5.2 + y}>
+                                {name}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </g>
+                    </g>
+                  ))}
+                </g>
+              ))
             ) : (
-              b.faces.map(([face, d]) =>
-                face === 'bk' ? <path key={face + d} class="wd-body__back" d={d} /> : <Face key={face + d} face={face} d={d} />,
-              )
+              <>
+                {/* a solid backing under each face, so the page's grid cannot show through */}
+                {b.faces.map(([face, d]) => (
+                  <path key={`b${face}${d}`} class={`wd-body__back ${face}`} d={d} />
+                ))}
+                {b.faces.map(([face, d]) => (
+                  <Face key={face + d} face={face} d={d} />
+                ))}
+              </>
             )}
             {b.extra && (
               <g transform={b.extra}>
@@ -272,12 +671,148 @@ export const HeroCube = component$(() => {
               </g>
             )}
             {b.lines && !b.sphere && <path class="wd-body__line" d={b.lines} />}
+            {b.stack && (
+              <g class="wd-slice">
+                {CUBE_SLABS.map(([k, o, t, l, f, r]) => (
+                  <g key={k} class={`wd-slice__slab is-${k}`}>
+                    {/* each wall sits in a group that holds the cube's pose on that plane */}
+                    <g transform={`translate(0 ${o})`}>
+                      <g class="wd-slice__pose is-t">
+                        <path class="wd-body__back t" d={t} />
+                        <Face face="t" d={t} />
+                      </g>
+                    </g>
+                    <g class="wd-slice__pose is-l">
+                      <path class="wd-body__back l" d={l} />
+                      <Face face="l" d={l} />
+                      <g transform={`translate(0 ${o}) ${ON_LEFT}`}>
+                        <path class="wd-slabmark wd-slabmark--tick" d={SLAB_TICKS} />
+                        <path class="wd-slabmark wd-slabmark--rule" d={SLAB_RULES} />
+                      </g>
+                    </g>
+                    <g class="wd-slice__pose is-r">
+                      <path class="wd-body__back f" d={f} />
+                      <path class="wd-body__back r" d={r} />
+                      <Face face="f" d={f} />
+                      <Face face="r" d={r} />
+                      <g transform={`translate(0 ${o}) ${ON_RIGHT}`}>
+                        <path class="wd-slabmark wd-slabmark--tick" d={SLAB_TICKS} />
+                        <path class="wd-slabmark wd-slabmark--rule" d={SLAB_RULES} />
+                      </g>
+                    </g>
+                  </g>
+                ))}
+                <path class="wd-slice__cut wd-slice__cut--l" d={CUBE_CUT_L} pathLength="1" />
+                <path class="wd-slice__cut wd-slice__cut--r" d={CUBE_CUT_R} pathLength="1" />
+              </g>
+            )}
           </g>
           <g class={['wd-face', active === i && 'is-on']}>
+            {b.net && (
+              <>
+                <text class="wd-face__title" x="8" y="93" style="--i:0;--n:12">
+                  {s.name}
+                </text>
+                <text class="wd-face__count" x="8" y="97.5" style="--i:0;--n:6">
+                  {`0${i + 1} / 05`}
+                </text>
+                {NET_NODES.map((n) => (
+                  <g key={n.item} class="wd-nt__orbit" style={`--a:${n.a};--b:${n.b}`}>
+                    <text
+                      class="wd-face__item wd-nt__name"
+                      x={n.sx}
+                      y={n.front ? n.sy + 9.4 : n.sy - 7}
+                      text-anchor="middle"
+                      style={`--i:${n.item + 1};--n:${s.items[n.item][0].length}`}
+                    >
+                      {s.items[n.item][0]}
+                    </text>
+                  </g>
+                ))}
+              </>
+            )}
+            {b.gpu && (
+              <>
+                <g class="wd-gp wd-gp--t">
+                  <g transform={GPU_T}>
+                    <text class="wd-face__title" x="3" y="12.5" style="--i:0;--n:12">
+                      {s.name}
+                    </text>
+                    <text class="wd-face__count" x="45" y="12.5" text-anchor="end" style="--i:0;--n:6">
+                      {`0${i + 1} / 05`}
+                    </text>
+                  </g>
+                </g>
+                <g class="wd-gp wd-gp--l">
+                  <g transform={GPU_L}>
+                    {s.items.slice(0, 4).map(([title], n) => (
+                      <g key={title}>
+                        <rect class="wd-face__tick" x={3 + (n % 2) * 20} y={24.4 + Math.floor(n / 2) * 5.4} width="1" height="2.2" />
+                        <text class="wd-face__item" x={5.4 + (n % 2) * 20} y={26.5 + Math.floor(n / 2) * 5.4} style={`--i:${n + 1};--n:${title.length}`}>
+                          {title}
+                        </text>
+                      </g>
+                    ))}
+                  </g>
+                </g>
+              </>
+            )}
+            {b.stairs && (
+              <>
+                {/* Each block is a pile of equal slabs, one service per slab: two on the
+                    shortest, four on the next, and all six on the tallest. */}
+                <g class="wd-st wd-st--t0">
+                  <g transform={ON_TOP}>
+                    <text class="wd-face__title" x="3" y="10" style="--i:0;--n:12">
+                      {s.name}
+                    </text>
+                    <text class="wd-face__count" x="45" y="10" text-anchor="end" style="--i:0;--n:6">
+                      {`0${i + 1} / 05`}
+                    </text>
+                  </g>
+                </g>
+                {STAIR_BLOCKS.map(([side, end, h], k) => {
+                  const names = [...s.items.slice(0, 4).map(([t]) => t), ...MARKETING_EXTRAS];
+                  const seams = Array.from({ length: h / 8 - 1 }, (_, n) => (n + 1) * 8);
+                  // the two slabs in view on this block: the ones the block in front does not hide
+                  const top = names.length - 1 - k * 2;
+                  return (
+                    <>
+                      <g key={`l${k}`} class={`wd-st wd-st--l${k}`}>
+                        <g transform={side}>
+                          {/* only the seams in view: lower ones are behind the block in front */}
+                          <path class="wd-slab__seam" d={seams.filter((v) => v <= 16).map((v) => `M0 ${v}h43`).join('')} />
+                          {[top, top - 1].map((n, r) => (
+                            <g key={n}>
+                              <rect class={`wd-face__tick is-${n % 4}`} x="3" y={2.9 + r * 8} width="1" height="2.4" />
+                              <text class="wd-face__item wd-slab__name" x="5.6" y={5.2 + r * 8} style={`--i:${r + 1};--n:${names[n].length}`}>
+                                {names[n]}
+                              </text>
+                              <text class="wd-face__count" x="40" y={5.2 + r * 8} text-anchor="end" style={`--i:${r + 1};--n:2`}>
+                                {`0${n + 1}`}
+                              </text>
+                            </g>
+                          ))}
+                        </g>
+                      </g>
+                      <g key={`r${k}`} class="wd-st wd-st--r">
+                        <g transform={end}>
+                          <path class="wd-slab__seam" d={seams.map((v) => `M0 ${v}h${STAIR_END}`).join('')} />
+                        </g>
+                      </g>
+                    </>
+                  );
+                })}
+              </>
+            )}
             {/* Top face: who the service suits, over a faint plotted grid. */}
             <g class="wd-turn wd-turn--t">
             <g transform={b.top} class="wd-face__top">
               <path class="grid" d="M8 0v48M16 0v48M24 0v48M32 0v48M40 0v48M0 8h48M0 16h48M0 24h48M0 32h48M0 40h48" />
+              {/* One square per grid cell: each lights under the pointer and fades after it. */}
+              {Array.from({ length: 36 }, (_, c) => (
+                <rect key={c} class="wd-face__cell" x={(c % 6) * 8} y={Math.floor(c / 6) * 8} width="8" height="8" />
+              ))}
               <rect class="cellhi" x={8 + ((i * 2) % 4) * 8} y={8 + (i % 3) * 8} width="8" height="8" />
               <rect class="cellhi2" x={24 - ((i * 3) % 3) * 8} y={32 - (i % 2) * 8} width="8" height="8" />
               <text class="wd-face__kicker" x="5" y="22" style="--i:0;--n:8">
@@ -296,42 +831,33 @@ export const HeroCube = component$(() => {
             </g>
             <g class={['wd-turn', i === 0 ? 'wd-turn--r' : 'wd-turn--l']}>
             <g transform={i === 0 ? b.right : b.left}>
-              <path class="tickmarks" d="M1.5 5V1.5H5M38 1.5h3.5V5M1.5 43v3.5H5M38 46.5h3.5V43" />
-              <path class="rule" d="M4 13.6h35" />
-              <text class="wd-face__title" x="4" y="11" style="--i:0;--n:12">
-                {s.name}
-              </text>
-              {/* The count shares the title's line, so it steps aside for a long name. */}
-              {s.name.length < 10 && (
-                <text class="wd-face__count" x="39" y="11" text-anchor="end" style="--i:0;--n:6">
-                  {`0${i + 1} / 05`}
-                </text>
-              )}
-              {s.items.slice(0, 4).map(([title], n) => (
-                <g key={title}>
-                  <rect class="wd-face__tick" x="4" y={17.5 + n * 6.2} width="1" height="2.2" />
-                  <text class="wd-face__item" x="6.6" y={19.6 + n * 6.2} style={`--i:${n + 1};--n:${title.length}`}>
-                    {title}
-                  </text>
-                  {n < 3 && <path class="rule" d={`M4 ${22.2 + n * 6.2}h35`} />}
-                </g>
-              ))}
-              <path class="rule" d="M4 41.4h35" />
-              {SERVICES.map((_, n) => (
-                <rect key={n} class={n === i ? 'wd-face__pip is-on' : 'wd-face__pip'} x={4 + n * 2.6} y="43.2" width="1.7" height="1.7" />
-              ))}
-              <text class="wd-face__count" x="39" y="44.8" text-anchor="end" style="--i:5;--n:10">
-                webdev.ca
-              </text>
+              <ListFace i={i} page={page.value} />
+              <rect class="wd-face__hit" x="0" y="0" width="43" height="48" onClick$={() => page.value++} />
             </g>
             </g>
             <g class={['wd-turn', i === 0 ? 'wd-turn--l' : 'wd-turn--r']}>
             <g transform={i === 0 ? b.left : b.right}>
               <path class="tickmarks" d="M1.5 5V1.5H5M38 1.5h3.5V5M1.5 43v3.5H5M38 46.5h3.5V43" />
               <path class="grid" d="M0 12h43M0 24h43M0 36h43M10.75 0v48M21.5 0v48M32.25 0v48" />
-              <g class="wd-face__art">
-                <FaceArt i={i} />
-              </g>
+              {b.stack && TECH_CODE[tech.value] ? (
+                <g key={tech.value} class="wd-code">
+                  <rect class="wd-code__win" x="1.5" y="3" width="40" height="42" />
+                  <path class="wd-code__bar" d="M1.5 9.4h40" />
+                  <text class="wd-code__file" x="4.4" y="7.6">
+                    {TECH_CODE[tech.value].file}
+                  </text>
+                  <text class="wd-code__file" x="39" y="7.6" text-anchor="end">
+                    {tech.value}
+                  </text>
+                  {TECH_CODE[tech.value].lines.map((line, n) => (
+                    <CodeLine key={n} text={line} y={15.4 + n * 5} />
+                  ))}
+                </g>
+              ) : (
+                <g class="wd-face__art">
+                  <FaceArt i={i} />
+                </g>
+              )}
             </g>
             </g>
           </g>

@@ -22,7 +22,7 @@ import { SITE } from '../../site';
 import { BoltMark } from '../logo';
 
 const KINDS = ['New website', 'Redesign', 'Online store', 'Portal or web app'];
-const EXTRAS = ['Logo and branding', 'Copywriting', 'Search setup', 'Hosting and care', 'English and French', 'AI assistant'];
+const EXTRAS = ['Logo and branding', 'Copywriting', 'Search / SEO', 'Hosting and care', 'English and French', 'AI assistant'];
 const TIMELINES = ['No fixed date', 'Within three months', 'As soon as possible'];
 const BUDGETS = ['Under $5,000', '$5,000 to $15,000', '$15,000 to $40,000', 'Over $40,000', 'Not sure yet'];
 const INDUSTRIES = ['Construction and trades', 'Retail', 'Manufacturing', 'Professional services', 'Hospitality and tourism', 'Health and wellness', 'Non-profit', 'Technology', 'Other'];

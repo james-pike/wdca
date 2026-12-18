@@ -8,7 +8,7 @@ import { FacePic } from '../service-cube';
 export const SERVICES = [
   {
     name: 'Design',
-    lead: 'A look that is yours, and a layout people can use without thinking.',
+    lead: 'Your own look, on pages people can use.',
     body: 'We start from your brand, or build one with you, and turn it into a set of colours, type and components that every page shares.',
     items: [
       ['Brand and logo', 'Wordmarks, icons and colour systems drawn as clean vector paths.'],
@@ -22,7 +22,7 @@ export const SERVICES = [
   },
   {
     name: 'Development',
-    lead: 'Hand-built sites and web apps that open instantly.',
+    lead: 'Hand-built sites that open instantly.',
     body: 'We write the site in Qwik, so visitors get a finished page first and the code for a menu or a cart only when they reach for it.',
     items: [
       ['Marketing sites', 'Pages you can edit, that stay fast as they grow.'],
@@ -33,13 +33,23 @@ export const SERVICES = [
       ['English and French', 'One site in both languages, with a switch that keeps your place.'],
     ],
     fits: 'Stores, portals and custom tools',
+    feature: {
+      title: 'The stack',
+      text: 'We pick the tools to suit the job. These are the ones we reach for most, from the page in the browser down to the database and the services behind it.',
+      specs: [
+        ['Front end', 'Qwik, Qwik City, TypeScript, Tailwind CSS'],
+        ['Data', 'PostgreSQL, SQLite, Redis'],
+        ['Services', 'Rust, Node.js, Python'],
+        ['Hosting', 'Cloudflare, Vercel, Docker'],
+      ],
+    },
   },
   {
     name: 'Marketing',
     lead: 'Get found, then make the visit count.',
     body: 'A fast page is the start. We set up the parts that bring people in and show you what they do once they arrive.',
     items: [
-      ['Search setup', 'Titles, descriptions, structured data and a sitemap on every page.'],
+      ['Search / SEO', 'Titles, descriptions, structured data and a sitemap on every page.'],
       ['Content', 'Service pages, landing pages and articles written for your customers.'],
       ['Email', 'Order, welcome and follow-up emails that match your brand.'],
       ['Measurement', 'Privacy-friendly analytics and a plain monthly summary.'],
@@ -48,7 +58,7 @@ export const SERVICES = [
   },
   {
     name: 'Hosting',
-    lead: 'Served from the edge, looked after by the people who built it.',
+    lead: 'Hosted at the edge, run by its builders.',
     body: 'Your site is published to a global network and cached close to each visitor. We watch it, update it and keep the backups.',
     items: [
       ['Edge delivery', 'Pages and images cached in data centres near your visitors.'],
@@ -60,7 +70,7 @@ export const SERVICES = [
   },
   {
     name: 'AI',
-    lead: 'Useful automation, added where it saves someone real time.',
+    lead: 'Automation where it saves real time.',
     body: 'We add AI to a site or an internal tool when there is a clear job for it, and keep a person in charge of anything that matters.',
     items: [
       ['Site assistants', 'Answers drawn from your own pages, products and policies.'],

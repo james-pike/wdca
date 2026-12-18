@@ -27,6 +27,39 @@ export default component$(() => {
     { strategy: 'document-ready' },
   );
 
+  // A bordered box inside a cell carries its own grid. Slide that grid so its lines continue
+  // the cell's pattern, as if both were cut from one sheet, wherever the box happens to sit.
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(
+    ({ track, cleanup }) => {
+      track(() => loc.url.pathname);
+      const register = () => {
+        const pitch = parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75;
+        document.querySelectorAll<HTMLElement>('.wd-cells > :not(.wd-cells) :is(.wd-facepic, .wd-faqgroup, pre.wd-code)').forEach((box) => {
+          const cell = box.closest<HTMLElement>('.wd-cells > :not(.wd-cells)');
+          if (!cell) return;
+          const b = box.getBoundingClientRect();
+          const c = cell.getBoundingClientRect();
+          const dx = b.left + box.clientLeft - (c.left + cell.clientLeft);
+          const dy = b.top + box.clientTop - (c.top + cell.clientTop);
+          box.style.setProperty('--gx', `${(-(((dx % pitch) + pitch) % pitch)).toFixed(2)}px`);
+          box.style.setProperty('--gy', `${(-(((dy % pitch) + pitch) % pitch)).toFixed(2)}px`);
+        });
+      };
+      register();
+      const ro = new ResizeObserver(register);
+      ro.observe(document.body);
+      // tabs and accordions redraw or move the boxes
+      const later = () => setTimeout(register, 700);
+      document.addEventListener('click', later);
+      cleanup(() => {
+        ro.disconnect();
+        document.removeEventListener('click', later);
+      });
+    },
+    { strategy: 'document-ready' },
+  );
+
   return (
     <>
       <a href="#main" class="wd-skip">
@@ -37,10 +70,6 @@ export default component$(() => {
         <Slot />
       </main>
       <Footer />
-      {/* A blank stretch below the footer for checking load: nothing here moves. */}
-      <div class="wd-quiet" aria-hidden="true">
-        <p>Quiet zone: nothing on screen is animating here.</p>
-      </div>
       <SolidDefs />
       <MotionList />
     </>
