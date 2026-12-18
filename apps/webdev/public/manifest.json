@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "name": "webdev.ca",
+  "short_name": "webdev.ca",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a1230",
+  "theme_color": "#0a1230",
+  "description": "Web design, development, marketing and hosting from Canada.",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

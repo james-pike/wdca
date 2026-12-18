@@ -1,0 +1,2902 @@
+@layer theme, base, qwik-ui, popover-polyfill, components, utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@source "../../../packages/kit-styled";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Poppins, self-hosted: no third-party font request, cached for a year. */
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/poppins-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/poppins-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Poppins';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/poppins-700.woff2') format('woff2');
+}
+
+@layer theme {
+  /* webdev.ca brand: blue for "web", white for "dev", red for ".ca".
+     Light mode is the white of "dev" turned into the page; the wordmark's
+     "dev" then takes the ink colour so it stays readable. */
+  :root {
+    --web: #1d4fe0;
+    --ca: #d81e2a;
+    --zap: #f2b100;
+    --ink: #0a1230;
+
+    --background: #f6f8ff;
+    --foreground: var(--ink);
+    --muted: #e7ecfb;
+    --muted-foreground: #46507a;
+    --popover: #ffffff;
+    --popover-foreground: var(--ink);
+    --card: #ffffff;
+    --card-foreground: var(--ink);
+    --border: #cdd6f2;
+    --input: #b9c4ea;
+    --primary: var(--web);
+    --primary-foreground: #ffffff;
+    --secondary: var(--ca);
+    --secondary-foreground: #ffffff;
+    --tertiary: var(--primary);
+    --tertiary-foreground: var(--primary-foreground);
+    --quad: var(--secondary);
+    --quad-foreground: var(--secondary-foreground);
+    --accent: #dde5fb;
+    --accent-foreground: var(--ink);
+    --alert: var(--ca);
+    --alert-foreground: #ffffff;
+    --ring: var(--web);
+    --border-width: 0px;
+    --stroke-width: 1px;
+    --border-radius: 0.125rem;
+    --shadow-base: none;
+    --shadow-2xs: 0 1px rgb(10 18 48 / 0.05);
+    --shadow-xs: 0 1px 2px 0 rgb(10 18 48 / 0.06);
+    --shadow-sm: 0 1px 2px 0 rgb(10 18 48 / 0.08);
+    --shadow-md: 0 6px 14px -6px rgb(10 18 48 / 0.18);
+    --shadow-lg: 0 14px 30px -12px rgb(10 18 48 / 0.28);
+    --shadow-xl: 0 24px 48px -16px rgb(10 18 48 / 0.34);
+    --shadow-2xl: 0 32px 64px -20px rgb(10 18 48 / 0.45);
+    --shadow-inner: inset 0 1px 2px rgb(10 18 48 / 0.06);
+    --transform-press: scale(0.97);
+    --header-h: 3.5rem;
+    --brand-font: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  .dark {
+    --web: #3d78ff;
+    --ca: #f0323d;
+    --zap: #ffcb3d;
+
+    --background: #0a1230;
+    --foreground: #f6f8ff;
+    --muted: #131d49;
+    --muted-foreground: #a9b5e0;
+    --popover: #0e1840;
+    --popover-foreground: #f6f8ff;
+    --card: #0e1840;
+    --card-foreground: #f6f8ff;
+    --border: #23306b;
+    --input: #2e3d82;
+    --primary: var(--web);
+    --primary-foreground: #ffffff;
+    --secondary: var(--ca);
+    --secondary-foreground: #ffffff;
+    --accent: #18245a;
+    --accent-foreground: #f6f8ff;
+    --alert: var(--ca);
+    --alert-foreground: #ffffff;
+    --ring: #8fb0ff;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+    --shadow-md: 0 6px 14px -6px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 14px 30px -12px rgb(0 0 0 / 0.6);
+  }
+
+  @theme {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-tertiary: var(--tertiary);
+    --color-tertiary-foreground: var(--tertiary-foreground);
+    --color-quad: var(--quad);
+    --color-quad-foreground: var(--quad-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-alert: var(--alert);
+    --color-alert-foreground: var(--alert-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --font-sans: var(--brand-font);
+    --color-web: var(--web);
+    --color-ca: var(--ca);
+    --color-zap: var(--zap);
+    --radius-xs: var(--border-radius);
+    --radius-sm: calc(var(--border-radius) + 0.125rem);
+    --radius-md: calc(var(--border-radius) + 0.375rem);
+    --radius-lg: calc(var(--border-radius) + 0.5rem);
+    --radius-xl: calc(var(--border-radius) + 0.75rem);
+    --radius-2xl: calc(var(--border-radius) + 1rem);
+    --radius-3xl: calc(var(--border-radius) + 1.5rem);
+    --shadow-base: var(--shadow-base);
+    --shadow-2xs: var(--shadow-2xs);
+    --shadow-xs: var(--shadow-xs);
+    --shadow-sm: var(--shadow-sm);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --shadow-xl: var(--shadow-xl);
+    --shadow-2xl: var(--shadow-2xl);
+    --shadow-inner: var(--shadow-inner);
+    --default-border-width: calc(var(--border-width) + 1px);
+    --border-width-base: var(--border-width);
+    --border-width-2: calc(var(--border-width) + 2px);
+    --border-width-4: calc(var(--border-width) + 4px);
+    --border-width-8: calc(var(--border-width) + 8px);
+    --stroke-width-0: 0px;
+    --stroke-width-base: var(--stroke-width);
+    --stroke-width-1: calc(var(--stroke-width) + 1px);
+    --stroke-width-2: calc(var(--stroke-width) + 2px);
+    --animate-accordion-down: collapsible-down 0.2s ease-out forwards;
+    --animate-accordion-up: collapsible-up 0.2s ease-out forwards;
+
+    @keyframes collapsible-down {
+      from {
+        height: 0;
+      }
+      to {
+        height: var(--qwikui-collapsible-content-height);
+      }
+    }
+    @keyframes collapsible-up {
+      from {
+        height: var(--qwikui-collapsible-content-height);
+      }
+      to {
+        height: 0;
+      }
+    }
+  }
+}
+
+@utility press {
+  transform: var(--transform-press);
+}
+@utility border-width-* {
+  /* prettier-ignore */
+  border: --value(--border-width-*);
+}
+@utility stroke-width-* {
+  /* prettier-ignore */
+  stroke: --value(--stroke-width-*);
+}
+@utility shadow-* {
+  /* prettier-ignore */
+  box-shadow: --value(--shadow-*);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Guard against stray horizontal overflow. `clip` (not `hidden`) doesn't
+       create a scroll container, so it leaves position: sticky working. */
+    overflow-x: clip;
+  }
+}
+
+/* ================================================================ webdev.ca
+   Site styles. Everything below is the agency site's own layer on top of the
+   Qwik UI tokens above. Spacing is deliberately tight: sections sit 2.5–4rem
+   apart and content blocks 0.75rem apart. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 0.5rem);
+}
+body {
+  font-family: var(--brand-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--web);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.wd-wrap {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .wd-wrap { padding-inline: 1.5rem; }
+}
+.wd-section { padding-block: 2.5rem; }
+@media (min-width: 768px) {
+  .wd-section { padding-block: 4rem; }
+}
+
+.wd-display {
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.wd-h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.wd-lead {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+  color: var(--muted-foreground);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.wd-q {
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.wd-skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 60;
+  padding: 0.5rem 0.75rem;
+  background: var(--web);
+  color: #fff;
+  font-weight: 500;
+}
+.wd-skip:focus { top: 0.5rem; }
+
+/* ------------------------------------------------------------------ logo */
+/* Three blocks, like the ice pop on its side. Fixed colours on every theme. */
+.wd-logo { flex: none; }
+.wd-logo .wd-blk-web { fill: #2f66f5; }
+.wd-logo .wd-blk-dev { fill: #fff; }
+.wd-logo .wd-blk-ca { fill: #e4252f; }
+.wd-logo .wd-web, .wd-logo .wd-ca { fill: #fff; }
+.wd-logo .wd-dev { fill: #0a1230; }
+:root:not(.dark) .wd-logo { filter: drop-shadow(0 0 0.5px rgb(10 18 48 / 0.55)); }
+
+/* ------------------------------------------------------------------ hero */
+.wd-hero {
+  background:
+    radial-gradient(60rem 28rem at 78% 30%, color-mix(in oklab, var(--web) 26%, transparent), transparent 70%),
+    var(--background);
+}
+.wd-sky { position: absolute; inset: 0; pointer-events: none; }
+.wd-sky i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--foreground);
+  opacity: 0.55;
+}
+:root:not(.dark) .wd-sky i { background: var(--web); opacity: 0.35; }
+
+.wd-strike__bolt { fill: var(--web); }
+.wd-strike__glow {
+  fill: var(--web);
+  filter: blur(34px);
+  opacity: 0.55;
+}
+.wd-strike__dot { fill: var(--ca); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The bolt is revealed tip-first, top to bottom, then flashes white once. */
+  .wd-strike__bolt {
+    animation:
+      wd-strike 0.42s cubic-bezier(0.7, 0, 0.9, 0.4) 0.15s both,
+      wd-flash 0.5s ease-out 0.55s both;
+  }
+  .wd-strike__glow { animation: wd-glow 0.9s ease-out 0.5s both; }
+  .wd-strike__dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wd-dot 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 0.6s both;
+  }
+}
+@keyframes wd-strike {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes wd-flash {
+  from { fill: #fff; }
+  to { fill: var(--web); }
+}
+@keyframes wd-glow {
+  from { opacity: 0; }
+  30% { opacity: 1; }
+  to { opacity: 0.55; }
+}
+@keyframes wd-dot {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------ shared bits */
+/* Cells separated by hairlines, like a ruled sheet: no card-in-card gaps. */
+.wd-grid-lines {
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--border);
+  overflow: hidden;
+}
+.wd-grid-lines > * { background: var(--background); }
+
+/* Step number. Only used where the content is a real sequence. */
+.wd-num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--web);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  /* Slanted like the bolt's strokes. */
+  clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+}
+
+.wd-code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  line-height: 1.55;
+  background: color-mix(in oklab, var(--muted) 60%, transparent);
+}
+
+.wd-mock-img {
+  background: linear-gradient(120deg, var(--web), color-mix(in oklab, var(--web) 40%, var(--ca)));
+}
+
+/* Tabs: selected tab is solid brand blue. */
+.wd-tabs { padding: 0.1875rem; scrollbar-width: none; }
+.wd-tabs [role='tab'][aria-selected='true'] {
+  background: var(--web);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Brief builder: chosen option is solid blue. */
+.wd-pick[aria-pressed='true'],
+.wd-pick[data-pressed] {
+  background: var(--web);
+  border-color: var(--web);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------- carousel */
+.wd-carousel [data-qui-carousel-slide] { --slides-per-view: 1; }
+@media (min-width: 640px) {
+  .wd-carousel [data-qui-carousel-slide] { --slides-per-view: 2; }
+}
+@media (min-width: 1024px) {
+  .wd-carousel [data-qui-carousel-slide] { --slides-per-view: 3; }
+}
+.wd-bullet {
+  width: 1.5rem;
+  height: 0.25rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--border);
+}
+.wd-bullet[data-active] { background: var(--web); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* List marker: a short slanted stroke, cut at the bolt's angle. */
+.wd-tick {
+  flex: none;
+  width: 0.5rem;
+  height: 0.875rem;
+  background: var(--web);
+  clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%);
+}
+
+/* ------------------------------------------------------------- containers */
+/* One framed panel per section. --accent colours the slanted flag that sits
+   on its top edge, the same stroke that leads into the W. */
+.wd-box {
+  --accent: var(--web);
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: var(--card);
+}
+.wd-box::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 1rem;
+  width: 4.5rem;
+  height: 0.3125rem;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.3125rem) 100%, 0 100%);
+  z-index: 1;
+}
+.wd-acc-zap { --accent: var(--zap); }
+.wd-acc-ca { --accent: var(--ca); }
+
+/* Cells inside a panel, split by hairlines instead of gaps. */
+.wd-cells > * { background: var(--card); }
+.wd-cells {
+  gap: 1px;
+  background: var(--border);
+}
+.wd-box__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--muted) 55%, transparent);
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.wd-box .wd-tabs { background: color-mix(in oklab, var(--muted) 55%, transparent); }
+
+/* Accent variants. Yellow carries dark ink so the number stays readable. */
+.wd-num--zap { background: var(--zap); color: var(--ink); }
+.wd-num--ca { background: var(--ca); }
+.wd-cycle > :nth-child(3n + 2) .wd-tick { background: var(--zap); }
+.wd-cycle > :nth-child(3n + 3) .wd-tick { background: var(--ca); }
+.wd-chip {
+  display: inline-block;
+  padding: 0.0625rem 0.4375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--web);
+  color: #fff;
+}
+.wd-chip--zap { background: var(--zap); color: var(--ink); }
+
+/* Four-point sparks in the hero sky. */
+.wd-sky .wd-spark {
+  border-radius: 0;
+  background: var(--zap);
+  opacity: 0.95;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+:root:not(.dark) .wd-sky .wd-spark { background: var(--zap); opacity: 1; }
+
+/* Brand stripe: blue for web, white for dev, red for .ca. */
+.wd-stripe { display: grid; grid-template-columns: 3fr 3fr 2fr; height: 0.25rem; }
+.wd-stripe i:nth-child(1) { background: var(--web); }
+.wd-stripe i:nth-child(2) { background: var(--foreground); }
+.wd-stripe i:nth-child(3) { background: var(--ca); }
+
+/* Open question: yellow marker down its left edge. */
+.wd-faq [data-open] > h3 button,
+.wd-faq [data-state='open'] { color: inherit; }
+@media (max-width: 767px) {
+  /* On phones the headline fills the sky; keep sparks clear of it. */
+  .wd-sky .wd-spark:nth-of-type(n) { display: none; }
+  .wd-sky .wd-spark:last-of-type { display: block; }
+}
+
+/* ------------------------------------------------------- background shapes */
+/* Sections are divided into faint blocks, with the odd circle and triangle,
+   echoing the wireframes on the work cards. */
+.wd-section, .wd-hero { position: relative; }
+.wd-section > .wd-wrap { position: relative; }
+.wd-shapes {
+  position: absolute;
+  inset: 0;
+  /* Shapes may run on into the next section, but never sideways off the page. */
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+}
+.wd-sh {
+  position: absolute;
+  display: block;
+  background: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+}
+:root:not(.dark) .wd-sh { background: color-mix(in oklab, var(--web) 6%, transparent); }
+.wd-sh--ci { border-radius: 50%; }
+.wd-sh--tri { clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+.wd-sh--tri-r { clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.wd-sh.is-web { background: var(--web); opacity: 0.85; }
+.wd-sh.is-zap { background: var(--zap); opacity: 0.9; }
+.wd-sh.is-ca { background: var(--ca); opacity: 0.85; }
+.wd-sh.is-line {
+  background: none;
+  border: 1px solid color-mix(in oklab, var(--foreground) 13%, transparent);
+}
+:root:not(.dark) .wd-sh.is-line { background: none; border-color: color-mix(in oklab, var(--web) 22%, transparent); }
+@media (max-width: 767px) {
+  /* Coloured shapes would sit under the headings on a phone. */
+  .wd-sh.is-web, .wd-sh.is-zap, .wd-sh.is-ca, .wd-sh.is-line { display: none; }
+}
+
+/* Shape drawn in the corner of a cell (process steps, question panel). */
+.wd-glyph {
+  display: block;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--web);
+}
+.wd-glyph--ci { border-radius: 50%; }
+.wd-glyph--tri { clip-path: polygon(0 100%, 50% 6%, 100% 100%); }
+.wd-glyph--bars {
+  background: linear-gradient(var(--zap) 0 0) 0 0 / 100% 28% no-repeat,
+    linear-gradient(var(--zap) 0 0) 0 50% / 62% 28% no-repeat,
+    linear-gradient(var(--zap) 0 0) 0 100% / 82% 28% no-repeat;
+}
+.wd-glyph.is-zap { background-color: var(--zap); }
+.wd-glyph.is-ca { background-color: var(--ca); }
+.wd-glyph.is-soft { opacity: 0.9; }
+
+/* --------------------------------------------------- work-card wireframes */
+/* A small browser window: a bar of three dots and an address field, then a
+   body of cells laid out like the kind of site the card describes. */
+.wd-wire {
+  aspect-ratio: 16 / 8.6;
+  padding: 0.625rem 0.75rem 0.75rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.5rem;
+  background:
+    linear-gradient(color-mix(in oklab, var(--web) 22%, var(--card)), color-mix(in oklab, var(--web) 10%, var(--card)));
+  border-bottom: 1px solid var(--border);
+}
+.wd-wire__bar { display: flex; align-items: center; gap: 0.25rem; }
+.wd-wire__bar b { width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: var(--ca); }
+.wd-wire__bar b:nth-child(2) { background: var(--zap); }
+.wd-wire__bar b:nth-child(3) { background: var(--web); margin-right: 0.25rem; }
+.wd-wire__bar u {
+  flex: 1;
+  height: 0.4375rem;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+.wd-wire__bar s {
+  display: block;
+  height: 100%;
+  width: 38%;
+  background: var(--web);
+  transform-origin: 0 50%;
+}
+.wd-wire__body { display: grid; gap: 0.375rem; min-height: 0; perspective: 30rem; }
+.wd-wire--grid .wd-wire__body { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+.wd-wire--list .wd-wire__body { grid-template-rows: repeat(5, 1fr); }
+.wd-wire--table .wd-wire__body { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, 1fr); }
+.wd-wire--calendar .wd-wire__body { grid-template-columns: repeat(7, 1fr); grid-template-rows: repeat(2, 1fr); }
+.wd-wire--page .wd-wire__body { grid-template-columns: 1.4fr 1fr; grid-template-rows: repeat(3, 1fr); }
+.wd-wire--page .wd-cell { grid-column: 1; }
+.wd-wire--page .wd-cell--scene { grid-column: 2; grid-row: 1 / span 3; }
+.wd-cell--order { width: 38%; }
+
+/* ---- cells */
+.wd-cell {
+  --acc: var(--zap);
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--foreground) 17%, transparent);
+  color: var(--foreground);
+  transition: background-color 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.2s;
+}
+.wd-cell.is-web { background: var(--web); color: #fff; }
+.wd-cell.is-zap { --acc: var(--ca); background: var(--zap); color: var(--ink); }
+.wd-cell.is-ca { background: var(--ca); color: #fff; }
+.wd-cell.is-dot {
+  --acc: var(--ca);
+  width: min(100%, 2.5rem);
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--zap);
+  color: var(--ink);
+}
+.wd-cell {
+  --fill: var(--web);
+  --glow: var(--web);
+}
+.wd-cell.is-web { --fill: color-mix(in oklab, var(--web) 76%, #fff); }
+.wd-cell.is-zap, .wd-cell.is-dot { --fill: color-mix(in oklab, var(--zap) 78%, #fff); --glow: var(--zap); }
+.wd-cell.is-ca { --fill: color-mix(in oklab, var(--ca) 84%, #fff); --glow: var(--ca); }
+/* The fill is its own layer, so each block can be flooded in a different way. */
+.wd-cell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--fill);
+  transition: clip-path 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.wd-fx-0::before { clip-path: circle(0% at 50% 50%); }
+.wd-fx-1::before { clip-path: inset(100% 0 0 0); }
+.wd-fx-2::before { clip-path: inset(0 100% 0 0); }
+.wd-fx-3::before { clip-path: polygon(0 0, 0 0, 0 0); }
+.wd-fx-4::before { clip-path: inset(50% 0 50% 0); }
+.wd-fx-5::before { clip-path: circle(0% at 100% 100%); }
+.wd-fx-6::before { clip-path: inset(0 50% 0 50%); }
+.wd-fx-7::before { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+.wd-fx-0:is(:hover, .is-on)::before { clip-path: circle(125% at 50% 50%); }
+.wd-fx-1:is(:hover, .is-on)::before,
+.wd-fx-2:is(:hover, .is-on)::before,
+.wd-fx-4:is(:hover, .is-on)::before,
+.wd-fx-6:is(:hover, .is-on)::before { clip-path: inset(0); }
+.wd-fx-3:is(:hover, .is-on)::before { clip-path: polygon(0 0, 260% 0, 0 260%); }
+.wd-fx-5:is(:hover, .is-on)::before { clip-path: circle(190% at 100% 100%); }
+.wd-fx-7:is(:hover, .is-on)::before { clip-path: polygon(50% -150%, 250% 50%, 50% 250%, -150% 50%); }
+.wd-cell--scene::before { display: none; }
+
+.wd-cell:is(:hover, .is-on) {
+  z-index: 1;
+  color: #fff;
+  transform: scale(1.045);
+  box-shadow: 0 0 0 1px color-mix(in oklab, #fff 30%, transparent), 0 0.5rem 1.25rem -0.5rem var(--glow);
+}
+.wd-cell:is(.is-zap, .is-dot):is(:hover, .is-on) { color: var(--ink); }
+/* Corners: some blocks round off, one becomes a pill. */
+.wd-mv-4:is(:hover, .is-on) { border-radius: 0.875rem; }
+.wd-mv-7:is(:hover, .is-on) { border-radius: 0 1.25rem 0 1.25rem; }
+.wd-mv-9:is(:hover, .is-on) { border-radius: 999px; }
+.wd-cell { transition: background-color 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.2s, border-radius 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.wd-cell--scene { background: color-mix(in oklab, var(--web) 62%, var(--card)); }
+
+/* ---- glyphs */
+.wd-g {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 62%;
+  max-height: 2.125rem;
+  aspect-ratio: 1;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.wd-g--row {
+  width: calc(100% - 0.875rem);
+  height: 58%;
+  max-height: none;
+  aspect-ratio: auto;
+  stroke-width: 1.5;
+}
+.wd-g * { transform-box: fill-box; transform-origin: center; }
+.wd-g .f, .wd-g .a { fill: currentColor; stroke: none; }
+.wd-g .d { stroke-dasharray: var(--l); }
+.wd-g .r0 { opacity: 0; }
+.wd-g--user .p0, .wd-g--chart .p3 { opacity: 0; }
+.wd-g--paid .p1 { transform: rotate(-90deg); }
+.wd-cell:is(:hover, .is-on) .wd-g { opacity: 1; }
+.wd-cell:is(:hover, .is-on) .wd-g .a { fill: var(--acc); }
+.wd-cell:is(:hover, .is-on) .wd-g .as { stroke: var(--acc); }
+.wd-cell:is(:hover, .is-on) .wd-g .r0 { opacity: 1; }
+/* While one cell is live, the rest of its window steps back. */
+.wd-wire:hover .wd-cell:not(:hover) .wd-g { opacity: 0.3; }
+
+/* ---- the picture on the company-site card */
+.wd-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wd-scene * { transform-box: fill-box; transform-origin: center; }
+.wd-scene__sun { fill: var(--zap); }
+.wd-scene__halo { fill: var(--zap); opacity: 0.22; }
+.wd-scene__cloud { fill: #fff; opacity: 0.85; }
+.wd-scene__hill1 { fill: color-mix(in oklab, var(--ink) 62%, var(--web)); }
+.wd-scene__hill2 { fill: color-mix(in oklab, var(--ink) 30%, var(--web)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The block itself moves too, a different way for each neighbour. */
+  .wd-mv-0:is(:hover, .is-on) { animation: wdc-squash 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .wd-mv-1:is(:hover, .is-on) { animation: wdc-tilt 0.6s ease-out both; }
+  .wd-mv-2:is(:hover, .is-on) { animation: wdc-flipx 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  .wd-mv-3:is(:hover, .is-on) { animation: wdc-lean 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-mv-4:is(:hover, .is-on) { animation: wdc-lift 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-mv-5:is(:hover, .is-on) { animation: wdc-flipy 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  .wd-mv-6:is(:hover, .is-on) { animation: wdc-jiggle 0.6s ease-in-out both; }
+  .wd-mv-7:is(:hover, .is-on) { animation: wdc-drop 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-mv-8:is(:hover, .is-on) { animation: wdc-slide 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-mv-9:is(:hover, .is-on) { animation: wdc-stretch 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-wire:hover .wd-wire__bar s { animation: wdg-load 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--shirt .p1 { transform-origin: 50% 0; animation: wdg-swing 0.9s ease-in-out both, wdg-swatch 2.4s steps(1) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--tag .p1 { transform-box: view-box; transform-origin: 8px 8px; animation: wdg-swing 1.1s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--cart .p1 { animation: wdg-rollin 0.4s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--cart .p2 { animation: wdg-dropin 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--heart .p1 { fill: var(--ca); stroke: var(--ca); animation: wdg-beat 0.9s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--stars .p1 { fill: var(--acc); animation: wdg-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.00s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--stars .p2 { fill: var(--acc); animation: wdg-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.14s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--stars .p3 { fill: var(--acc); animation: wdg-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.28s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--box .p1 { animation: wdg-rollin 0.45s ease-out both, wdg-bob 0.5s ease-in-out 0.45s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--box .p2 { animation: wdg-dash 0.35s linear infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--user .p0 { animation: wdg-ripple 1.1s ease-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--user .p2 { transform-origin: 0 50%; animation: wdg-type 0.45s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--user .p3 { transform-origin: 0 50%; animation: wdg-type 0.45s ease-out 0.15s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--user .p4 { animation: wdg-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.4s both, wdg-blink 1.2s ease-in-out 0.8s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--allow .p1 { transform-origin: 0 50%; animation: wdg-type 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--lang .p1 { animation: wdg-knob 1.6s cubic-bezier(0.5, 0, 0.3, 1.4) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--lang .p2 { animation: wdg-blink 1.6s steps(1) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--tick .p1 { animation: wdg-draw 0.3s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--tick .p2 { animation: wdg-draw 0.45s ease-out 0.25s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--order .p1 { animation: wdg-turn 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--order .p2 { transform-origin: 0 50%; animation: wdg-type 0.4s ease-out 0.2s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--kanban .p1 { animation: wdg-down 0.5s cubic-bezier(0.5, 0, 0.2, 1) 0.1s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--kanban .p2 { animation: wdg-up 0.5s cubic-bezier(0.5, 0, 0.2, 1) 0.1s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--kanban .p3 { transform-origin: 0 50%; animation: wdg-type 0.5s ease-out 0.45s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bars .p1 { transform-origin: 50% 100%; animation: wdg-grow 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.00s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bars .p2 { transform-origin: 50% 100%; animation: wdg-grow 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.08s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bars .p3 { transform-origin: 50% 100%; animation: wdg-grow 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.16s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bars .p4 { animation: wdg-draw 0.5s ease-out 0.3s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--paid .p1 { transform: rotate(-90deg); animation: wdg-draw 0.5s ease-in-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--paid .p2 { animation: wdg-draw 0.3s ease-out 0.45s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--chart .p1 { animation: wdg-draw 0.7s ease-in-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--chart .p2 { animation: wdg-pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) 0.6s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--chart .p3 { animation: wdg-ripple 1s ease-out 0.9s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--sync .p1 { animation: wdg-spin 1.1s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--invoice .p1 { transform-origin: 0 50%; animation: wdg-type 0.3s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--invoice .p2 { transform-origin: 0 50%; animation: wdg-type 0.3s ease-out 0.15s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--invoice .p3 { animation: wdg-stamp 0.4s ease-in 0.4s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--clock .p1 { transform-box: view-box; transform-origin: 12px 12px; animation: wdg-spin 1.2s linear infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--clock .p2 { transform-box: view-box; transform-origin: 12px 12px; animation: wdg-spin 7.2s linear infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--pin .p1 { animation: wdg-fall 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--pin .p2 { animation: wdg-shadow 0.6s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bell .p1 { transform-origin: 50% 0; animation: wdg-ring 0.9s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--bell .p2 { animation: wdg-clap 0.9s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--sun .p1 { animation: wdg-spin 5s linear infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--sun .p2 { animation: wdg-beat 1.4s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--check .p1 { animation: wdg-draw 0.4s ease-out both, wdg-bump 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.35s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--person .p1 { animation: wdg-dropin 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--person .p2 { animation: wdg-riseup 0.4s ease-out 0.15s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--mail .p1 { animation: wdg-draw 0.5s ease-out both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--mail .p2 { animation: wdg-pop 0.4s cubic-bezier(0.3, 1.5, 0.5, 1) 0.45s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--coin .p1 { animation: wdg-flip 1s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--star .p1 { animation: wdg-starspin 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--plus .p1 { animation: wdg-turn 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--ticket .p1 { transform-origin: 100% 50%; animation: wdg-tear-l 1.2s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--ticket .p2 { transform-origin: 0 50%; animation: wdg-tear-r 1.2s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--key .p1 { transform-box: view-box; transform-origin: 8px 12px; animation: wdg-keyturn 1.6s cubic-bezier(0.6, 0, 0.3, 1.3) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--dots .p1 { animation: wdg-wave 0.9s ease-in-out 0.00s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--dots .p2 { animation: wdg-wave 0.9s ease-in-out 0.12s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--dots .p3 { animation: wdg-wave 0.9s ease-in-out 0.24s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--arrow .p1 { animation: wdg-next 0.9s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--headline .p1 { transform-origin: 0 50%; animation: wdg-type 0.6s steps(6) both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--headline .p2 { transform-origin: 0 50%; animation: wdg-type 0.5s steps(5) 0.55s both; }
+  .wd-cell:is(:hover, .is-on) .wd-g--headline .p3 { animation: wdg-blink 0.7s steps(1) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--search .p1 { animation: wdg-orbit 1.6s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--search .p2 { animation: wdg-blink 0.8s ease-in-out infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-g--send .p1 { animation: wdg-fly 1.3s cubic-bezier(0.5, 0, 0.6, 1) infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-scene__sun { animation: wdg-sunrise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+  .wd-cell:is(:hover, .is-on) .wd-scene__halo { animation: wdg-sunrise 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, wdg-halo 1.6s ease-in-out 0.9s infinite; }
+  .wd-cell:is(:hover, .is-on) .wd-scene__cloud { animation: wdg-drift 3s ease-in-out infinite alternate; }
+  .wd-cell:is(:hover, .is-on) .wd-scene__hill2 { animation: wdg-hill 0.6s ease-out 0.1s both; }
+}
+@keyframes wdg-load { from { transform: scaleX(0); } 60% { transform: scaleX(2.2); } to { transform: none; } }
+@keyframes wdg-draw { from { stroke-dashoffset: var(--l); } to { stroke-dashoffset: 0; } }
+@keyframes wdg-pop { from { transform: scale(0); } 70% { transform: scale(1.3); } to { transform: none; } }
+@keyframes wdg-bump { from { transform: scale(1); } 50% { transform: scale(1.25); } to { transform: none; } }
+@keyframes wdg-type { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes wdg-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes wdg-spin { to { transform: rotate(360deg); } }
+@keyframes wdg-turn { from { transform: rotate(-180deg) scale(0.3); } to { transform: none; } }
+@keyframes wdg-swing {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(16deg); }
+  45% { transform: rotate(-12deg); }
+  70% { transform: rotate(7deg); }
+}
+@keyframes wdg-swatch {
+  0% { fill: var(--zap); }
+  33% { fill: var(--ca); }
+  66% { fill: #fff; }
+}
+@keyframes wdg-beat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.22); }
+  45% { transform: scale(0.96); }
+  60% { transform: scale(1.12); }
+}
+@keyframes wdg-rollin { from { transform: translateX(-9px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes wdg-dropin {
+  0% { transform: translateY(-10px); opacity: 0; }
+  60% { transform: translateY(1px); opacity: 1; }
+  80% { transform: translateY(-1.5px); }
+  100% { transform: none; }
+}
+@keyframes wdg-riseup { from { transform: translateY(7px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes wdg-dash { to { stroke-dashoffset: -6; } }
+@keyframes wdg-bob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+@keyframes wdg-ripple { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+@keyframes wdg-blink { 50% { opacity: 0.15; } }
+@keyframes wdg-knob {
+  0%, 15% { transform: translateX(0); }
+  45%, 70% { transform: translateX(12.6px); }
+  100% { transform: translateX(0); }
+}
+@keyframes wdg-down { to { transform: translateY(6px); } }
+@keyframes wdg-up { to { transform: translateY(-6px); } }
+@keyframes wdg-stamp {
+  0% { transform: scale(2.8) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(0.8); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes wdg-fall {
+  0% { transform: translateY(-15px); opacity: 0; }
+  55% { transform: translateY(0); opacity: 1; }
+  75% { transform: translateY(-3px); }
+  100% { transform: none; }
+}
+@keyframes wdg-shadow { from { transform: scale(0.2); opacity: 0; } to { transform: none; opacity: 0.5; } }
+@keyframes wdg-ring {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(14deg); }
+  35% { transform: rotate(-12deg); }
+  55% { transform: rotate(8deg); }
+  75% { transform: rotate(-4deg); }
+}
+@keyframes wdg-clap {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-2.5px); }
+  35% { transform: translateX(2.5px); }
+  55% { transform: translateX(-1.5px); }
+  75% { transform: translateX(1px); }
+}
+@keyframes wdg-flip { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.06); } }
+@keyframes wdg-starspin { from { transform: rotate(-144deg) scale(0.2); } to { transform: none; } }
+@keyframes wdg-tear-l { 0%, 100% { transform: none; } 50% { transform: translate(-1.5px, 0.5px) rotate(-10deg); } }
+@keyframes wdg-tear-r { 0%, 100% { transform: none; } 50% { transform: translate(1.5px, 0.5px) rotate(10deg); } }
+@keyframes wdg-keyturn { 0%, 100% { transform: rotate(0); } 35%, 65% { transform: rotate(-90deg); } }
+@keyframes wdg-wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+@keyframes wdg-next {
+  0% { transform: translateX(-7px); opacity: 0; }
+  30%, 70% { opacity: 1; }
+  100% { transform: translateX(7px); opacity: 0; }
+}
+@keyframes wdg-orbit {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -1.5px); }
+  50% { transform: translate(4px, 2px); }
+  75% { transform: translate(0.5px, 3px); }
+}
+@keyframes wdg-fly {
+  0%, 15% { transform: none; opacity: 1; }
+  50% { transform: translate(13px, -13px) scale(0.5); opacity: 0; }
+  51% { transform: translate(-11px, 11px) scale(0.5); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes wdg-sunrise { from { transform: translateY(26px); } to { transform: none; } }
+@keyframes wdg-halo { 0%, 100% { transform: scale(1); opacity: 0.22; } 50% { transform: scale(1.35); opacity: 0.08; } }
+@keyframes wdg-drift { from { transform: translateX(-4px); } to { transform: translateX(20px); } }
+@keyframes wdg-hill { from { transform: translateY(14px); } to { transform: none; } }
+@keyframes wdc-squash {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12, 0.86); }
+  60% { transform: scale(0.96, 1.1); }
+  100% { transform: scale(1.045); }
+}
+@keyframes wdc-tilt {
+  0% { transform: rotate(0); }
+  35% { transform: rotate(-6deg) scale(1.06); }
+  70% { transform: rotate(3deg) scale(1.05); }
+  100% { transform: scale(1.045); }
+}
+@keyframes wdc-flipx { from { transform: rotateX(-180deg); } to { transform: scale(1.045); } }
+@keyframes wdc-flipy { from { transform: rotateY(180deg); } to { transform: scale(1.045); } }
+@keyframes wdc-lean {
+  0% { transform: skewX(0); }
+  40% { transform: skewX(-14deg) scale(1.05); }
+  100% { transform: scale(1.045); }
+}
+@keyframes wdc-lift {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-7px) scale(1.07); }
+  100% { transform: translateY(-2px) scale(1.045); }
+}
+@keyframes wdc-jiggle {
+  0%, 100% { transform: scale(1.045); }
+  20% { transform: translateX(-3px) rotate(-2deg) scale(1.045); }
+  40% { transform: translateX(3px) rotate(2deg) scale(1.045); }
+  60% { transform: translateX(-2px) rotate(-1deg) scale(1.045); }
+  80% { transform: translateX(1px) scale(1.045); }
+}
+@keyframes wdc-drop {
+  0% { transform: translateY(-10px) scale(0.92); }
+  60% { transform: translateY(2px) scale(1.06); }
+  100% { transform: scale(1.045); }
+}
+@keyframes wdc-slide {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(9px); }
+  100% { transform: translateX(3px) scale(1.02); }
+}
+@keyframes wdc-stretch {
+  0% { transform: scaleX(1); }
+  45% { transform: scaleX(0.9) scaleY(1.25); }
+  100% { transform: scale(1.02, 1.1); }
+}
+
+/* --------------------------------------------------------- carousel arrows */
+/* Big, solid and hard to miss. On wider screens they sit on the left and
+   right edges of the panel, level with the cards. */
+.wd-arrow {
+  width: 3.5rem;
+  height: 2.75rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.wd-arrow:hover { transform: scale(1.08); }
+.wd-arrow:active { transform: scale(0.94); }
+@media (min-width: 640px) {
+  .wd-arrow {
+    position: absolute;
+    top: calc(50% + 1.25rem);
+    z-index: 3;
+    width: 3rem;
+    height: 5.5rem;
+    margin-top: -2.75rem;
+    box-shadow: 0 0.5rem 1.5rem -0.5rem #000;
+  }
+  .wd-prev { left: -1.25rem; }
+  .wd-next { right: -1.25rem; }
+}
+
+/* Background bands are quieter than the shapes that cross section borders. */
+.wd-sh.is-soft { background: color-mix(in oklab, var(--foreground) 2.75%, transparent); }
+:root:not(.dark) .wd-sh.is-soft { background: color-mix(in oklab, var(--web) 3.5%, transparent); }
+
+/* ---------------------------------------------------------------- ice pop */
+.wd-pop {
+  flex: none;
+  width: auto;
+  overflow: visible;
+  transform: rotate(9deg);
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 0.75rem 1rem rgb(0 0 0 / 0.35));
+}
+.wd-pop__red { fill: var(--ca); }
+.wd-pop__white { fill: #f6f8ff; }
+.wd-pop__blue { fill: var(--web); }
+.wd-pop__shade { fill: #0a1230; opacity: 0.16; }
+.wd-pop__groove { fill: none; stroke: #0a1230; stroke-width: 1.5; stroke-linecap: round; opacity: 0.14; }
+.wd-pop__shine { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
+.wd-pop__stick { fill: #e9c98f; }
+.wd-pop__stickshade { fill: #0a1230; opacity: 0.18; }
+.wd-pop__drip { fill: var(--web); transform-box: fill-box; transform-origin: 50% 0; }
+:root:not(.dark) .wd-pop__white { stroke: color-mix(in oklab, var(--ink) 18%, transparent); stroke-width: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-pop__drip { animation: wd-drip 4.5s ease-in infinite; }
+  .wd-pop:hover { animation: wd-pop-wag 0.8s ease-in-out; }
+}
+@keyframes wd-drip {
+  0%, 35% { transform: scale(0.2); opacity: 0; }
+  45% { transform: scale(1); opacity: 1; }
+  70% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(26px) scale(0.8); opacity: 0; }
+}
+@keyframes wd-pop-wag {
+  0%, 100% { transform: rotate(9deg); }
+  25% { transform: rotate(-4deg); }
+  55% { transform: rotate(15deg); }
+  80% { transform: rotate(6deg); }
+}
+
+/* Hero ice pop: a soft glow behind it and one drop-in on load. */
+.wd-hero-pop__glow {
+  position: absolute;
+  inset: 12% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--web) 55%, transparent), transparent);
+  filter: blur(30px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-pop .wd-pop { animation: wd-pop-in 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) 0.1s both; }
+  .wd-hero-pop .wd-pop:hover { animation: wd-pop-wag 0.8s ease-in-out; }
+}
+@keyframes wd-pop-in {
+  0% { transform: translateY(-2.5rem) rotate(-14deg) scale(0.85); opacity: 0; }
+  60% { transform: translateY(0.25rem) rotate(13deg) scale(1.02); opacity: 1; }
+  100% { transform: rotate(9deg); opacity: 1; }
+}
+
+.wd-pop__word {
+  font-family: var(--brand-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  fill: #fff;
+}
+.wd-pop__word--dev { fill: #0a1230; }
+
+/* ------------------------------------------------- solids, route and fades */
+.wd-shapes { --sh: var(--foreground); }
+:root:not(.dark) .wd-shapes { --sh: var(--web); }
+
+/* Bands that stop part-way fade out instead of ending on a hard edge. */
+.wd-sh.is-fade-d { background: linear-gradient(to bottom, color-mix(in oklab, var(--sh) 3.25%, transparent) 55%, transparent); }
+.wd-sh.is-fade-u { background: linear-gradient(to top, color-mix(in oklab, var(--sh) 3.25%, transparent) 55%, transparent); }
+
+/* The route: one hairline that runs down the page behind the panels and
+   changes column on each section border, so the panels read as wired together. */
+.wd-sh--rule { background: color-mix(in oklab, var(--sh) 13%, transparent); }
+:root:not(.dark) .wd-sh--rule { background: color-mix(in oklab, var(--sh) 22%, transparent); }
+.wd-sh--rule.is-jog { background: color-mix(in oklab, var(--sh) 30%, transparent); }
+.wd-sh--ring {
+  border-radius: 50%;
+  background: none;
+  border: 1px solid color-mix(in oklab, var(--sh) 13%, transparent);
+}
+:root:not(.dark) .wd-sh--ring { background: none; }
+
+/* Isometric solids: lit top, mid left, dark right. */
+.wd-solid { position: absolute; display: block; height: auto; overflow: visible; }
+.wd-solid .t { fill: color-mix(in oklab, var(--sh) 11%, transparent); }
+.wd-solid .l { fill: color-mix(in oklab, var(--sh) 6.5%, transparent); }
+.wd-solid .r { fill: color-mix(in oklab, var(--sh) 3%, transparent); }
+.wd-solid.is-web { --c: var(--web); }
+.wd-solid.is-zap { --c: var(--zap); }
+.wd-solid.is-ca { --c: var(--ca); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .t { fill: color-mix(in oklab, var(--c) 70%, #fff); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .l { fill: var(--c); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .r { fill: color-mix(in oklab, var(--c) 62%, #0a1230); }
+.wd-solid--ball {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%,
+    color-mix(in oklab, var(--sh) 13%, transparent),
+    color-mix(in oklab, var(--sh) 6%, transparent) 52%,
+    color-mix(in oklab, var(--sh) 2%, transparent));
+}
+.wd-solid--ball:is(.is-web, .is-zap, .is-ca) {
+  background: radial-gradient(circle at 34% 28%,
+    color-mix(in oklab, var(--c) 55%, #fff),
+    var(--c) 50%,
+    color-mix(in oklab, var(--c) 58%, #0a1230));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-float-1 { animation: wd-float 6s ease-in-out infinite; }
+  .wd-float-2 { animation: wd-float 7.5s ease-in-out -2s infinite; }
+  .wd-float-3 { animation: wd-float 9s ease-in-out -4s infinite; }
+}
+@keyframes wd-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.4rem); } }
+@media (max-width: 767px) {
+  /* Phones keep the bands and the big faint solids; the route and the small
+     coloured pieces would sit under the headings. */
+  .wd-sh--rule, .wd-sh--ring, .wd-solid:is(.is-web, .is-zap, .is-ca) { display: none; }
+}
+
+
+/* Heading clusters are part of the background: large, and tinted rather
+   than solid, so their colour is a hint until a face is hovered. */
+.wd-solid--live:is(.is-web, .is-zap, .is-ca) .t { fill: color-mix(in oklab, var(--c) 34%, transparent); }
+.wd-solid--live:is(.is-web, .is-zap, .is-ca) .l { fill: color-mix(in oklab, var(--c) 22%, transparent); }
+.wd-solid--live:is(.is-web, .is-zap, .is-ca) .r { fill: color-mix(in oklab, var(--c) 12%, transparent); }
+.wd-solid--ball.wd-solid--live:is(.is-web, .is-zap, .is-ca) {
+  background: radial-gradient(circle at 34% 28%,
+    color-mix(in oklab, var(--c) 42%, transparent),
+    color-mix(in oklab, var(--c) 24%, transparent) 50%,
+    color-mix(in oklab, var(--c) 10%, transparent));
+}
+/* Let the pointer through the section and its wrapper to the shapes behind. */
+.wd-section, .wd-hero, .wd-section > .wd-wrap, .wd-hero > .wd-wrap, .wd-hero > .wd-wrap > div:first-child { pointer-events: none; }
+.wd-section > .wd-wrap > *, .wd-hero > .wd-wrap > *, .wd-hero > .wd-wrap > div:first-child > * { pointer-events: auto; }
+.wd-hero > .wd-wrap > div:first-child { pointer-events: none; }
+.wd-wrap > .wd-h2, .wd-wrap > .wd-lead { width: fit-content; }
+@media (max-width: 767px) {
+  .wd-solid--live { display: none; }
+}
+
+/* ------------------------------------------------------ solids you can touch */
+/* Every face carries a fine dot screen: barely there at rest, and in colour
+   and drifting while the pointer is on that face. Sections and their wrappers
+   let the pointer through, so a solid can be reached wherever no panel or
+   text covers it. */
+:root { --sh: var(--foreground); }
+:root:not(.dark) { --sh: var(--web); }
+.wdd-1 { fill: color-mix(in oklab, var(--sh) 20%, transparent); }
+.wdd-2 { fill: color-mix(in oklab, var(--sh) 15%, transparent); }
+.wdd-3 { fill: color-mix(in oklab, var(--sh) 11%, transparent); }
+.wdd-zap { fill: var(--zap); }
+.wdd-web { fill: color-mix(in oklab, var(--web) 70%, #fff); }
+.wdd-ca { fill: color-mix(in oklab, var(--ca) 85%, #fff); }
+.wd-solid .o.t { fill: url(#wdd-t); }
+.wd-solid .o.l { fill: url(#wdd-l); }
+.wd-solid .o.r { fill: url(#wdd-r); }
+/* The coloured screen is its own layer over each face, so it can fade in
+   and out gradually instead of switching. */
+.wd-solid .on { opacity: 0; transition: opacity 1.8s ease; }
+.wd-solid .on.t { fill: url(#wdd-t-on); }
+.wd-solid .on.l { fill: url(#wdd-l-on); }
+.wd-solid .on.r { fill: url(#wdd-r-on); }
+@media (min-width: 768px) {
+  .wd-solid { transition: scale 1.2s ease-out; }
+  .wd-solid .on, .wd-solid--ball { pointer-events: auto; }
+  .wd-solid:hover { scale: 1.012; }
+  .wd-solid .on:hover { opacity: 1; transition-duration: 0.9s; }
+}
+/* The ball has one face: a dot screen under its shading, and a coloured one
+   that fades in over it. */
+.wd-solid--ball::before, .wd-solid--ball::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--sh) 17%, transparent) 28%, transparent 33%) 0 0 / 0.25rem 0.25rem;
+  -webkit-mask: radial-gradient(circle at 34% 28%, #000 20%, rgb(0 0 0 / 0.25) 75%);
+  mask: radial-gradient(circle at 34% 28%, #000 20%, rgb(0 0 0 / 0.25) 75%);
+}
+.wd-solid--ball::before {
+  background-image: radial-gradient(circle, var(--zap) 30%, transparent 34%);
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+@media (min-width: 768px) {
+  .wd-solid--ball:hover::before { opacity: 1; transition-duration: 0.9s; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .wd-solid--ball::before { animation: wd-balldots 6s linear infinite; animation-play-state: paused; }
+  .wd-solid--ball:hover::before { animation-play-state: running; }
+}
+@keyframes wd-balldots { to { background-position: 0.25rem 0.25rem; } }
+
+/* The heading solids are large and dotted now, so they stay still: drifting
+   them kept the graphics card busy on every part of the page. */
+.wd-solid--live { animation: none !important; }
+
+/* --------------------------------------------------- solids in the margins */
+/* --edge is the width of the page margin beside the content. Margin solids
+   are placed from it, so they sit mostly outside the content and tuck a few
+   rem behind its edge; on narrower screens they slide off the side. */
+.wd-shapes { --edge: max(1.5rem, calc((100vw - 100rem) / 2)); }
+
+/* Scenes: several illustrations in the same place, one shown at a time. */
+.wd-scene {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.25rem);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.7s;
+}
+.wd-scene.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0.15s, 0.15s, 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wd-scene { transform: none; transition: none; }
+}
+
+/* ------------------------------------------------- solids that carry content */
+/* Hero pyramid: big, centred behind the "built with" strip, running down into
+   the next section. Its right face is the screen the code is typed on. */
+.wd-hero-pyr { left: calc(50% - 22rem); bottom: -16rem; width: 44rem; }
+.wd-code { opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.wd-code text {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 2.15px;
+  fill: color-mix(in oklab, var(--foreground) 92%, transparent);
+  white-space: pre;
+}
+.wd-code text:first-child { fill: var(--zap); }
+#speed:has([data-k='0']:is(:hover, :focus-within)) .wd-code-0,
+#speed:has([data-k='1']:is(:hover, :focus-within)) .wd-code-1,
+#speed:has([data-k='2']:is(:hover, :focus-within)) .wd-code-2,
+#speed:has([data-k='3']:is(:hover, :focus-within)) .wd-code-3,
+#speed:has([data-k='4']:is(:hover, :focus-within)) .wd-code-4 { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  #speed:has([data-k='0']:is(:hover, :focus-within)) .wd-code-0 text,
+  #speed:has([data-k='1']:is(:hover, :focus-within)) .wd-code-1 text,
+  #speed:has([data-k='2']:is(:hover, :focus-within)) .wd-code-2 text,
+  #speed:has([data-k='3']:is(:hover, :focus-within)) .wd-code-3 text,
+  #speed:has([data-k='4']:is(:hover, :focus-within)) .wd-code-4 text,
+  .wd-face.is-on text {
+    animation: wd-type calc(var(--n) * 0.035s) steps(var(--n)) calc(var(--i) * 0.4s + 0.15s) both;
+  }
+}
+@keyframes wd-type { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -30% -30% -5%); } }
+
+/* Services cube: beside the tab panel, which gives up a column for it on
+   wide screens. Each tab has its own artwork on the cube's faces. */
+.wd-svc-cube { display: none; }
+@media (min-width: 1280px) {
+  .wd-svc-box { margin-right: 21rem; }
+  .wd-svc-cube { display: block; right: calc(var(--edge) - 3rem); top: 5.5rem; width: 26rem; }
+}
+.wd-face { opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.wd-face.is-on { opacity: 1; transition-delay: 0.2s; }
+.wd-face__title { font-family: var(--brand-font); font-weight: 700; font-size: 5.4px; letter-spacing: -0.03em; fill: var(--foreground); }
+.wd-face__item { font-family: var(--brand-font); font-weight: 500; font-size: 2.9px; fill: color-mix(in oklab, var(--foreground) 80%, transparent); }
+.wd-face__tick { fill: var(--zap); }
+.wd-face__big { font-family: var(--brand-font); font-weight: 700; font-size: 15px; letter-spacing: -0.04em; fill: var(--foreground); }
+.wd-face__art .fa-web { fill: var(--web); }
+.wd-face__art .fa-zap { fill: var(--zap); }
+.wd-face__art .fa-ca { fill: var(--ca); }
+.wd-face__art .fa-fg { fill: color-mix(in oklab, var(--foreground) 55%, transparent); }
+.wd-face__art .fa-box { fill: color-mix(in oklab, var(--foreground) 10%, transparent); stroke: color-mix(in oklab, var(--foreground) 55%, transparent); stroke-width: 0.7; }
+.wd-face__art .fa-line { fill: none; stroke: color-mix(in oklab, var(--foreground) 60%, transparent); stroke-width: 2; stroke-linecap: butt; }
+.wd-face__art .fa-s-zap { stroke: var(--zap); }
+.wd-face__art .fa-s-web { stroke: var(--web); }
+.wd-face__art .fa-s-white { stroke: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-face.is-on .wd-face__art { animation: wd-face-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; }
+  .wd-face.is-on .wd-face__caret { animation: wdg-blink 0.9s steps(1) infinite; }
+}
+@keyframes wd-face-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (max-width: 767px) { .wd-code { display: none; } }
+
+/* =====================================================================
+   Night skin. The dark theme is the site's real face: near-black navy,
+   lit from within by slow gradients, with thin luminous edges in place of
+   flat fills. Everything here is scoped to .dark so the light theme keeps
+   its plain surfaces.
+   ===================================================================== */
+.dark {
+  --background: #04061a;
+  --card: #080d26;
+  --popover: #080d26;
+  --border: #172150;
+  --muted: #0b1130;
+  --zap: #e8b84a;
+  --ca: #e23a45;
+  --edge-glow: color-mix(in oklab, var(--web) 38%, transparent);
+}
+.dark body {
+  background:
+    radial-gradient(90rem 50rem at 85% -10%, rgb(47 102 245 / 0.16), transparent 60%),
+    linear-gradient(180deg, #04061a, #060a22 45%, #03051a);
+  background-attachment: scroll;
+}
+
+/* Each section is lit from one side, alternating, with a fine survey grid
+   that fades out towards its edges. Both sit under everything else. */
+.dark .wd-section::before, .dark .wd-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52rem 30rem at 88% 8%, rgb(47 102 245 / 0.13), transparent 70%),
+    radial-gradient(40rem 26rem at 6% 96%, rgb(96 64 230 / 0.08), transparent 70%);
+}
+.dark .wd-section:nth-of-type(even)::before {
+  background:
+    radial-gradient(52rem 30rem at 10% 6%, rgb(47 102 245 / 0.12), transparent 70%),
+    radial-gradient(40rem 26rem at 94% 92%, rgb(226 58 69 / 0.05), transparent 70%);
+}
+.dark .wd-section::after, .dark .wd-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(140 170 255 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, rgb(140 170 255 / 0.045) 1px, transparent 1px) 0 0 / 4rem 4rem;
+  -webkit-mask: radial-gradient(70% 80% at 50% 40%, #000 20%, transparent 85%);
+  mask: radial-gradient(70% 80% at 50% 40%, #000 20%, transparent 85%);
+}
+.dark .wd-hero {
+  background:
+    radial-gradient(46rem 30rem at 76% 34%, rgb(47 102 245 / 0.30), transparent 70%),
+    radial-gradient(30rem 20rem at 20% 110%, rgb(96 64 230 / 0.14), transparent 70%),
+    transparent;
+}
+.dark .wd-section.border-b, .dark .wd-hero.border-b { border-color: rgb(140 170 255 / 0.09); }
+.dark .wd-section[class*='bg-muted'] { background-color: rgb(8 13 40 / 0.45); }
+
+/* Headings: white falling to a cool blue. */
+.dark .wd-h2, .dark .wd-display {
+  background: linear-gradient(180deg, #fff 35%, #a9bcff 115%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.dark .wd-lead { color: #8e9cc9; }
+
+/* Header: smoked glass with a line of light under it. */
+.dark header.sticky, .dark body > header, .dark #main ~ * { --tw-border-opacity: 1; }
+.dark header {
+  background: rgb(4 6 26 / 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-color: transparent;
+  box-shadow: 0 1px 0 rgb(140 170 255 / 0.08);
+}
+.dark header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--web) 30%, #9db4ff 50%, var(--web) 70%, transparent);
+  opacity: 0.55;
+}
+
+/* Panels: a dark pane with a lit top edge, a faint inner sheen and a deep
+   shadow. A hair of the background shows through. */
+.dark .wd-box {
+  background:
+    linear-gradient(180deg, rgb(120 160 255 / 0.07), transparent 9rem),
+    linear-gradient(180deg, rgb(9 14 40 / 0.94), rgb(5 8 26 / 0.96));
+  border-color: rgb(120 160 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(170 195 255 / 0.14),
+    0 0 0 1px rgb(0 0 0 / 0.5),
+    0 2.5rem 5rem -2.5rem rgb(0 0 0 / 0.9),
+    0 0 4rem -1.5rem rgb(47 102 245 / 0.28);
+}
+.dark .wd-box::before {
+  box-shadow: 0 0 1rem 0 var(--accent);
+  background: linear-gradient(90deg, var(--accent), color-mix(in oklab, var(--accent) 55%, #fff));
+}
+/* Corner bracket, bottom right: a small registration mark. */
+.dark .wd-box::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-right: 1px solid color-mix(in oklab, var(--accent) 80%, #fff);
+  border-bottom: 1px solid color-mix(in oklab, var(--accent) 80%, #fff);
+  pointer-events: none;
+}
+.dark .wd-cells { background: rgb(120 160 255 / 0.11); }
+.dark .wd-cells > * { background: linear-gradient(180deg, #090e29, #070b22); }
+.dark .wd-cells > .wd-cells { background: rgb(120 160 255 / 0.11); }
+.dark .wd-box__bar, .dark .wd-box .wd-tabs {
+  background: linear-gradient(180deg, rgb(120 160 255 / 0.09), rgb(120 160 255 / 0.03));
+  border-color: rgb(120 160 255 / 0.13);
+  color: #8e9cc9;
+}
+.dark .wd-box__bar {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+/* Primary buttons and the selected tab: a lit key, not a flat block. */
+.dark :is(a, button).bg-primary,
+.dark .wd-tabs [role='tab'][aria-selected='true'],
+.dark .wd-pick:is([aria-pressed='true'], [data-pressed]) {
+  background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 0 0 1px rgb(20 40 120 / 0.8),
+    0 0.5rem 1.5rem -0.5rem rgb(47 102 245 / 0.75);
+  text-shadow: 0 1px 0 rgb(10 20 80 / 0.5);
+}
+.dark :is(a, button).bg-primary:hover { filter: brightness(1.12); }
+.dark .wd-arrow { background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8); }
+
+/* Ticks, step numbers and glyphs take a gradient too. */
+.dark .wd-tick, .dark .wd-num, .dark .wd-glyph:not(.wd-glyph--bars) {
+  background-image: linear-gradient(160deg, rgb(255 255 255 / 0.35), transparent 55%);
+}
+.dark .wd-glyph { box-shadow: none; filter: drop-shadow(0 0 0.5rem color-mix(in oklab, currentColor 0%, var(--web) 45%)); }
+.dark .wd-glyph.is-zap { filter: drop-shadow(0 0 0.5rem rgb(232 184 74 / 0.4)); }
+.dark .wd-glyph.is-ca { filter: drop-shadow(0 0 0.5rem rgb(226 58 69 / 0.45)); }
+
+/* Route: the line carries a faint charge and its nodes glow. */
+.dark .wd-sh--rule { background: linear-gradient(180deg, rgb(120 160 255 / 0.04), rgb(120 160 255 / 0.22), rgb(120 160 255 / 0.04)); }
+.dark .wd-sh--rule.is-jog { background: linear-gradient(90deg, var(--web), #9db4ff, var(--web)); opacity: 0.6; box-shadow: 0 0 0.75rem var(--web); }
+.dark .wd-solid--ball:not(.wd-solid--live):is(.is-web, .is-zap, .is-ca) { box-shadow: 0 0 0.9rem 0.1rem var(--c); }
+.dark .wd-sh--ring { border-color: rgb(140 170 255 / 0.16); box-shadow: 0 0 5rem -1rem rgb(47 102 245 / 0.5) inset; }
+.dark .wd-sh.is-soft { background: linear-gradient(180deg, rgb(120 160 255 / 0.035), rgb(120 160 255 / 0.012)); }
+
+/* Solids: faces shade from lit to nothing, and every edge is a thin line of light. */
+.wdgs-t1 { stop-color: color-mix(in oklab, var(--sh) 22%, transparent); }
+.wdgs-t2 { stop-color: color-mix(in oklab, var(--sh) 7%, transparent); }
+.wdgs-l1 { stop-color: color-mix(in oklab, var(--sh) 12%, transparent); }
+.wdgs-l2 { stop-color: color-mix(in oklab, var(--sh) 1%, transparent); }
+.wdgs-r1 { stop-color: color-mix(in oklab, var(--sh) 6%, transparent); }
+.wdgs-r2 { stop-color: color-mix(in oklab, var(--sh) 0%, transparent); }
+.dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .t:not(.o, .on) { fill: url(#wdg-t); }
+.dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .l:not(.o, .on) { fill: url(#wdg-l); }
+.dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: url(#wdg-r); }
+.dark .wd-solid > path:not(.o, .on) {
+  stroke: rgb(150 180 255 / 0.2);
+  stroke-width: 0.28;
+  stroke-linejoin: round;
+}
+.dark .wd-solid:is(.is-web, .is-zap, .is-ca) > path:not(.o, .on) { stroke: color-mix(in oklab, var(--c) 65%, transparent); }
+.dark .wd-solid--ball { box-shadow: inset 0 0 0 1px rgb(150 180 255 / 0.12), inset -1rem -1.5rem 3rem rgb(0 0 0 / 0.35); }
+
+/* Work cards: deeper windows; the coloured blocks are embers, not paint. */
+.dark .wd-wire {
+  background: linear-gradient(180deg, #0c1438, #070b22);
+  border-color: rgb(120 160 255 / 0.13);
+}
+.dark .wd-carousel .bg-background { background: linear-gradient(180deg, #070b22, #05081a); border-color: rgb(120 160 255 / 0.14); }
+.dark .wd-cell { background: linear-gradient(180deg, rgb(140 170 255 / 0.15), rgb(140 170 255 / 0.07)); }
+.dark .wd-cell.is-web { background: linear-gradient(160deg, #4a7dff, #1f43b8); }
+.dark .wd-cell.is-zap, .dark .wd-cell.is-dot { background: linear-gradient(160deg, #e8b84a, #a3761c); }
+.dark .wd-cell.is-ca { background: linear-gradient(160deg, #e23a45, #8c1a2b); }
+.dark .wd-cell--scene { background: linear-gradient(180deg, #1c3aa8, #0b1640); }
+.dark .wd-wire__bar u { background: rgb(140 170 255 / 0.12); }
+.dark .wd-bullet { background: rgb(140 170 255 / 0.16); }
+.dark .wd-bullet[data-active] { background: linear-gradient(90deg, var(--web), #9db4ff); box-shadow: 0 0 0.6rem var(--web); }
+
+/* Speed mock-up and code. */
+.dark .wd-mock-img { background: linear-gradient(120deg, #2450d8, #3a2a9a 60%, #6a2350); }
+.dark .wd-code { background: rgb(3 5 20 / 0.7); }
+.dark .wd-chip { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent); }
+
+/* Form controls sit in wells. */
+.dark :is(input, textarea, [role='combobox'], button[aria-haspopup]):not(.bg-primary) { background-color: rgb(3 5 20 / 0.55); border-color: rgb(120 160 255 / 0.18); }
+.dark :is(input, textarea):focus-visible { box-shadow: 0 0 0 1px var(--web), 0 0 1.25rem -0.25rem var(--web); }
+
+/* Footer. */
+.dark footer { background: linear-gradient(180deg, rgb(8 13 40 / 0.6), #03051a); }
+.dark .wd-stripe { height: 2px; opacity: 0.9; box-shadow: 0 0 1.25rem rgb(47 102 245 / 0.6); }
+
+/* Hero ice pop and stars. */
+.dark .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(47 102 245 / 0.55), rgb(96 64 230 / 0.2) 60%, transparent); }
+.dark .wd-sky i { opacity: 0.4; }
+
+/* ------------------------------------------------------------ fourth accent */
+/* Teal: the opposite of the red, as the yellow is the opposite of the blue.
+   Used sparingly, and only for things that are live or done: the "Ready"
+   chip, typed code, the ticks on the services cube and the route's charge. */
+:root { --go: #0f9e96; }
+.dark { --go: #3fd0c4; }
+.wd-chip:not(.wd-chip--zap) { background-color: var(--go); color: #04201e; }
+.wd-face__tick { fill: var(--go); }
+.wd-code text:not(:first-child) { fill: color-mix(in oklab, var(--go) 78%, #fff); }
+.dark .wd-sh--rule.is-jog { background: linear-gradient(90deg, var(--web), var(--go), var(--web)); box-shadow: 0 0 0.75rem color-mix(in oklab, var(--go) 60%, var(--web)); }
+.dark .wd-face__art .fa-s-web { stroke: var(--go); }
+.dark :is(input, textarea):focus-visible { box-shadow: 0 0 0 1px var(--go), 0 0 1.25rem -0.25rem var(--go); }
+
+/* ================================================================ hero cube */
+.wd-hero-cubewrap { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.wd-hero-cubewrap .wd-hero-pop__glow { position: absolute; inset: -8% -8% 8%; border-radius: 50%; }
+.wd-hero-cube { position: relative; display: block; width: min(100%, 27rem); transform-origin: 50% 62%; }
+.wd-hero-cube .wd-face__item { transition: fill 0.3s ease; }
+.wd-cubetabs { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; padding: 1px; background: color-mix(in oklab, var(--foreground) 14%, transparent); }
+.wd-cubetab {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--card);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.wd-cubetab:hover { color: var(--foreground); }
+.wd-cubetab[aria-pressed='true'] { color: #fff; background: var(--web); }
+.dark .wd-cubetab[aria-pressed='true'] {
+  background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0.5rem 1.5rem -0.5rem rgb(47 102 245 / 0.75);
+}
+/* A small tumble each time the cube changes, like a die settling. One
+   identical animation per tab, so switching always restarts it. */
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-cube.is-r0 { animation: wd-tumble-0 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .wd-hero-cube.is-r1 { animation: wd-tumble-1 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .wd-hero-cube.is-r2 { animation: wd-tumble-2 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .wd-hero-cube.is-r3 { animation: wd-tumble-3 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .wd-hero-cube.is-r4 { animation: wd-tumble-4 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+}
+@keyframes wd-tumble-0 { 0% { transform: none; } 28% { transform: translateY(-1rem) rotate(-8deg) scale(0.97); } 60% { transform: translateY(0.2rem) rotate(3.5deg); } 82% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes wd-tumble-1 { 0% { transform: none; } 28% { transform: translateY(-1rem) rotate(-8deg) scale(0.97); } 60% { transform: translateY(0.2rem) rotate(3.5deg); } 82% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes wd-tumble-2 { 0% { transform: none; } 28% { transform: translateY(-1rem) rotate(-8deg) scale(0.97); } 60% { transform: translateY(0.2rem) rotate(3.5deg); } 82% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes wd-tumble-3 { 0% { transform: none; } 28% { transform: translateY(-1rem) rotate(-8deg) scale(0.97); } 60% { transform: translateY(0.2rem) rotate(3.5deg); } 82% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+@keyframes wd-tumble-4 { 0% { transform: none; } 28% { transform: translateY(-1rem) rotate(-8deg) scale(0.97); } 60% { transform: translateY(0.2rem) rotate(3.5deg); } 82% { transform: rotate(-1.2deg); } 100% { transform: none; } }
+
+/* ===================================================================== rigs */
+.wd-rig { overflow: visible; }
+.wd-rigs .wd-rig { position: absolute; display: none; }
+.wd-rig .k-web { --c: var(--web); }
+.wd-rig .k-zap { --c: var(--zap); }
+.wd-rig .k-ca { --c: var(--ca); }
+.wd-rig .k-go { --c: var(--go); }
+.wd-rig .p { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease; transform: translateY(calc(var(--on, 0) * -3px)); }
+.wd-rig--stack .p { transform: translate(calc(var(--on, 0) * 9px), calc(var(--on, 0) * 5px)); }
+.wd-rig .t { fill: url(#wdg-t); }
+.wd-rig .l { fill: url(#wdg-l); }
+.wd-rig .r { fill: url(#wdg-r); }
+.wd-rig path:is(.t, .l, .r):not(.o, .c) { stroke: color-mix(in oklab, var(--sh) 26%, transparent); stroke-width: 0.35; stroke-linejoin: round; }
+.wd-rig .o.t { fill: url(#wdd-t); }
+.wd-rig .o.l { fill: url(#wdd-l); }
+.wd-rig .o.r { fill: url(#wdd-r); }
+.wd-rig .c { fill: var(--c); transition: opacity 0.6s ease; }
+.wd-rig .c.t { opacity: calc(var(--on, 0) * 0.9); }
+.wd-rig .c.l { opacity: calc(var(--on, 0) * 0.55); }
+.wd-rig .c.r { opacity: calc(var(--on, 0) * 0.28); }
+/* orbit */
+.wd-rig .core { fill: url(#wdg-orb); stroke: color-mix(in oklab, var(--sh) 26%, transparent); stroke-width: 0.35; }
+.wd-rig .orb { fill: none; stroke: color-mix(in oklab, var(--sh) 24%, transparent); stroke-width: 0.5; stroke-dasharray: 1.5 2.5; transition: stroke 0.6s ease, stroke-width 0.6s ease; }
+.wd-rig .dot { fill: var(--c); opacity: calc(0.25 + var(--on, 0) * 0.75); transition: opacity 0.6s ease; }
+.wd-rig--orbit .p { transform: none; }
+/* star */
+.wd-rig .ray { fill: none; stroke: color-mix(in oklab, var(--sh) 18%, transparent); stroke-width: 0.4; transition: stroke 0.5s ease; }
+.wd-rig .node, .wd-rig .hub { fill: color-mix(in oklab, var(--sh) 16%, transparent); stroke: color-mix(in oklab, var(--sh) 30%, transparent); stroke-width: 0.35; transition: fill 0.5s ease; }
+.wd-rig--star .p { transform: none; }
+.wd-rig--star { display: block; width: 100%; max-width: 20rem; }
+
+/* What lights what. */
+#process:has(ol.wd-box > li:nth-child(1):hover) .wd-rig .p-0 { --on: 1; }
+.wd-rig[data-n='1'] .p-0 { --on: 1; }
+#process:has(ol.wd-box > li:nth-child(2):hover) .wd-rig .p-0, #process:has(ol.wd-box > li:nth-child(2):hover) .wd-rig .p-1 { --on: 1; }
+.wd-rig[data-n='2'] .p-0, .wd-rig[data-n='2'] .p-1 { --on: 1; }
+#process:has(ol.wd-box > li:nth-child(3):hover) .wd-rig .p-0, #process:has(ol.wd-box > li:nth-child(3):hover) .wd-rig .p-1, #process:has(ol.wd-box > li:nth-child(3):hover) .wd-rig .p-2 { --on: 1; }
+.wd-rig[data-n='3'] .p-0, .wd-rig[data-n='3'] .p-1, .wd-rig[data-n='3'] .p-2 { --on: 1; }
+#process:has(ol.wd-box > li:nth-child(4):hover) .wd-rig .p-0, #process:has(ol.wd-box > li:nth-child(4):hover) .wd-rig .p-1, #process:has(ol.wd-box > li:nth-child(4):hover) .wd-rig .p-2, #process:has(ol.wd-box > li:nth-child(4):hover) .wd-rig .p-3 { --on: 1; }
+.wd-rig[data-n='4'] .p-0, .wd-rig[data-n='4'] .p-1, .wd-rig[data-n='4'] .p-2, .wd-rig[data-n='4'] .p-3 { --on: 1; }
+#work:has(.wd-bullet:nth-child(1)[data-active]) .wd-rig .p-0 { --on: 1; }
+#work:has(.wd-bullet:nth-child(2)[data-active]) .wd-rig .p-1 { --on: 1; }
+#work:has(.wd-bullet:nth-child(3)[data-active]) .wd-rig .p-2 { --on: 1; }
+#work:has(.wd-bullet:nth-child(4)[data-active]) .wd-rig .p-3 { --on: 1; }
+#work:has(.wd-bullet:nth-child(5)[data-active]) .wd-rig .p-4 { --on: 1; }
+#speed:has(ol.wd-cells > li:nth-child(1):hover) .wd-rig .p-0 { --on: 1; }
+#speed:has(ol.wd-cells > li:nth-child(1):hover) .wd-rig .p-0 .orb { stroke: var(--c); stroke-width: 0.9; animation: wd-orbit 1.6s linear infinite; }
+#speed:has(ol.wd-cells > li:nth-child(2):hover) .wd-rig .p-1 { --on: 1; }
+#speed:has(ol.wd-cells > li:nth-child(2):hover) .wd-rig .p-1 .orb { stroke: var(--c); stroke-width: 0.9; animation: wd-orbit 1.6s linear infinite; }
+#speed:has(ol.wd-cells > li:nth-child(3):hover) .wd-rig .p-2 { --on: 1; }
+#speed:has(ol.wd-cells > li:nth-child(3):hover) .wd-rig .p-2 .orb { stroke: var(--c); stroke-width: 0.9; animation: wd-orbit 1.6s linear infinite; }
+#questions:has(.wd-faq-item:nth-child(1):is(:hover, :focus-within)) .p-0 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(1):is(:hover, :focus-within)) .p-0 .node { fill: var(--c); }
+#questions:has(.wd-faq-item:nth-child(2):is(:hover, :focus-within)) .p-1 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(2):is(:hover, :focus-within)) .p-1 .node { fill: var(--c); }
+#questions:has(.wd-faq-item:nth-child(3):is(:hover, :focus-within)) .p-2 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(3):is(:hover, :focus-within)) .p-2 .node { fill: var(--c); }
+#questions:has(.wd-faq-item:nth-child(4):is(:hover, :focus-within)) .p-3 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(4):is(:hover, :focus-within)) .p-3 .node { fill: var(--c); }
+#questions:has(.wd-faq-item:nth-child(5):is(:hover, :focus-within)) .p-4 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(5):is(:hover, :focus-within)) .p-4 .node { fill: var(--c); }
+#questions:has(.wd-faq-item:nth-child(6):is(:hover, :focus-within)) .p-5 .ray { stroke: var(--c); }
+#questions:has(.wd-faq-item:nth-child(6):is(:hover, :focus-within)) .p-5 .node { fill: var(--c); }
+@keyframes wd-orbit { to { stroke-dashoffset: -8; } }
+.dark .wd-rig .p { filter: drop-shadow(0 0 calc(var(--on, 0) * 5px) var(--c)); }
+
+/* Staggered panels: on wide screens each panel gives up a strip on one side,
+   alternating down the page, and its rig stands in the gap. */
+@media (min-width: 1280px) {
+  .wd-rigs .wd-rig { display: block; width: 14rem; top: 9.5rem; }
+  .wd-rigs .wd-rig.is-right { right: calc(var(--edge) + 0.75rem); }
+  .wd-rigs .wd-rig.is-left { left: calc(var(--edge) + 0.75rem); }
+  .wd-rigs .wd-rig--stack { top: 12rem; }
+  .wd-rigs .wd-rig--orbit { width: 15rem; top: 11rem; }
+  #work .wd-wrap > .wd-box, #process .wd-wrap > .wd-box { margin-right: 17rem; }
+  #speed .wd-wrap > .wd-box, #start .wd-wrap > .wd-box { margin-left: 17rem; }
+  #speed .wd-wrap > :is(.wd-h2, .wd-lead), #start .wd-wrap > :is(.wd-h2, .wd-lead) { margin-left: 17rem; }
+}
+/* Cube tabs wrap cleanly on phones; rigs fill their strip. */
+.wd-cubetabs { background: none; padding: 0; gap: 0.25rem; }
+.wd-cubetab { border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); }
+@media (min-width: 1280px) {
+  .wd-rigs .wd-rig { width: 16rem; }
+  .wd-rigs .wd-rig.is-right { right: var(--edge); }
+  .wd-rigs .wd-rig.is-left { left: var(--edge); }
+}
+/* The hero pyramid sits lower and fades out towards its tip, so it reads as
+   ground rising into the next section and the cube stays the hero's symbol. */
+.wd-hero-pyr {
+  bottom: -22rem;
+  -webkit-mask: linear-gradient(180deg, transparent 4%, rgb(0 0 0 / 0.35) 30%, #000 52%);
+  mask: linear-gradient(180deg, transparent 4%, rgb(0 0 0 / 0.35) 30%, #000 52%);
+}
+
+/* ============================================================ hero, reworked */
+/* The cube is the picture; the five services are the strip under it. */
+.wd-hero-cube { width: min(100%, 31rem); }
+.wd-svc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem 1rem;
+  text-align: left;
+  transition: background-color 0.3s ease;
+}
+.wd-svc__name { display: flex; align-items: center; gap: 0.5rem; font-family: var(--brand-font); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; }
+.wd-svc__sub { font-size: 0.8125rem; color: var(--muted-foreground); }
+.wd-svc::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--web);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-svc[aria-pressed='true']::after { transform: scaleX(1); }
+.wd-svc:nth-child(2)::after { background: var(--go); }
+.wd-svc:nth-child(3)::after { background: var(--zap); }
+.wd-svc:nth-child(4)::after { background: var(--ca); }
+.wd-svc:hover .wd-svc__sub, .wd-svc[aria-pressed='true'] .wd-svc__sub { color: var(--foreground); }
+.wd-cells > .wd-svc[aria-pressed='true'] { background: color-mix(in oklab, var(--web) 12%, var(--card)); }
+.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(47 102 245 / 0.26), rgb(47 102 245 / 0.05)); }
+.dark .wd-cells > .wd-svc:hover:not([aria-pressed='true']) { background: linear-gradient(180deg, #0c1334, #080c26); }
+.dark .wd-svc[aria-pressed='true']::after { box-shadow: 0 0 0.9rem currentColor; }
+/* The strip's last cell should not leave a hole on phones (5 cells, 2 columns). */
+@media (max-width: 639px) { .wd-svcstrip > :last-child { grid-column: span 2; } }
+/* In the speed section the pyramid stands behind the tools strip. */
+#speed .wd-hero-pyr { bottom: -24rem; }
+@media (min-width: 1280px) { #speed .wd-wrap > div:has(> .wd-cycle) { margin-left: 17rem; } }
+
+/* ============================================================ more solids */
+/* A fourth face tone, for solids with a wall facing the viewer. */
+.wd-solid .f { fill: color-mix(in oklab, var(--sh) 4.5%, transparent); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .f { fill: color-mix(in oklab, var(--c) 80%, #0a1230); }
+.wd-solid--live:is(.is-web, .is-zap, .is-ca) .f { fill: color-mix(in oklab, var(--c) 16%, transparent); }
+.wd-solid .o.f { fill: url(#wdd-r); }
+.wd-solid .on.f { fill: url(#wdd-l-on); }
+.dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .f:not(.o, .on) { fill: url(#wdg-l); opacity: 0.6; }
+.wd-solid--tube .t { fill-rule: evenodd; }
+.wd-solid--tube > .r:not(.o, .on) { fill: color-mix(in oklab, #000 45%, transparent); }
+.dark .wd-solid--tube:not(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: rgb(0 2 14 / 0.7); }
+
+/* Finish: the face that catches the light gets a brighter rim, toned solids
+   carry a top-to-bottom falloff, and the ball gets a rim light and a spot. */
+.dark .wd-solid > .t:not(.o, .on) { stroke: rgb(185 208 255 / 0.42); stroke-width: 0.34; }
+.dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > .t:not(.o, .on) { fill: color-mix(in oklab, var(--c) 42%, transparent); stroke: color-mix(in oklab, var(--c) 70%, #fff); }
+.dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > :is(.l, .f):not(.o, .on) { fill: color-mix(in oklab, var(--c) 17%, transparent); }
+.dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: color-mix(in oklab, var(--c) 7%, transparent); }
+.dark .wd-solid--ball.wd-solid--live {
+  background:
+    radial-gradient(circle at 30% 24%, rgb(200 218 255 / 0.22), transparent 26%),
+    radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--c, var(--sh)) 20%, transparent), color-mix(in oklab, var(--c, var(--sh)) 3%, transparent) 72%);
+  box-shadow: inset 0 0 0 1px rgb(150 180 255 / 0.14), inset -1.5rem -2rem 4rem rgb(0 0 0 / 0.45), inset 0.4rem 0.5rem 1.2rem rgb(170 200 255 / 0.08);
+}
+
+/* Snappier cube: faces swap quickly and the lines type in almost together. */
+.wd-hero-cube .wd-face { transition-duration: 0.18s; }
+.wd-hero-cube .wd-face.is-on { transition-delay: 0.08s; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-cube .wd-face.is-on text { animation-duration: calc(var(--n) * 0.014s); animation-delay: calc(var(--i) * 0.07s + 0.1s); }
+  .wd-hero-cube .wd-face.is-on .wd-face__art { animation-duration: 0.32s; animation-delay: 0.08s; }
+}
+
+/* ====================================================== margin illustrations */
+.wd-arts .wd-art, .wd-tokens { display: none; }
+.wd-art, .wd-token { overflow: visible; }
+.wd-art .s, .wd-token .s {
+  fill: none;
+  stroke: color-mix(in oklab, var(--foreground) 62%, transparent);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--on, 0));
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.wd-art .s.dash { stroke-dasharray: 0.012 0.012; stroke-dashoffset: 0; opacity: calc(var(--on, 0) * 0.55); transition: opacity 0.5s ease; }
+.wd-art .s.go { stroke: var(--go); stroke-width: 1.6; }
+.wd-art :is(.fw, .fz, .fc, .fg, .ff, .fd, .fk, .fp), .wd-token :is(.fw, .fz, .fc, .fg, .tk) {
+  opacity: var(--on, 0);
+  transition: opacity 0.45s ease calc(var(--on, 0) * 0.35s);
+}
+.wd-art .fw, .wd-token .fw { fill: var(--web); }
+.wd-art .fz, .wd-token .fz { fill: var(--zap); }
+.wd-art .fc, .wd-token .fc { fill: var(--ca); }
+.wd-art .fg, .wd-token .fg { fill: var(--go); }
+.wd-art .ff { fill: color-mix(in oklab, var(--foreground) 12%, transparent); }
+.wd-art .fd { fill: url(#wdd-l); }
+.wd-art .fk { fill: #fff; }
+.wd-art .fp { fill: var(--card); }
+.wd-token .tk { font-family: var(--brand-font); font-weight: 700; font-size: 5.2px; fill: #fff; text-anchor: middle; }
+.dark .wd-art { filter: drop-shadow(0 0 0.9rem rgb(47 102 245 / 0.35)); }
+.wd-art { transform: translateY(calc((1 - var(--on, 0)) * 0.75rem)); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wd-art.is-on { --on: 1; }
+
+/* Tokens: one per extra. Each waits as a faint outline and lights when ticked. */
+.wd-token { --on: 0.22; padding: 0.45rem; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); transition: border-color 0.4s ease, background-color 0.4s ease, transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.wd-token .s { stroke-dashoffset: 0; opacity: calc(0.25 + var(--on) * 0.75); }
+.wd-token.is-on { --on: 1; border-color: color-mix(in oklab, var(--go) 70%, transparent); background: color-mix(in oklab, var(--go) 10%, transparent); transform: translateY(-0.2rem); }
+.dark .wd-token.is-on { box-shadow: 0 0 1.25rem -0.25rem var(--go); }
+.wd-extra label { transition: color 0.3s ease; }
+.wd-extra.is-on label { color: var(--go); }
+
+@media (min-width: 1280px) {
+  .wd-arts .wd-art { display: block; position: absolute; width: 15rem; }
+  .wd-arts.is-right .wd-art { right: calc(var(--edge) + 0.5rem); }
+  .wd-arts.is-left .wd-art { left: calc(var(--edge) + 0.5rem); }
+  .wd-arts--work .wd-art { top: 24.5rem; }
+  .wd-arts--start .wd-art { top: 21rem; }
+  .wd-tokens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; position: absolute; left: calc(var(--edge) + 0.5rem); top: 35rem; width: 11rem; }
+}
+/* What shows which drawing. */
+#work:has(.wd-bullet:nth-child(1)[data-active]) .wd-art.a-0 { --on: 1; }
+#work:has(.wd-bullet:nth-child(2)[data-active]) .wd-art.a-1 { --on: 1; }
+#work:has(.wd-bullet:nth-child(3)[data-active]) .wd-art.a-2 { --on: 1; }
+#work:has(.wd-bullet:nth-child(4)[data-active]) .wd-art.a-3 { --on: 1; }
+#work:has(.wd-bullet:nth-child(5)[data-active]) .wd-art.a-4 { --on: 1; }
+#start:has(.wd-pick:hover) .wd-art.is-on { --on: 0; }
+#start:has(.wd-pick:nth-child(1):hover) .wd-art.a-0 { --on: 1; }
+#start:has(.wd-pick:nth-child(2):hover) .wd-art.a-1 { --on: 1; }
+#start:has(.wd-pick:nth-child(3):hover) .wd-art.a-2 { --on: 1; }
+#start:has(.wd-pick:nth-child(4):hover) .wd-art.a-3 { --on: 1; }
+#start:has(.wd-extra:nth-child(1):hover) .wd-token.t-0:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+#start:has(.wd-extra:nth-child(2):hover) .wd-token.t-1:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+#start:has(.wd-extra:nth-child(3):hover) .wd-token.t-2:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+#start:has(.wd-extra:nth-child(4):hover) .wd-token.t-3:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+#start:has(.wd-extra:nth-child(5):hover) .wd-token.t-4:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+#start:has(.wd-extra:nth-child(6):hover) .wd-token.t-5:not(.is-on) { --on: 0.6; border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+
+/* ============================================================ facet cycling */
+/* The site's recurring move: whatever is selected in a panel also turns the
+   solids beside it, by lighting a different face for each choice. Faces go
+   round in order (top, left, front, right) and start again. */
+.wd-solid .on { transition: opacity 1.1s ease; }
+#services:has([role='tab']:nth-child(1)[aria-selected='true']) .wd-solid--live .on.t { opacity: 0.85; }
+#services:has([role='tab']:nth-child(2)[aria-selected='true']) .wd-solid--live .on.l, #services:has([role='tab']:nth-child(2)[aria-selected='true']) .wd-solid--live .on.f { opacity: 0.85; }
+#services:has([role='tab']:nth-child(3)[aria-selected='true']) .wd-solid--live .on.r { opacity: 0.85; }
+#services:has([role='tab']:nth-child(4)[aria-selected='true']) .wd-solid--live .on.t { opacity: 0.85; }
+#services:has([role='tab']:nth-child(5)[aria-selected='true']) .wd-solid--live .on.l, #services:has([role='tab']:nth-child(5)[aria-selected='true']) .wd-solid--live .on.f { opacity: 0.85; }
+#work:has(.wd-bullet:nth-child(1)[data-active]) .wd-solid--live .on.t { opacity: 0.85; }
+#work:has(.wd-bullet:nth-child(2)[data-active]) .wd-solid--live .on.l, #work:has(.wd-bullet:nth-child(2)[data-active]) .wd-solid--live .on.f { opacity: 0.85; }
+#work:has(.wd-bullet:nth-child(3)[data-active]) .wd-solid--live .on.r { opacity: 0.85; }
+#work:has(.wd-bullet:nth-child(4)[data-active]) .wd-solid--live .on.t { opacity: 0.85; }
+#work:has(.wd-bullet:nth-child(5)[data-active]) .wd-solid--live .on.l, #work:has(.wd-bullet:nth-child(5)[data-active]) .wd-solid--live .on.f { opacity: 0.85; }
+#speed:has(ol.wd-cells > li:nth-child(1):hover) .wd-solid--live .on.t { opacity: 0.85; }
+#speed:has(ol.wd-cells > li:nth-child(2):hover) .wd-solid--live .on.l, #speed:has(ol.wd-cells > li:nth-child(2):hover) .wd-solid--live .on.f { opacity: 0.85; }
+#speed:has(ol.wd-cells > li:nth-child(3):hover) .wd-solid--live .on.r { opacity: 0.85; }
+#process:has(ol.wd-box > li:nth-child(1):hover) .wd-solid--live .on.t { opacity: 0.85; }
+#process:has(ol.wd-box > li:nth-child(2):hover) .wd-solid--live .on.l, #process:has(ol.wd-box > li:nth-child(2):hover) .wd-solid--live .on.f { opacity: 0.85; }
+#process:has(ol.wd-box > li:nth-child(3):hover) .wd-solid--live .on.r { opacity: 0.85; }
+#process:has(ol.wd-box > li:nth-child(4):hover) .wd-solid--live .on.t { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(1):is(:hover, :focus-within)) .wd-solid--live .on.t { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(2):is(:hover, :focus-within)) .wd-solid--live .on.l, #questions:has(.wd-faq-item:nth-child(2):is(:hover, :focus-within)) .wd-solid--live .on.f { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(3):is(:hover, :focus-within)) .wd-solid--live .on.r { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(4):is(:hover, :focus-within)) .wd-solid--live .on.t { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(5):is(:hover, :focus-within)) .wd-solid--live .on.l, #questions:has(.wd-faq-item:nth-child(5):is(:hover, :focus-within)) .wd-solid--live .on.f { opacity: 0.85; }
+#questions:has(.wd-faq-item:nth-child(6):is(:hover, :focus-within)) .wd-solid--live .on.r { opacity: 0.85; }
+#start:has(.wd-rig[data-n='1']) .wd-solid--live .on.t { opacity: 0.85; }
+#start:has(.wd-rig[data-n='2']) .wd-solid--live .on.l, #start:has(.wd-rig[data-n='2']) .wd-solid--live .on.f { opacity: 0.85; }
+#start:has(.wd-rig[data-n='3']) .wd-solid--live .on.r { opacity: 0.85; }
+#start:has(.wd-rig[data-n='4']) .wd-solid--live .on.t { opacity: 0.85; }
+/* The ball has one face, so it simply warms up. */
+#speed:has(ol.wd-cells > li:hover) .wd-solid--ball.wd-solid--live::before,
+#questions:has(.wd-faq-item:is(:hover, :focus-within)) .wd-solid--ball.wd-solid--live::before,
+#start:has(.wd-rig:not([data-n='0'])) .wd-solid--ball.wd-solid--live::before { opacity: 0.8; }
+
+/* =============================================================== brand cube */
+/* A cube seen from underneath: two walls on top and the floor below, which
+   gives three faces in a row for web, dev and .ca. */
+.wd-brandcube { position: absolute; overflow: visible; }
+.wd-brandcube .bw { fill: #2f66f5; }
+.wd-brandcube .bd { fill: #fff; }
+.wd-brandcube .bc { fill: #e4252f; }
+.wd-brandcube path { stroke: rgb(4 6 26 / 0.55); stroke-width: 0.5; stroke-linejoin: round; }
+.wd-brandcube text { font-family: var(--brand-font); font-weight: 700; font-size: 17px; letter-spacing: -0.05em; text-anchor: middle; fill: #fff; }
+.wd-brandcube text.ink { fill: #0a1230; }
+.wd-brandcube .sheen { fill: url(#wdg-brand); stroke: none; pointer-events: none; }
+.dark .wd-brandcube { filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.6)) drop-shadow(0 0 2rem rgb(47 102 245 / 0.35)); }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-brandcube { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); pointer-events: auto; }
+  .wd-brandcube:hover { transform: translateY(-0.4rem) rotate(-4deg); }
+}
+@media (max-width: 767px) { .wd-brandcube { display: none; } }
+
+/* ================================================================ cube logo */
+.wd-logo--cube { display: inline-flex; align-items: center; gap: 0.55rem; line-height: 1; }
+.wd-brandcube--logo { position: static; flex: none; filter: none !important; transform: none !important; }
+.wd-brandcube--logo path { stroke-width: 0.9; }
+.wd-logo__name { font-family: var(--brand-font); font-weight: 700; letter-spacing: -0.045em; color: var(--foreground); white-space: nowrap; }
+.wd-logo__name b { font-weight: 700; color: var(--web); }
+.wd-logo__name i { font-style: normal; color: var(--ca); }
+.dark .wd-logo__name b { color: #7ea2ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-brandcube--logo { transition: rotate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  a:hover > .wd-logo--cube .wd-brandcube--logo { rotate: -8deg; }
+}
+/* Work drawing sits clear of the layer stack above it. */
+@media (min-width: 1280px) { .wd-arts--work .wd-art { top: 27rem; } }
+@media (max-width: 767px) { .wd-brandcube--logo { display: block; } }
+
+/* ============================================== hero cube: larger and softer */
+/* The cube is scaled up until it runs off the column, and everything on it is
+   turned down: it should read as a lit object in the background, with the
+   detail there to be found rather than shouting. */
+@media (min-width: 1024px) {
+  .wd-hero-cubewrap { transform: scale(1.34) translate(3%, 1%); transform-origin: 50% 45%; }
+}
+.wd-hero-cube {
+  -webkit-mask: radial-gradient(95% 90% at 42% 38%, #000 52%, transparent 100%);
+  mask: radial-gradient(95% 90% at 42% 38%, #000 52%, transparent 100%);
+}
+.dark .wd-hero-cube > path:not(.o, .on) { stroke: rgb(150 180 255 / 0.13); }
+.dark .wd-hero-cube > .t:not(.o, .on) { stroke: rgb(185 208 255 / 0.22); }
+.wd-hero-cube .o { opacity: 0.6; }
+.wd-hero-cube .wd-face.is-on { opacity: 0.84; }
+.wd-hero-cube .wd-face__art { filter: saturate(0.72); opacity: 0.86; }
+.wd-hero-cube .wd-face__title { font-size: 4.6px; fill: color-mix(in oklab, var(--foreground) 90%, transparent); }
+.wd-hero-cube .wd-face__item { font-size: 2.5px; fill: color-mix(in oklab, var(--foreground) 62%, transparent); }
+.wd-hero-cube .wd-face__tick { opacity: 0.75; }
+.wd-hero-cube .wd-face__big { font-size: 13px; }
+/* The added detail. */
+.wd-face .grid { fill: none; stroke: color-mix(in oklab, var(--foreground) 9%, transparent); stroke-width: 0.18; }
+.wd-face .tickmarks { fill: none; stroke: color-mix(in oklab, var(--foreground) 34%, transparent); stroke-width: 0.3; }
+.wd-face .rule { fill: none; stroke: color-mix(in oklab, var(--foreground) 22%, transparent); stroke-width: 0.25; }
+.wd-face .cellhi { fill: color-mix(in oklab, var(--web) 38%, transparent); }
+.wd-face .cellhi2 { fill: color-mix(in oklab, var(--go) 26%, transparent); }
+.wd-face__kicker { font-family: var(--brand-font); font-weight: 600; font-size: 2.1px; fill: var(--zap); }
+.wd-face__fits { font-family: var(--brand-font); font-weight: 700; font-size: 3.3px; letter-spacing: -0.02em; fill: color-mix(in oklab, var(--foreground) 86%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-cube .wd-face.is-on :is(.grid, .tickmarks, .rule, .cellhi, .cellhi2) { animation: wd-face-in 0.5s ease 0.15s both; }
+}
+/* The hero cube as part of the background: no drawn edges, faces that are
+   only a change of light, and an outline that dissolves into the hero. */
+@media (min-width: 1024px) {
+  .wd-hero-cubewrap { transform: scale(1.62) translate(5%, 3%); z-index: 0; }
+  .wd-hero > .wd-wrap > div:first-child, .wd-svcstrip { position: relative; z-index: 1; }
+}
+.wd-hero-cube {
+  -webkit-mask: radial-gradient(62% 60% at 44% 44%, #000 38%, rgb(0 0 0 / 0.55) 68%, transparent 100%);
+  mask: radial-gradient(62% 60% at 44% 44%, #000 38%, rgb(0 0 0 / 0.55) 68%, transparent 100%);
+}
+.dark .wd-hero-cube > path:not(.o, .on), .dark .wd-hero-cube > .t:not(.o, .on) { stroke: none; }
+.dark .wd-hero-cube > .t:not(.o, .on) { opacity: 0.75; }
+.dark .wd-hero-cube > .l:not(.o, .on) { opacity: 0.8; }
+.wd-hero-cube .o { opacity: 0.42; }
+.wd-hero-cube .wd-face.is-on { opacity: 0.7; }
+.wd-hero-cube .wd-face__art { filter: saturate(0.6); opacity: 0.8; }
+.wd-hero-cube .wd-face .tickmarks { stroke: color-mix(in oklab, var(--foreground) 20%, transparent); }
+
+/* ============================================= hero strip as a slow carousel */
+/* While it runs on its own, the active cell's top line fills over the step. */
+.wd-svcstrip.is-auto .wd-svc[aria-pressed='true']::after { animation: wd-fill 5s linear both; }
+@keyframes wd-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The cube's change, turned right down: no tumble, just a small settle while
+   the faces cross-fade. */
+.wd-hero-cube .wd-face { transition: opacity 0.6s ease; }
+.wd-hero-cube .wd-face.is-on { transition-delay: 0.1s; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero-cube.is-r0 { animation: wd-settle-0 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero-cube.is-r1 { animation: wd-settle-1 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero-cube.is-r2 { animation: wd-settle-2 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero-cube.is-r3 { animation: wd-settle-3 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero-cube.is-r4 { animation: wd-settle-4 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero-cube .wd-face.is-on text { animation: wd-face-in 0.6s ease calc(var(--i) * 0.05s + 0.1s) both; }
+  .wd-hero-cube .wd-face.is-on .wd-face__art { animation-duration: 0.6s; animation-delay: 0.1s; }
+}
+@keyframes wd-settle-0 { from { transform: translateY(-0.2rem) rotate(-0.7deg); } to { transform: none; } }
+@keyframes wd-settle-1 { from { transform: translateY(-0.2rem) rotate(-0.7deg); } to { transform: none; } }
+@keyframes wd-settle-2 { from { transform: translateY(-0.2rem) rotate(-0.7deg); } to { transform: none; } }
+@keyframes wd-settle-3 { from { transform: translateY(-0.2rem) rotate(-0.7deg); } to { transform: none; } }
+@keyframes wd-settle-4 { from { transform: translateY(-0.2rem) rotate(-0.7deg); } to { transform: none; } }
+
+/* ================================================ hero strip: cells drop open */
+.wd-svc__more { display: none; }
+@media (min-width: 1024px) {
+  .wd-svcstrip { z-index: 6 !important; }
+  .wd-svc__more {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: 100%;
+    z-index: 2;
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 1rem;
+    font-weight: 400;
+    border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+    border-top: 0;
+    background: var(--card);
+    box-shadow: 0 1.5rem 2.5rem -1rem rgb(0 0 0 / 0.5);
+    /* closed: rolled up to its top edge */
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
+    visibility: hidden;
+    transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease, visibility 0s 0.45s;
+  }
+  .wd-svc:is(:hover, :focus-visible) .wd-svc__more {
+    clip-path: inset(0 0 -3rem 0);
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0.12s, 0.12s, 0s;
+  }
+  .dark .wd-svc__more {
+    background: linear-gradient(180deg, #0d1640, #070b22);
+    border-color: rgb(120 160 255 / 0.2);
+    box-shadow: 0 2rem 3rem -1rem rgb(0 0 0 / 0.85), 0 0 3rem -1rem rgb(47 102 245 / 0.4);
+  }
+  .wd-svc__lead { font-size: 0.9375rem; line-height: 1.35; font-weight: 600; color: var(--foreground); }
+  .wd-svc__list { display: grid; gap: 0.3rem; font-size: 0.8125rem; color: var(--muted-foreground); }
+  .wd-svc__list > span { display: flex; align-items: center; gap: 0.5rem; }
+  .wd-svc__list > span::before { content: ''; flex: none; width: 0.3rem; height: 0.3rem; background: var(--go); }
+  .wd-svc__fits { padding-top: 0.6rem; border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); font-size: 0.75rem; color: var(--muted-foreground); }
+}
+
+/* ====================================== services heading follows the service */
+.wd-svchead { pointer-events: none; }
+.wd-svchead > * { pointer-events: auto; width: fit-content; }
+.wd-svchead .wd-h2 { max-width: 22em; text-wrap: balance; }
+.wd-svchead .wd-lead { max-width: 46rem; }
+/* Hold the height of the longest service so the page below does not move
+   when the heading changes. */
+@media (min-width: 1024px) {
+  .wd-svchead { min-height: 9.5rem; display: flex; flex-direction: column; justify-content: flex-end; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-svchead.is-r0 > * { animation: wd-headin-0 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svchead.is-r1 > * { animation: wd-headin-1 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svchead.is-r2 > * { animation: wd-headin-2 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svchead.is-r3 > * { animation: wd-headin-3 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svchead.is-r4 > * { animation: wd-headin-4 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svchead > .wd-lead { animation-delay: 0.07s !important; }
+}
+@keyframes wd-headin-0 { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+@keyframes wd-headin-1 { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+@keyframes wd-headin-2 { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+@keyframes wd-headin-3 { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+@keyframes wd-headin-4 { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+
+/* ============================================= services: tabs with their page */
+/* The strip and the page under it are one panel. The selected tab runs
+   straight into its page, with no line between them. */
+.wd-svcbox { position: relative; z-index: 1; scroll-margin-top: 5rem; }
+.wd-svcbox > .wd-svcstrip { z-index: auto !important; }
+.wd-svcpage { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.dark .wd-svcpage { border-top-color: rgb(120 160 255 / 0.11); }
+.wd-svc[aria-pressed='true'] { margin-bottom: -1px; padding-bottom: calc(1rem + 1px); z-index: 1; }
+.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(47 102 245 / 0.3), #090e29); }
+.wd-svcpage__lead { font-family: var(--brand-font); font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+@media (min-width: 1024px) { .wd-svcpage { min-height: 15.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-svcpage.is-r0 > * { animation: wd-headin-0 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svcpage.is-r1 > * { animation: wd-headin-1 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svcpage.is-r2 > * { animation: wd-headin-2 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svcpage.is-r3 > * { animation: wd-headin-3 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svcpage.is-r4 > * { animation: wd-headin-4 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-svcpage > ul { animation-delay: 0.06s !important; }
+}
+
+/* ================================================== hero cube: placed by rule */
+/* The cube's near corner, where its three faces meet, sits on the golden
+   section of the hero: 61.8% across the screen and 38.2% down the space
+   between the header and the tabs. The text keeps the left third. */
+@media (min-width: 1024px) {
+  .wd-hero > .wd-wrap > div:first-child { min-height: 33rem; display: flex; flex-direction: column; justify-content: center; }
+  .wd-hero-cubewrap {
+    --cube: 40rem;
+    position: absolute;
+    z-index: 0;
+    width: var(--cube);
+    /* the wrap is centred, so take off the margin beside it */
+    left: calc(61.8vw - max(0px, (100vw - 100rem) / 2) - var(--cube) / 2);
+    /* 4rem of padding + 33rem of hero, 38.2% down; the corner is 48% down the cube */
+    top: calc(2.05rem + 33rem * 0.382 - var(--cube) * 1.02 * 0.48);
+    transform: none;
+  }
+  .wd-hero-cube { width: 100%; }
+}
+/* Cube back out to the right and back up in size: its near corner at 72% of
+   the screen's width and half-way down the space above the tabs. */
+@media (min-width: 1024px) {
+  .wd-hero-cubewrap {
+    --cube: 46rem;
+    left: calc(72vw - max(0px, (100vw - 100rem) / 2) - var(--cube) / 2);
+    top: calc(2.05rem + 33rem * 0.5 - var(--cube) * 1.02 * 0.48);
+  }
+}
+
+/* ============================================================ device sizes */
+/* Service tabs: two across on phones (the fifth spans), three then two on
+   small tablets (a six-part grid, so no cell is left empty), five from 768. */
+.wd-svcstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wd-svc { min-width: 0; }
+.wd-svc__name { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 479px) {
+  .wd-svc { padding: 0.75rem 0.75rem 0.85rem; }
+  .wd-svc__name { font-size: 0.9375rem; gap: 0.4rem; }
+  .wd-svc__sub { font-size: 0.75rem; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .wd-svcstrip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .wd-svcstrip > * { grid-column: span 2; }
+  .wd-svcstrip > :nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 768px) {
+  .wd-svcstrip { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wd-svc { padding: 0.75rem 0.75rem 0.85rem; }
+  .wd-svc__name { font-size: 0.9375rem; }
+  .wd-svc__sub { font-size: 0.75rem; }
+}
+
+/* Headlines break evenly instead of leaving one word alone. */
+.wd-display, .wd-h2 { text-wrap: balance; }
+
+/* Phones: the carousel bar keeps only its arrows; the hint needs the room. */
+@media (max-width: 479px) { .wd-bar__hint { display: none; } .wd-box__bar:has(.wd-bar__hint) { justify-content: flex-end; } }
+
+/* Hero cube on tablets. Narrow tablets: larger in its column and bled off the
+   right. Wide tablets: smaller and further right than on desktop, so it stays
+   clear of the text. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wd-hero-cubewrap { transform: scale(1.5) translate(12%, 0); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wd-hero-cubewrap { --cube: 36rem; left: calc(76vw - var(--cube) / 2); }
+  .wd-hero > .wd-wrap > div:first-child > p { max-width: 27rem; }
+}
+/* Phones: the cube sits behind the foot of the hero text rather than taking a
+   screen of its own. */
+@media (max-width: 767px) {
+  .wd-hero-cubewrap { margin: -2.5rem -1rem -1.5rem; }
+  .wd-hero-cube { width: min(100%, 22rem); margin-inline: auto; }
+}
+
+/* =============================================== one drawing per question */
+.wd-artstack { display: grid; margin-top: 1.25rem; max-width: 17rem; }
+.wd-artstack > .wd-art { grid-area: 1 / 1; display: block; width: 100%; }
+@media (max-width: 1023px) { .wd-artstack { max-width: 11rem; margin-top: 1rem; } }
+.wd-art .big { font-family: var(--brand-font); font-weight: 700; font-size: 30px; fill: #fff; text-anchor: middle; opacity: var(--on, 0); transition: opacity 0.45s ease calc(var(--on, 0) * 0.35s); }
+.wd-art .k { fill: none; stroke-width: 6; opacity: var(--on, 0); transition: opacity 0.45s ease calc(var(--on, 0) * 0.3s); }
+.wd-art .kc { stroke: var(--ca); }
+.wd-art .kz { stroke: var(--zap); }
+.wd-art .kg { stroke: var(--go); }
+/* At rest the first drawing shows. An open question takes over; a hovered or
+   focused one takes over from that. The repeated classes only raise priority. */
+.wd-arts--faq .wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faq-item[data-open]) .wd-arts--faq .wd-art.wd-art { --on: 0; }
+#questions:has(.wd-faq-item:nth-child(1)[data-open]) .wd-arts--faq .wd-art.wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(2)[data-open]) .wd-arts--faq .wd-art.wd-art.a-1 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(3)[data-open]) .wd-arts--faq .wd-art.wd-art.a-2 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(4)[data-open]) .wd-arts--faq .wd-art.wd-art.a-3 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(5)[data-open]) .wd-arts--faq .wd-art.wd-art.a-4 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(6)[data-open]) .wd-arts--faq .wd-art.wd-art.a-5 { --on: 1; }
+#questions:has(.wd-faq-item:is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art { --on: 0; }
+#questions:has(.wd-faq-item:nth-child(1):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(2):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-1 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(3):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-2 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(4):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-3 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(5):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-4 { --on: 1; }
+#questions:has(.wd-faq-item:nth-child(6):is(:hover, :focus-within)) .wd-arts--faq .wd-art.wd-art.wd-art.wd-art.a-5 { --on: 1; }
+
+/* Hero tightened: the tabs sit higher, so more of their page shows on the
+   first screen. The cube comes down a size to match. */
+@media (min-width: 1024px) {
+  .wd-hero > .wd-wrap { padding-block: 3rem; }
+  .wd-hero > .wd-wrap > div:first-child { min-height: 32rem; }
+  .wd-hero-cubewrap { --cube: 42rem; top: calc(1.05rem + 32rem * 0.56 - var(--cube) * 1.02 * 0.48); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .wd-hero-cubewrap { --cube: 36rem; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .wd-hero > .wd-wrap > div:first-child > p { max-width: 31rem; } }
+
+/* ===================================================== service pages, full */
+/* Each tab's page takes most of a screen: the tabs plus their page fill the
+   view under the header. Type and spacing scale up to suit. */
+.wd-svcpage__art { display: none; }
+.wd-svcpage__n { display: none; }
+@media (min-width: 640px) {
+  .wd-svcpage__art { display: flex; flex: 1; align-items: center; padding-block: 1.25rem; }
+  .wd-svcpage__art .wd-artstack { margin: 0; width: 100%; max-width: 15rem; }
+}
+@media (min-width: 1024px) {
+  .wd-svcpage { min-height: clamp(30rem, calc(100svh - 9.25rem), 46rem); }
+  .wd-svcpage > div:first-child { padding: 2.25rem; }
+  .wd-svcpage__lead { font-size: clamp(2rem, 3.1vw, 3rem); line-height: 1.06; }
+  .wd-svcpage__body { font-size: 1.125rem; line-height: 1.55; max-width: 34rem; }
+  .wd-svcpage__art .wd-artstack { max-width: min(24rem, 100%); }
+  .wd-svcpage__items { grid-auto-rows: 1fr; }
+  .wd-svcpage__items > li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; }
+  .wd-svcpage__items h3 { font-family: var(--brand-font); font-size: 1.375rem; letter-spacing: -0.02em; }
+  .wd-svcpage__text { font-size: 1rem; line-height: 1.5; max-width: 26rem; }
+  /* A large, quiet figure in each cell's corner: a place marker, not a count. */
+  .wd-svcpage__n {
+    display: block;
+    position: absolute;
+    top: 1.25rem;
+    right: 1.5rem;
+    font-family: var(--brand-font);
+    font-weight: 700;
+    font-size: 5.5rem;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px color-mix(in oklab, var(--foreground) 16%, transparent);
+  }
+  .wd-svcpage__items > li:hover .wd-svcpage__n { -webkit-text-stroke-color: color-mix(in oklab, var(--go) 70%, transparent); }
+}
+
+/* ============================================ questions: tabs and two columns */
+.wd-faq__cols > * + * { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+@media (min-width: 768px) {
+  .wd-faq__cols > * + * { border-top: 0; border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+  .wd-faq__cols { min-height: 15rem; }
+}
+.dark .wd-faq__cols > * + * { border-color: rgb(120 160 255 / 0.11); }
+.wd-faq .wd-faq-item [data-open] ~ *, .wd-faq .wd-faq-item { border-color: color-mix(in oklab, var(--foreground) 10%, transparent); }
+.wd-faq .wd-faq-item[data-open] > h3 button { color: var(--go); }
+/* The two question columns run the full height of the panel. */
+@media (min-width: 1024px) {
+  .wd-faq { display: flex; flex-direction: column; }
+  .wd-faq [role='tabpanel']:not([hidden]) { flex: 1; display: flex; }
+  .wd-faq__cols { flex: 1; }
+}
+
+/* ====================================================== refinements, pass 2 */
+/* Questions: heading row on top, drawing at its right, questions full width. */
+.wd-faqhead .wd-artstack { margin: 0; flex: none; width: 9rem; max-width: 9rem; }
+@media (max-width: 639px) { .wd-faqhead .wd-artstack { width: 5.5rem; } }
+@media (min-width: 1024px) { .wd-faq__cols { min-height: 0; } .wd-faqhead .wd-artstack { width: 11rem; max-width: 11rem; } }
+
+/* Service page cells: a solid in each, lit when the cell is hovered. */
+.wd-svcpage__items > li > .wd-shapes { display: none; }
+@media (min-width: 1024px) {
+  .wd-svcpage__items > li > .wd-shapes { display: block; overflow: visible; z-index: 0; }
+  .wd-svcpage__items > li > :not(.wd-shapes) { position: relative; z-index: 1; }
+  .wd-svcpage__items > li > .wd-svcpage__n { position: absolute; }
+  .wd-svcpage__items > li .wd-solid { transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+  .wd-svcpage__items > li .wd-solid .on { pointer-events: none; }
+  .wd-svcpage__items > li:hover .wd-solid { transform: translateY(-0.35rem); }
+  .wd-svcpage__items > li:hover .wd-solid .on { opacity: 0.9; }
+}
+
+/* Questions: heading and drawing back in the left column. On phones and
+   tablets the drawing sits beside the heading text instead of under it. */
+@media (max-width: 1023px) {
+  .wd-faqside { display: grid; grid-template-columns: 1fr auto; column-gap: 1.25rem; align-items: center; }
+  .wd-faqside > :not(.wd-artstack) { grid-column: 1; }
+  .wd-faqside .wd-artstack { grid-column: 2; grid-row: 1 / span 2; margin: 0; width: clamp(5.5rem, 22vw, 9rem); }
+}
+
+/* ============================================ questions: titled groups, no tabs */
+.wd-faq { display: block; }
+.wd-faqgroup + .wd-faqgroup { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.dark .wd-faqgroup + .wd-faqgroup { border-color: rgb(120 160 255 / 0.11); }
+.wd-faqgroup__title {
+  padding: 1rem 1.25rem 0.25rem;
+  font-family: var(--brand-font);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--web);
+}
+.dark .wd-faqgroup__title { color: #8fb0ff; }
+.wd-faq .wd-faq__cols { min-height: 0; }
+.wd-faq .wd-faq__cols > * + * { border-top: 0; }
+@media (min-width: 1024px) {
+  .wd-faqside__in { position: sticky; top: 5.5rem; }
+}
+@media (max-width: 1023px) {
+  .wd-faqside { display: block; }
+  .wd-faqside__in { display: grid; grid-template-columns: 1fr auto; column-gap: 1.25rem; align-items: center; }
+  .wd-faqside__in > :not(.wd-artstack) { grid-column: 1; }
+  .wd-faqside__in .wd-artstack { grid-column: 2; grid-row: 1 / span 2; margin: 0; width: clamp(5.5rem, 22vw, 9rem); }
+}
+/* The drawing follows the group with an open question, or the one under the pointer. */
+.wd-arts--faqt .wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art { --on: 0; }
+#questions:has(.wd-faqgroup:is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art { --on: 0; }
+#questions:has(.wd-faqgroup:nth-child(1) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(1):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-0 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(2) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-1 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(2):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-1 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(3) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-2 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(3):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-2 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(4) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-3 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(4):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-3 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(5) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-4 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(5):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-4 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(6) .wd-faq-item[data-open]) .wd-arts--faqt .wd-art.wd-art.a-5 { --on: 1; }
+#questions:has(.wd-faqgroup:nth-child(6):is(:hover, :focus-within)) .wd-arts--faqt .wd-art.wd-art.wd-art.wd-art.a-5 { --on: 1; }
+
+/* ================================================== cube faces, finer drawing */
+.wd-face__art .fa-h { fill: none; stroke: color-mix(in oklab, var(--foreground) 42%, transparent); stroke-width: 0.3; }
+.wd-face__art .fa-dash { stroke-dasharray: 0.8 0.8; stroke: color-mix(in oklab, var(--foreground) 24%, transparent); }
+.wd-face__art .fa-m { fill: none; stroke: color-mix(in oklab, var(--foreground) 62%, transparent); stroke-width: 0.9; stroke-linecap: butt; stroke-linejoin: round; }
+.wd-face__art .fa-s-go { stroke: var(--go); }
+.wd-face__art .fa-s-web { stroke: var(--web); }
+.wd-face__art .fa-s-zap { stroke: var(--zap); }
+.wd-face__art .fa-go { fill: var(--go); }
+.wd-face__art .fa-box { fill: color-mix(in oklab, var(--foreground) 6%, transparent); stroke: color-mix(in oklab, var(--foreground) 42%, transparent); stroke-width: 0.3; }
+.wd-face__art .fa-node { fill: color-mix(in oklab, var(--background) 80%, var(--foreground)); stroke: color-mix(in oklab, var(--foreground) 50%, transparent); stroke-width: 0.3; }
+.wd-face__art .fa-ring { fill: none; stroke: var(--zap); stroke-width: 0.3; opacity: 0.7; }
+.wd-face__art .fa-area { fill: color-mix(in oklab, var(--go) 20%, transparent); }
+.wd-hero-cube .wd-face__big { font-size: 8.6px; }
+.wd-hero-cube .wd-face__item { font-size: 2.35px; }
+.wd-face__tick { opacity: 0.9; }
+.wd-face__count { font-family: var(--brand-font); font-weight: 500; font-size: 1.7px; letter-spacing: 0.04em; fill: color-mix(in oklab, var(--foreground) 46%, transparent); }
+.wd-face__pip { fill: color-mix(in oklab, var(--foreground) 18%, transparent); }
+.wd-face__pip.is-on { fill: var(--go); }
+
+/* ======================================================= cube faces, alive */
+.wd-hero-cube .wd-face__big { font-size: 13px; }
+.wd-face__art .fa-flow { fill: none; stroke: #fff; stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 0.07 0.93; stroke-dashoffset: 1; opacity: 0; }
+.wd-face__art :is(.fa-pulse, .fa-ping, .fa-sway) { transform-box: fill-box; transform-origin: center; }
+/* Depth: the drawing and the lit cells move a little with the pointer. */
+.wd-hero-cube .wd-face__art { translate: calc(var(--mx, 0) * 0.9px) calc(var(--my, 0) * 0.9px); transition: translate 0.5s ease-out; }
+.wd-hero-cube .wd-face__top :is(.cellhi, .cellhi2) { translate: calc(var(--mx, 0) * -1.2px) calc(var(--my, 0) * -1.2px); transition: translate 0.7s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-face.is-on .fa-draw { stroke-dasharray: 1; animation: wd-fa-draw var(--t, 1.5s) cubic-bezier(0.4, 0, 0.2, 1) calc(0.25s + var(--d, 0s)) both; }
+  .wd-face.is-on .fa-flow { animation: wd-fa-flow 3.2s linear calc(1.8s + var(--d, 0s)) infinite; }
+  .wd-face.is-on .fa-rise { animation: wd-fa-rise 1.2s ease 1.1s both; }
+  .wd-face.is-on .fa-ping { animation: wd-fa-ping 2.4s ease-out 1.6s infinite; }
+  .wd-face.is-on .fa-pulse { animation: wd-fa-pulse 2.6s ease-in-out var(--d, 0s) infinite; }
+  .wd-face.is-on .fa-blink { animation: wd-fa-blink 2.1s steps(1) var(--d, 0s) infinite; }
+  .wd-face.is-on .fa-sway { animation: wd-fa-sway 6s ease-in-out infinite; }
+}
+@keyframes wd-fa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wd-fa-flow { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: 0.85; } 55% { opacity: 0.85; } 62%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes wd-fa-rise { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wd-fa-ping { 0% { transform: scale(0.5); opacity: 0.9; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes wd-fa-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes wd-fa-blink { 0%, 100% { opacity: 1; } 82% { opacity: 0.25; } 90% { opacity: 1; } }
+@keyframes wd-fa-sway { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+/* ================================================= what we build: new cards */
+.wd-workcard {
+  position: relative;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: var(--background);
+  transition: border-color 0.4s ease;
+}
+.dark .wd-workcard {
+  border-color: rgb(120 160 255 / 0.13);
+  background: linear-gradient(180deg, rgb(16 24 58 / 0.75), rgb(7 10 30 / 0.9));
+  box-shadow: inset 0 1px 0 rgb(170 200 255 / 0.08);
+}
+.wd-workcard::before {
+  content: '';
+  position: absolute; left: -1px; top: -1px; height: 2px; width: 2.5rem; z-index: 1;
+  background: var(--go);
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-workcard:hover { border-color: color-mix(in oklab, var(--go) 45%, transparent); }
+.wd-workcard:hover::before { width: calc(100% + 2px); }
+.wd-workart {
+  position: relative;
+  aspect-ratio: 120 / 70;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background:
+    linear-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px) 0 0 / 8.3334% 100%,
+    radial-gradient(120% 90% at 80% 0%, color-mix(in oklab, var(--web) 16%, transparent), transparent 65%);
+}
+.wd-workart svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; }
+.wd-workart .tickmarks { stroke-width: 0.5; }
+.wd-workart .wd-face__art .fa-h { stroke-width: 0.5; }
+.wd-workart .wd-face__art .fa-dash { stroke-dasharray: 1.4 1.4; }
+.wd-workart .wd-face__art .fa-m { stroke-width: 1.3; }
+.wd-workart .wd-face__art .fa-box { stroke-width: 0.5; }
+.wd-workart .wd-face__art .fa-ring { stroke-width: 0.5; }
+.wd-workart .wd-face__art .fa-flow { stroke-width: 1.5; }
+.wd-workart .wd-face__art .fa-track { stroke: color-mix(in oklab, var(--foreground) 16%, transparent); stroke-width: 1.3; }
+.wd-workart .wd-face__art .fa-pick { fill: color-mix(in oklab, var(--go) 14%, transparent); stroke: var(--go); stroke-width: 0.7; }
+.wd-workart .wd-face__art .fa-fg { fill: color-mix(in oklab, var(--foreground) 34%, transparent); }
+.wd-workart .wd-face__art .fa-bar { transform-box: fill-box; transform-origin: 50% 100%; }
+.wd-workart .wd-face__art { filter: saturate(0.8); animation: none; }
+.wd-workart__n {
+  position: absolute; right: 0.75rem; bottom: 0.5rem;
+  font-family: var(--brand-font); font-weight: 500; font-size: 0.6875rem; letter-spacing: 0.04em;
+  color: color-mix(in oklab, var(--foreground) 42%, transparent);
+}
+.wd-workcard__kind { font-family: var(--brand-font); font-weight: 600; font-size: 0.8125rem; color: var(--go); }
+.wd-workcard__title { margin-top: 0.15rem; font-family: var(--brand-font); font-weight: 700; font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.02em; }
+.wd-workcard__tags {
+  display: flex; flex-wrap: wrap; margin-top: 1rem; padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  font-size: 0.8125rem; color: color-mix(in oklab, var(--foreground) 62%, transparent);
+}
+.wd-workcard__tags li + li { margin-left: 0.75rem; padding-left: 0.75rem; border-left: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-workart .wd-face.is-on .fa-bar { animation: wd-fa-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.3s + var(--d, 0s)) both; }
+  /* Hovering a card plays its drawing again (same motion under another name). */
+  .wd-workcard:hover .wd-face.is-on .fa-draw { animation-name: wd-fa-draw-again; }
+  .wd-workcard:hover .wd-face.is-on .fa-bar { animation-name: wd-fa-grow-again; }
+}
+@keyframes wd-fa-draw-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wd-fa-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wd-fa-grow-again { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+/* Service pages with six cells: three across on wide screens. */
+@media (min-width: 1280px) {
+  .wd-svcpage__items.is-many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wd-svcpage__items.is-many > li { padding: 1.5rem; }
+  .wd-svcpage__items.is-many > li > .wd-shapes .wd-solid { width: 5.5rem !important; left: 1.5rem !important; top: 1.5rem !important; }
+  .wd-svcpage__items.is-many .wd-svcpage__n { font-size: 4.25rem; right: 1.25rem; }
+  .wd-svcpage__items.is-many h3 { font-size: 1.1875rem; }
+  .wd-svcpage__items.is-many .wd-svcpage__text { font-size: 0.9375rem; }
+}
+.wd-workart__n { right: 1.4rem; bottom: 0.9rem; }
+/* Six cells in two columns (tablet wide): smaller solids so they clear the titles. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wd-svcpage__items.is-many > li > .wd-shapes .wd-solid { width: 3.75rem !important; left: 1.25rem !important; top: 1rem !important; }
+  .wd-svcpage__items.is-many .wd-svcpage__n { font-size: 3.5rem; top: 1rem; }
+}
+
+/* ============================================= what we build: tabs by area */
+.wd-worktabs {
+  display: flex; gap: 0.25rem; overflow-x: auto; padding: 0.625rem 0.75rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  scrollbar-width: none;
+}
+.dark .wd-worktabs { border-color: rgb(120 160 255 / 0.11); background: linear-gradient(180deg, rgb(47 102 245 / 0.1), transparent); }
+.wd-worktab {
+  position: relative; flex: none; padding: 0.625rem 1.125rem 0.75rem;
+  font-family: var(--brand-font); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; white-space: nowrap;
+  color: color-mix(in oklab, var(--foreground) 62%, transparent);
+  transition: color 0.25s ease;
+}
+.wd-worktab::after {
+  content: ''; position: absolute; left: 1.125rem; right: 1.125rem; bottom: -1px; height: 2px;
+  background: var(--go); transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-worktab:hover { color: var(--foreground); }
+.wd-worktab[aria-pressed='true'] { color: var(--foreground); }
+.wd-worktab[aria-pressed='true']::after { transform: scaleX(1); }
+.wd-worktab:focus-visible { outline: 2px solid var(--go); outline-offset: -2px; }
+.wd-workgrid { display: grid; gap: 0.75rem; padding: 0.75rem; }
+.wd-workgrid[hidden] { display: none; }
+@media (min-width: 640px) { .wd-workgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .wd-workgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 1023px) { .wd-workgrid > :nth-child(3) { grid-column: 1 / -1; } .wd-workgrid > :nth-child(3) .wd-workart { aspect-ratio: 240 / 70; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-workgrid:not([hidden]) > * { animation: wd-work-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-workgrid:not([hidden]) > :nth-child(2) { animation-delay: 0.06s; }
+  .wd-workgrid:not([hidden]) > :nth-child(3) { animation-delay: 0.12s; }
+}
+@keyframes wd-work-in { from { opacity: 0; transform: translateY(0.5rem); } to { opacity: 1; transform: none; } }
+#work:has(.wd-worktab:nth-child(1)[aria-pressed='true']) .wd-rig .p-0 { --on: 1; }
+#work:has(.wd-worktab:nth-child(2)[aria-pressed='true']) .wd-rig .p-1 { --on: 1; }
+#work:has(.wd-worktab:nth-child(3)[aria-pressed='true']) .wd-rig .p-2 { --on: 1; }
+#work:has(.wd-worktab:nth-child(4)[aria-pressed='true']) .wd-rig .p-3 { --on: 1; }
+#work:has(.wd-worktab:nth-child(5)[aria-pressed='true']) .wd-rig .p-4 { --on: 1; }
+
+/* ========================================================= hero type, lifted */
+.wd-hero__title { line-height: 0.98; }
+.wd-hero__title .wd-w { display: inline-block; }
+/* Form: plain and solid. */
+.wd-w--form { -webkit-text-fill-color: var(--foreground); }
+/* Light: the word glows. */
+.wd-w--light { -webkit-text-fill-color: var(--web); text-shadow: 0 0 1.1em color-mix(in oklab, var(--web) 45%, transparent); }
+.dark .wd-w--light { -webkit-text-fill-color: #fff; text-shadow: 0 0 0.18em rgb(190 215 255 / 0.9), 0 0 0.6em rgb(90 140 255 / 0.85), 0 0 1.5em rgb(47 102 245 / 0.75); }
+/* Depth: the word is extruded back into the page. */
+.wd-w--depth {
+  -webkit-text-fill-color: var(--foreground);
+  text-shadow:
+    0.012em 0.012em 0 color-mix(in oklab, var(--web) 95%, #000), 0.024em 0.024em 0 color-mix(in oklab, var(--web) 88%, #000),
+    0.036em 0.036em 0 color-mix(in oklab, var(--web) 80%, #000), 0.048em 0.048em 0 color-mix(in oklab, var(--web) 72%, #000),
+    0.06em 0.06em 0 color-mix(in oklab, var(--web) 64%, #000), 0.072em 0.072em 0 color-mix(in oklab, var(--web) 56%, #000),
+    0.084em 0.084em 0 color-mix(in oklab, var(--web) 48%, #000), 0.096em 0.096em 0 color-mix(in oklab, var(--web) 40%, #000),
+    0.16em 0.2em 0.35em rgb(0 0 0 / 0.35);
+}
+/* Motion: the word leans, and colour runs through it. */
+.wd-w--motion {
+  transform: skewX(-9deg); transform-origin: 0 100%;
+  background: linear-gradient(100deg, var(--go) 0%, var(--web) 35%, var(--foreground) 50%, var(--web) 65%, var(--go) 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-w--motion { animation: wd-w-run 7s linear infinite; }
+  .dark .wd-w--light { animation: wd-w-glow 5s ease-in-out infinite; }
+}
+@keyframes wd-w-run { from { background-position: 125% 0; } to { background-position: -125% 0; } }
+@keyframes wd-w-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.82; } }
+
+.wd-hero__sub { padding-left: 1.125rem; border-left: 2px solid var(--go); color: var(--muted-foreground); line-height: 1.5; text-wrap: pretty; }
+.wd-hero__sub strong { display: block; font-family: var(--brand-font); font-weight: 600; font-size: 1.2em; letter-spacing: -0.02em; color: var(--foreground); }
+
+/* Main button: a cut corner and a light that crosses it on hover. */
+.wd-cta {
+  position: relative; overflow: hidden; height: 3.25rem; font-size: 1.0625rem;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%);
+}
+.wd-cta::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.4) 50%, transparent 65%);
+  transform: translateX(-110%); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-cta:hover::after { transform: translateX(110%); }
+.dark .wd-cta { filter: drop-shadow(0 0 1.1rem rgb(47 102 245 / 0.55)); }
+/* Second action: a text link whose rule draws across on hover. */
+.wd-hero__link {
+  position: relative; padding-block: 0.4rem;
+  font-family: var(--brand-font); font-weight: 600; font-size: 1.0625rem; color: var(--foreground);
+}
+.wd-hero__link::before, .wd-hero__link::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; }
+.wd-hero__link::before { background: color-mix(in oklab, var(--foreground) 22%, transparent); }
+.wd-hero__link::after { background: var(--go); transform: scaleX(0.18); transform-origin: left; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wd-hero__link:hover::after, .wd-hero__link:focus-visible::after { transform: scaleX(1); }
+.wd-hero__link:focus-visible { outline: 2px solid var(--go); outline-offset: 4px; }
+
+/* The hero headline changes with the service tab; each change settles in. */
+@media (prefers-reduced-motion: no-preference) {
+  .wd-hero__title.is-r0 { animation: wd-headin-0 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero__title.is-r1 { animation: wd-headin-1 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero__title.is-r2 { animation: wd-headin-2 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero__title.is-r3 { animation: wd-headin-3 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .wd-hero__title.is-r4 { animation: wd-headin-4 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@media (min-width: 1024px) { .wd-hero__title { min-height: 2em; } }
+/* The leaning word needs a little room after it so it does not crowd the next. */
+.wd-w--motion { margin-right: 0.1em; }
+
+/* ============================================================ other pages */
+.wd-pagetop { padding-block: 4rem; overflow: hidden; }
+@media (min-width: 1024px) { .wd-pagetop { padding-block: 7rem 6rem; } .wd-pagetop .wd-hero__title { max-width: 62%; } }
+@media (max-width: 1023px) { .wd-pagetop .wd-solid { opacity: 0.35; } }
+.wd-pagecells h3 { font-family: var(--brand-font); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+.wd-pageend__cta {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; height: 3.25rem; padding-inline: 1.75rem;
+  font-family: var(--brand-font); font-weight: 600; font-size: 1.0625rem; color: #fff; background: var(--web);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.8rem), calc(100% - 0.8rem) 100%, 0 100%);
+}
+.wd-pageend__cta::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.4) 50%, transparent 65%);
+  transform: translateX(-110%); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-pageend__cta:hover::after { transform: translateX(110%); }
+.wd-pageend__cta:focus-visible { outline: 2px solid var(--go); outline-offset: 3px; }
+.wd-contact__mail {
+  display: inline-block; margin-top: 0.75rem;
+  font-family: var(--brand-font); font-weight: 700; font-size: clamp(1.5rem, 3.2vw, 2.5rem); letter-spacing: -0.03em;
+  color: var(--go); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, var(--go) 40%, transparent); overflow-wrap: anywhere;
+}
+.wd-contact__mail:hover { text-decoration-color: var(--go); }
+/* The page you are on, in the header. */
+.wd-navlink[aria-current='page'] { color: var(--go); }
+
+/* ============================================== refinements, pass 3: one hand */
+/* The cube's line drawings, used on their own panel in the service pages and
+   beside the questions, so every picture on the site is drawn the same way. */
+.wd-facepic {
+  display: block; width: 100%; height: auto; overflow: visible;
+  background:
+    linear-gradient(color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 12.5%,
+    linear-gradient(90deg, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px) 0 0 / 12.5% 100%,
+    radial-gradient(110% 90% at 85% 0%, color-mix(in oklab, var(--web) 14%, transparent), transparent 65%);
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+.wd-facepic .wd-face__art { filter: saturate(0.8); }
+.wd-facepic .wd-face__big { font-size: 13px; }
+.wd-svcpage__art .wd-facepic { max-width: 15rem; }
+@media (min-width: 1024px) { .wd-svcpage__art .wd-facepic { max-width: min(19rem, 100%); } }
+.wd-facestack > .wd-facepic.wd-face.is-on { opacity: var(--on, 0); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wd-facestack { max-width: 15rem; }
+
+/* Process: the step marks sit back until their step is pointed at. */
+.wd-glyph { transform: scale(0.8); transform-origin: 100% 0; opacity: 0.5; transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+#process li:hover .wd-glyph { opacity: 1; transform: none; }
+.dark .wd-glyph, .dark .wd-glyph.is-zap, .dark .wd-glyph.is-ca { filter: none; }
+
+/* ================================================ hero: one solid per service */
+.wd-hero-cube .wd-body { opacity: 0; transition: opacity 0.6s ease; }
+.wd-hero-cube .wd-body.is-on { opacity: 1; }
+.dark .wd-hero-cube .wd-body__faces path:not(.o, .on) { stroke: none; }
+.dark .wd-hero-cube .wd-body__faces .t:not(.o, .on) { opacity: 0.75; }
+.dark .wd-hero-cube .wd-body__faces .l:not(.o, .on) { opacity: 0.8; }
+.wd-hero-cube .wd-body__line { fill: none; stroke: color-mix(in oklab, var(--foreground) 14%, transparent); stroke-width: 0.25; }
+/* Where a face is too small for the plotted grid, leave it off. */
+.wd-body--ball .wd-face__top :is(.grid, .cellhi, .cellhi2), .wd-body--cyl .wd-face__top :is(.cellhi, .cellhi2) { display: none; }
+.wd-body--ball .tickmarks, .wd-body--cyl .tickmarks, .wd-body--hex .tickmarks { display: none; }
+
+/* ================================= the design card's manner, across the site */
+/* Taken from the design drawing: a plotted grid, corner marks, and the
+   four-swatch palette row. */
+/* Crop marks at the corners of each section's content. */
+.wd-section > .wd-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -0.9rem calc(max(1.5rem, (100% - 100rem) / 2) - 0.9rem);
+  pointer-events: none;
+  --m: color-mix(in oklab, var(--foreground) 26%, transparent);
+  background:
+    linear-gradient(var(--m), var(--m)) 0 0 / 0.75rem 1px, linear-gradient(var(--m), var(--m)) 0 0 / 1px 0.75rem,
+    linear-gradient(var(--m), var(--m)) 100% 0 / 0.75rem 1px, linear-gradient(var(--m), var(--m)) 100% 0 / 1px 0.75rem,
+    linear-gradient(var(--m), var(--m)) 0 100% / 0.75rem 1px, linear-gradient(var(--m), var(--m)) 0 100% / 1px 0.75rem,
+    linear-gradient(var(--m), var(--m)) 100% 100% / 0.75rem 1px, linear-gradient(var(--m), var(--m)) 100% 100% / 1px 0.75rem;
+  background-repeat: no-repeat;
+}
+/* A faint plotted grid inside every panel cell. */
+.dark .wd-cells > :not(.wd-cells) {
+  background:
+    linear-gradient(rgb(150 180 255 / 0.035) 1px, transparent 1px) 0 0 / 100% 2.25rem,
+    linear-gradient(90deg, rgb(150 180 255 / 0.035) 1px, transparent 1px) 0 0 / 2.25rem 100%,
+    linear-gradient(180deg, #090e29, #070b22);
+}
+/* The palette row, above each section heading. */
+.wd-section .wd-wrap > .wd-h2::before, .wd-faqside .wd-h2::before {
+  content: '';
+  display: block;
+  width: 3.25rem;
+  height: 0.625rem;
+  margin-bottom: 0.9rem;
+  background:
+    linear-gradient(var(--web), var(--web)) 0 0 / 0.625rem 100%,
+    linear-gradient(var(--go), var(--go)) 0.875rem 0 / 0.625rem 100%,
+    linear-gradient(var(--zap), var(--zap)) 1.75rem 0 / 0.625rem 100%,
+    linear-gradient(var(--ca), var(--ca)) 2.625rem 0 / 0.625rem 100%;
+  background-repeat: no-repeat;
+  opacity: 0.9;
+}
+/* Dashed guide lines under each section's lead, like the drawing's baselines. */
+.wd-section .wd-wrap > .wd-lead { padding-bottom: 0.9rem; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 20%, transparent) 0 4px, transparent 4px 8px) 0 100% / min(100%, 22rem) 1px no-repeat; }
+
+/* Service pages with more than four cells: keep two columns and add rows. */
+@media (min-width: 1280px) {
+  .wd-svcpage__items.is-many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wd-svcpage__items.is-many > li { padding: 1.5rem 1.75rem; }
+  .wd-svcpage__items.is-many > li > .wd-shapes .wd-solid { width: 4.25rem !important; left: 1.75rem !important; top: 1.25rem !important; }
+  .wd-svcpage__items.is-many .wd-svcpage__n { font-size: 3.75rem; top: 1.1rem; right: 1.5rem; }
+  .wd-svcpage__items.is-many h3 { font-size: 1.3125rem; }
+  .wd-svcpage__items.is-many .wd-svcpage__text { font-size: 1rem; }
+}
+
+/* ================================================ brand colours, shaded */
+/* The logo cube and name use the deeper, graded tones of the rest of the site
+   in place of flat blue, white and red. */
+.wd-brandcube .bw { fill: url(#wdg-bw); }
+.wd-brandcube .bd { fill: url(#wdg-bd); }
+.wd-brandcube .bc { fill: url(#wdg-bc); }
+.wd-brandcube path { stroke: rgb(4 6 26 / 0.7); }
+.wd-brandcube text { fill: #eef2ff; }
+.wd-brandcube text.ink { fill: #0b1436; }
+.wd-logo__name, .wd-logo__name b, .wd-logo__name i {
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+}
+.wd-logo__name { background-image: linear-gradient(180deg, #1a2452, #0a1230); }
+.wd-logo__name b { background-image: linear-gradient(180deg, #2f62e6, #17308f); }
+.wd-logo__name i { background-image: linear-gradient(180deg, #c9303f, #7c1727); padding-right: 0.06em; }
+.dark .wd-logo__name { background-image: linear-gradient(180deg, #f2f5ff, #9fb0e0); }
+.dark .wd-logo__name b { background-image: linear-gradient(180deg, #6d95ff, #2c4fc4); color: transparent; }
+.dark .wd-logo__name i { background-image: linear-gradient(180deg, #e2505e, #94202f); }
+.dark .wd-brandcube { filter: drop-shadow(0 1.5rem 2.5rem rgb(0 0 0 / 0.6)) drop-shadow(0 0 1.6rem rgb(47 102 245 / 0.25)); }
+
+/* The name's shading kept slight: nearly flat, a touch deeper toward the foot. */
+.wd-logo__name { background-image: linear-gradient(180deg, #17204a, #0d1638); }
+.wd-logo__name b { background-image: linear-gradient(180deg, #2b5bd6, #2148ae); }
+.wd-logo__name i { background-image: linear-gradient(180deg, #bb2e3c, #9a2231); }
+.dark .wd-logo__name { background-image: linear-gradient(180deg, #e8edff, #c2cdf0); }
+.dark .wd-logo__name b { background-image: linear-gradient(180deg, #6189f2, #4168d8); }
+.dark .wd-logo__name i { background-image: linear-gradient(180deg, #d04654, #ad2f3d); }
+
+/* ============================================ service page: the wide slot */
+/* One cell across both columns, with a short spec sheet beside the text. */
+.wd-svcpage__items > li.wd-svcpage__wide { display: grid; gap: 1.25rem; align-content: center; justify-content: stretch; }
+.wd-svcpage__wide h3 { font-size: 1.3125rem; }
+.wd-svcpage__wide .wd-svcpage__text { font-size: 1rem; max-width: 34rem; }
+.wd-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: color-mix(in oklab, var(--foreground) 14%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); }
+.wd-specs > div { padding: 0.7rem 0.9rem; background: var(--card); }
+.dark .wd-specs > div { background: #070b22; }
+.wd-specs dt { font-size: 0.75rem; color: var(--muted-foreground); }
+.wd-specs dd { margin: 0.15rem 0 0; font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.wd-specs > div:nth-child(1) dd { color: var(--go); }
+@media (min-width: 1024px) {
+  .wd-svcpage__items > li.wd-svcpage__wide { grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; }
+}
+
+/* ===================================== hero solid: larger and more present */
+@media (min-width: 1280px) {
+  .wd-hero-cubewrap { --cube: 48rem; top: calc(1.05rem + 32rem * 0.56 - var(--cube) * 1.02 * 0.48); }
+}
+/* It fades less toward its edges, and its content and drawing sit brighter. */
+.wd-hero-cube {
+  -webkit-mask: radial-gradient(72% 70% at 46% 46%, #000 62%, rgb(0 0 0 / 0.7) 84%, transparent 100%);
+  mask: radial-gradient(72% 70% at 46% 46%, #000 62%, rgb(0 0 0 / 0.7) 84%, transparent 100%);
+}
+.wd-hero-cube .wd-face.is-on { opacity: 0.96; }
+.wd-hero-cube .wd-face__art { filter: saturate(1); opacity: 1; }
+.wd-hero-cube .wd-face__item { fill: color-mix(in oklab, var(--foreground) 82%, transparent); }
+.wd-hero-cube .wd-face .tickmarks { stroke: color-mix(in oklab, var(--foreground) 38%, transparent); }
+.wd-hero-cube .o { opacity: 0.6; }
+/* Lit edges, and a stronger glow behind it at night. */
+.dark .wd-hero-cube .wd-body__faces path:not(.o, .on) { stroke: rgb(140 175 255 / 0.42); stroke-width: 0.22; stroke-linejoin: round; }
+.dark .wd-hero-cube .wd-body__faces .t:not(.o, .on) { opacity: 1; }
+.dark .wd-hero-cube .wd-body__faces .l:not(.o, .on) { opacity: 1; }
+.dark .wd-hero-cubewrap { filter: drop-shadow(0 0 3.5rem rgb(47 102 245 / 0.4)); }
+
+/* =================================================== hero solid: the sphere */
+/* The AI solid: shaded like the spheres behind the page, with a dot screen
+   that drifts and meridians that sweep, so it reads as turning slowly. */
+.wd-sphere__body { fill: url(#wdg-ball); }
+.wd-sphere__dots { fill: url(#wdd-ball); mask: url(#wdm-ball); opacity: 0.5; }
+.wd-sphere__shine { fill: url(#wdg-ballshine); }
+.wd-sphere__rim { fill: none; stroke: rgb(150 185 255 / 0.5); stroke-width: 0.25; }
+.wd-sphere__spin { transform-box: view-box; transform-origin: 50px 51px; rotate: -14deg; }
+.wd-sphere .lat, .wd-sphere .mer { fill: none; stroke: rgb(160 190 255 / 0.2); stroke-width: 0.22; vector-effect: non-scaling-stroke; }
+.wd-sphere .mer { transform-box: view-box; transform-origin: 50px 51px; transform: scaleX(calc(0.25 + var(--k) * 0.22)); }
+:root:not(.dark) .wd-sphere__body { opacity: 0.9; }
+@keyframes wd-sphere-turn { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body.is-on .wd-sphere .mer { animation: wd-sphere-turn 9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -4.5s); }
+}
+@media (prefers-reduced-motion: reduce) { .wd-sphere__dots { fill: rgb(185 204 255 / 0.12); } }
+
+.wd-sphere .lat, .wd-sphere .mer { stroke: rgb(170 198 255 / 0.42); stroke-width: 0.3; }
+.wd-sphere__dots { opacity: 0.38; }
+
+/* ================================================= hero cube: slow turn */
+/* The cube swings a few degrees about its upright axis. Each face, and the
+   content drawn on it, follows the same plotted positions, so they stay joined. */
+@keyframes wd-turn-t {
+  0.00% { transform: matrix(1.0000, 0.0000, -0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9989, 0.0239, -0.0913, 0.9989, 2.5211, -1.1661); }
+  12.50% { transform: matrix(0.9963, 0.0441, -0.1686, 0.9963, 4.7398, -2.1065); }
+  18.75% { transform: matrix(0.9936, 0.0576, -0.2201, 0.9936, 6.2622, -2.7095); }
+  25.00% { transform: matrix(0.9925, 0.0624, -0.2382, 0.9925, 6.8041, -2.9163); }
+  31.25% { transform: matrix(0.9936, 0.0576, -0.2201, 0.9936, 6.2622, -2.7095); }
+  37.50% { transform: matrix(0.9963, 0.0441, -0.1686, 0.9963, 4.7398, -2.1065); }
+  43.75% { transform: matrix(0.9989, 0.0239, -0.0913, 0.9989, 2.5211, -1.1661); }
+  50.00% { transform: matrix(1.0000, 0.0000, -0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9989, -0.0239, 0.0913, 0.9989, -2.4118, 1.2251); }
+  62.50% { transform: matrix(0.9963, -0.0441, 0.1686, 0.9963, -4.3669, 2.3079); }
+  68.75% { transform: matrix(0.9936, -0.0576, 0.2201, 0.9936, -5.6258, 3.0531); }
+  75.00% { transform: matrix(0.9925, -0.0624, 0.2382, 0.9925, -6.0587, 3.3188); }
+  81.25% { transform: matrix(0.9936, -0.0576, 0.2201, 0.9936, -5.6258, 3.0531); }
+  87.50% { transform: matrix(0.9963, -0.0441, 0.1686, 0.9963, -4.3669, 2.3079); }
+  93.75% { transform: matrix(0.9989, -0.0239, 0.0913, 0.9989, -2.4118, 1.2251); }
+  100.00% { transform: matrix(1.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-l {
+  0.00% { transform: matrix(1.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(0.9522, 0.0234, 0.0000, 1.0000, 0.3818, -1.1917); }
+  12.50% { transform: matrix(0.9100, 0.0422, 0.0000, 1.0000, 0.7904, -2.1939); }
+  18.75% { transform: matrix(0.8810, 0.0544, 0.0000, 1.0000, 1.1066, -2.8585); }
+  25.00% { transform: matrix(0.8707, 0.0585, 0.0000, 1.0000, 1.2258, -3.0909); }
+  31.25% { transform: matrix(0.8810, 0.0544, 0.0000, 1.0000, 1.1066, -2.8585); }
+  37.50% { transform: matrix(0.9100, 0.0422, 0.0000, 1.0000, 0.7904, -2.1939); }
+  43.75% { transform: matrix(0.9522, 0.0234, 0.0000, 1.0000, 0.3818, -1.1917); }
+  50.00% { transform: matrix(1.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(1.0456, -0.0245, 0.0000, 1.0000, -0.2725, 1.1995); }
+  62.50% { transform: matrix(1.0826, -0.0461, 0.0000, 1.0000, -0.4175, 2.2206); }
+  68.75% { transform: matrix(1.1063, -0.0609, 0.0000, 1.0000, -0.4703, 2.9041); }
+  75.00% { transform: matrix(1.1144, -0.0662, 0.0000, 1.0000, -0.4804, 3.1443); }
+  81.25% { transform: matrix(1.1063, -0.0609, 0.0000, 1.0000, -0.4703, 2.9041); }
+  87.50% { transform: matrix(1.0826, -0.0461, 0.0000, 1.0000, -0.4175, 2.2206); }
+  93.75% { transform: matrix(1.0456, -0.0245, 0.0000, 1.0000, -0.2725, 1.1995); }
+  100.00% { transform: matrix(1.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@keyframes wd-turn-r {
+  0.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  6.25% { transform: matrix(1.0456, 0.0245, 0.0000, 1.0000, -4.2919, -1.2476); }
+  12.50% { transform: matrix(1.0826, 0.0461, 0.0000, 1.0000, -7.8378, -2.3847); }
+  18.75% { transform: matrix(1.1063, 0.0609, 0.0000, 1.0000, -10.1568, -3.1841); }
+  25.00% { transform: matrix(1.1144, 0.0662, 0.0000, 1.0000, -10.9612, -3.4723); }
+  31.25% { transform: matrix(1.1063, 0.0609, 0.0000, 1.0000, -10.1568, -3.1841); }
+  37.50% { transform: matrix(1.0826, 0.0461, 0.0000, 1.0000, -7.8378, -2.3847); }
+  43.75% { transform: matrix(1.0456, 0.0245, 0.0000, 1.0000, -4.2919, -1.2476); }
+  50.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+  56.25% { transform: matrix(0.9522, -0.0234, 0.0000, 1.0000, 4.4011, 1.1436); }
+  62.50% { transform: matrix(0.9100, -0.0422, 0.0000, 1.0000, 8.2107, 2.0298); }
+  68.75% { transform: matrix(0.8810, -0.0544, 0.0000, 1.0000, 10.7931, 2.5785); }
+  75.00% { transform: matrix(0.8707, -0.0585, 0.0000, 1.0000, 11.7065, 2.7629); }
+  81.25% { transform: matrix(0.8810, -0.0544, 0.0000, 1.0000, 10.7931, 2.5785); }
+  87.50% { transform: matrix(0.9100, -0.0422, 0.0000, 1.0000, 8.2107, 2.0298); }
+  93.75% { transform: matrix(0.9522, -0.0234, 0.0000, 1.0000, 4.4011, 1.1436); }
+  100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--cube.is-on .wd-body__faces > .t, .wd-body--cube.is-on .wd-turn--t { animation: wd-turn-t 16s linear infinite; }
+  .wd-body--cube.is-on .wd-body__faces > .l, .wd-body--cube.is-on .wd-turn--l { animation: wd-turn-l 16s linear infinite; }
+  .wd-body--cube.is-on .wd-body__faces > .r, .wd-body--cube.is-on .wd-turn--r { animation: wd-turn-r 16s linear infinite; }
+}
+
+/* ============================== hero sphere: swings like the cube, with its content */
+.wd-sphere__dots { fill: url(#wdd-ball); mask: none; opacity: 0.38; }
+.wd-sphere__spin { rotate: none; }
+.wd-sphere .mer { transform: scaleX(calc((var(--a) + var(--b)) / 2)); }
+.wd-sphere .lat { display: none; }
+.wd-body--ball .wd-turn { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes wd-ball-mer { from { transform: scaleX(var(--a)); } to { transform: scaleX(var(--b)); } }
+@keyframes wd-ball-dots { from { transform: translateX(-4.5px); } to { transform: translateX(4.5px); } }
+/* Content nearer the edge it is turning toward narrows; the other side widens. */
+@keyframes wd-ball-l { from { transform: translateX(-3.6px) scaleX(0.9); } to { transform: translateX(4.4px) scaleX(1.04); } }
+@keyframes wd-ball-r { from { transform: translateX(-4.4px) scaleX(1.04); } to { transform: translateX(3.6px) scaleX(0.9); } }
+@keyframes wd-ball-t { from { transform: translateX(-3.4px); } to { transform: translateX(3.4px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body.is-on .wd-sphere .mer { animation: wd-ball-mer 8s ease-in-out infinite alternate; animation-delay: 0s; }
+  .wd-body.is-on .wd-sphere__dots { animation: wd-ball-dots 8s ease-in-out infinite alternate; }
+  .wd-body--ball.is-on .wd-turn--l { animation: wd-ball-l 8s ease-in-out infinite alternate; }
+  .wd-body--ball.is-on .wd-turn--r { animation: wd-ball-r 8s ease-in-out infinite alternate; }
+  .wd-body--ball.is-on .wd-turn--t { animation: wd-ball-t 8s ease-in-out infinite alternate; }
+}
+/* Development stack: the list sits on the front of the layers, so the gaps stay quiet behind it. */
+.dark .wd-hero-cube .wd-body__faces .wd-sphere .mer, .wd-hero-cube .wd-sphere .mer { fill: none; stroke: rgb(175 202 255 / 0.5); stroke-width: 0.3; vector-effect: none; }
+
+/* ===================================================== cost: draw less */
+/* Off-screen sections stop animating (the class is set by the layout). */
+.wd-off, .wd-off *, .wd-off *::before, .wd-off *::after { animation-play-state: paused !important; }
+/* The hero solid moves all the time, so it carries no filter or mask: either
+   one makes the browser redraw the whole solid on every frame. The glow is a
+   still gradient behind it instead. */
+.dark .wd-hero-cubewrap, .wd-hero-cubewrap { filter: none; }
+.wd-hero-cube { -webkit-mask: none; mask: none; }
+.dark .wd-hero-cubewrap .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(47 102 245 / 0.5), rgb(60 80 230 / 0.2) 62%, transparent); inset: -10%; }
+/* Development stack: each layer is backed, so layers do not show through. */
+.wd-hero-cube .wd-body__faces .wd-body__back { fill: var(--background); stroke: none; }
+.dark .wd-hero-cube .wd-body__faces .wd-body__back { fill: #070b22; stroke: none; }
+
+/* ======================================= cost: the hero solid turns in steps */
+/* Redrawing the solid is the dearest thing on the page, so its turn is drawn
+   12 times a second, not 60. The swing is slow enough that it reads the same. */
+@keyframes wd-ball-mer2 {
+  0.00% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.500)); }
+  6.25% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.691)); }
+  12.50% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.854)); }
+  18.75% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.962)); }
+  25.00% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 1.000)); }
+  31.25% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.962)); }
+  37.50% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.854)); }
+  43.75% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.691)); }
+  50.00% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.500)); }
+  56.25% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.309)); }
+  62.50% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.146)); }
+  68.75% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.038)); }
+  75.00% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.000)); }
+  81.25% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.038)); }
+  87.50% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.146)); }
+  93.75% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.309)); }
+  100.00% { transform: scaleX(calc(var(--a) + (var(--b) - var(--a)) * 0.500)); }
+}
+@keyframes wd-ball-dots2 {
+  0.00% { transform: translateX(0.00px); }
+  6.25% { transform: translateX(1.72px); }
+  12.50% { transform: translateX(3.18px); }
+  18.75% { transform: translateX(4.16px); }
+  25.00% { transform: translateX(4.50px); }
+  31.25% { transform: translateX(4.16px); }
+  37.50% { transform: translateX(3.18px); }
+  43.75% { transform: translateX(1.72px); }
+  50.00% { transform: translateX(0.00px); }
+  56.25% { transform: translateX(-1.72px); }
+  62.50% { transform: translateX(-3.18px); }
+  68.75% { transform: translateX(-4.16px); }
+  75.00% { transform: translateX(-4.50px); }
+  81.25% { transform: translateX(-4.16px); }
+  87.50% { transform: translateX(-3.18px); }
+  93.75% { transform: translateX(-1.72px); }
+  100.00% { transform: translateX(-0.00px); }
+}
+@keyframes wd-ball-l2 {
+  0.00% { transform: translateX(0.40px) scaleX(0.970); }
+  6.25% { transform: translateX(1.93px) scaleX(0.997); }
+  12.50% { transform: translateX(3.23px) scaleX(1.019); }
+  18.75% { transform: translateX(4.10px) scaleX(1.035); }
+  25.00% { transform: translateX(4.40px) scaleX(1.040); }
+  31.25% { transform: translateX(4.10px) scaleX(1.035); }
+  37.50% { transform: translateX(3.23px) scaleX(1.019); }
+  43.75% { transform: translateX(1.93px) scaleX(0.997); }
+  50.00% { transform: translateX(0.40px) scaleX(0.970); }
+  56.25% { transform: translateX(-1.13px) scaleX(0.943); }
+  62.50% { transform: translateX(-2.43px) scaleX(0.921); }
+  68.75% { transform: translateX(-3.30px) scaleX(0.905); }
+  75.00% { transform: translateX(-3.60px) scaleX(0.900); }
+  81.25% { transform: translateX(-3.30px) scaleX(0.905); }
+  87.50% { transform: translateX(-2.43px) scaleX(0.921); }
+  93.75% { transform: translateX(-1.13px) scaleX(0.943); }
+  100.00% { transform: translateX(0.40px) scaleX(0.970); }
+}
+@keyframes wd-ball-r2 {
+  0.00% { transform: translateX(-0.40px) scaleX(0.970); }
+  6.25% { transform: translateX(1.13px) scaleX(0.943); }
+  12.50% { transform: translateX(2.43px) scaleX(0.921); }
+  18.75% { transform: translateX(3.30px) scaleX(0.905); }
+  25.00% { transform: translateX(3.60px) scaleX(0.900); }
+  31.25% { transform: translateX(3.30px) scaleX(0.905); }
+  37.50% { transform: translateX(2.43px) scaleX(0.921); }
+  43.75% { transform: translateX(1.13px) scaleX(0.943); }
+  50.00% { transform: translateX(-0.40px) scaleX(0.970); }
+  56.25% { transform: translateX(-1.93px) scaleX(0.997); }
+  62.50% { transform: translateX(-3.23px) scaleX(1.019); }
+  68.75% { transform: translateX(-4.10px) scaleX(1.035); }
+  75.00% { transform: translateX(-4.40px) scaleX(1.040); }
+  81.25% { transform: translateX(-4.10px) scaleX(1.035); }
+  87.50% { transform: translateX(-3.23px) scaleX(1.019); }
+  93.75% { transform: translateX(-1.93px) scaleX(0.997); }
+  100.00% { transform: translateX(-0.40px) scaleX(0.970); }
+}
+@keyframes wd-ball-t2 {
+  0.00% { transform: translateX(0.00px); }
+  6.25% { transform: translateX(1.30px); }
+  12.50% { transform: translateX(2.40px); }
+  18.75% { transform: translateX(3.14px); }
+  25.00% { transform: translateX(3.40px); }
+  31.25% { transform: translateX(3.14px); }
+  37.50% { transform: translateX(2.40px); }
+  43.75% { transform: translateX(1.30px); }
+  50.00% { transform: translateX(0.00px); }
+  56.25% { transform: translateX(-1.30px); }
+  62.50% { transform: translateX(-2.40px); }
+  68.75% { transform: translateX(-3.14px); }
+  75.00% { transform: translateX(-3.40px); }
+  81.25% { transform: translateX(-3.14px); }
+  87.50% { transform: translateX(-2.40px); }
+  93.75% { transform: translateX(-1.30px); }
+  100.00% { transform: translateX(-0.00px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wd-body--cube.is-on .wd-body__faces > :is(.t, .l, .r), .wd-body--cube.is-on .wd-turn { animation-timing-function: steps(12); }
+  .wd-body.is-on .wd-sphere .mer { animation: wd-ball-mer2 16s steps(12) infinite; }
+  .wd-body.is-on .wd-sphere__dots { animation: wd-ball-dots2 16s steps(12) infinite; }
+  .wd-body--ball.is-on .wd-turn--l { animation: wd-ball-l2 16s steps(12) infinite; }
+  .wd-body--ball.is-on .wd-turn--r { animation: wd-ball-r2 16s steps(12) infinite; }
+  .wd-body--ball.is-on .wd-turn--t { animation: wd-ball-t2 16s steps(12) infinite; }
+}
+
+/* =========================================== hero message, a size up */
+@media (min-width: 1280px) {
+  .wd-hero .wd-hero__title { font-size: clamp(4.5rem, 5.6vw, 6.25rem); }
+  .wd-hero .wd-hero__sub { font-size: clamp(1.125rem, 1.45vw, 1.5rem); max-width: 34em; margin-top: 2rem; }
+  .wd-hero .wd-cta { font-size: clamp(1rem, 1.3vw, 1.3125rem); height: auto; padding: 1.05em 2em; }
+  .wd-hero .wd-hero__sub + div { margin-top: 2.25rem; }
+}
+/* a touch smaller, so the headline's last word stays clear of the solid */
+@media (min-width: 1280px) { .wd-hero .wd-hero__title { font-size: clamp(4.5rem, 5.15vw, 6.25rem); } }
+
+/* ============================================================ quiet zone */
+/* Two screens of flat colour below the footer. With it filling the window,
+   every section above is off screen and paused, so the page should be idle. */
+.wd-quiet { height: 220vh; background: #05071a; display: grid; place-items: center; }
+:root:not(.dark) .wd-quiet { background: #eef1f8; }
+.wd-quiet p { position: sticky; top: 50vh; align-self: start; margin-top: 110vh; font-size: 0.875rem; color: var(--muted-foreground); }
+
+/* ============================================================ light motion */
+/* Switched from the header. The hero rests unless it was just loaded or
+   changed (is-awake) or the pointer is over it; in the questions section only
+   the drawing on show moves. */
+html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__title .wd-w) { animation-play-state: paused !important; }
+@container style(--on: 0) {
+  html.wd-lite .wd-arts--faqt .wd-art * { animation-play-state: paused !important; }
+}
+.wd-motiontoggle[aria-pressed='true'] { color: var(--go); }
+.wd-motiontoggle[aria-pressed='true'] { color: #fff; }
+
+/* ============================= hero solid: steady under the pointer */
+/* The solid already turns, so the pointer no longer nudges its drawings,
+   scales it, or lights a moving dot screen behind the content. */
+.wd-hero-cube .wd-face__art, .wd-hero-cube .wd-face__top :is(.cellhi, .cellhi2) { translate: none; transition: none; }
+.wd-hero-cube.wd-solid:hover { scale: none; }
+.wd-hero-cube .on, .wd-hero-cube .on:hover { opacity: 0 !important; pointer-events: none; }
+
+/* ====================================== test aid: what is animating now */
+.wd-motionlist { position: fixed; top: 4.1rem; right: 0.5rem; z-index: 60; width: 15.5rem; padding: 0.5rem 0.65rem; font-size: 0.6875rem; line-height: 1.35; color: #dfe6ff; background: rgb(5 8 26 / 0.86); border: 1px solid rgb(140 175 255 / 0.3); pointer-events: none; }
+.wd-motionlist:empty { display: none; }
+.wd-motionlist p { margin: 0 0 0.3rem; font-weight: 600; color: #fff; }
+.wd-motionlist ul { margin: 0; padding: 0; list-style: none; }
+.wd-motionlist li { display: flex; justify-content: space-between; gap: 0.5rem; }
+.wd-motionlist b { font-weight: 600; font-variant-numeric: tabular-nums; color: #7fe0d0; }
+@media (max-width: 1023px) { .wd-motionlist { display: none; } }

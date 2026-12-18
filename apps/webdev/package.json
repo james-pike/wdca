@@ -1,0 +1,6 @@
+{
+  "name": "@webdev-ca/site",
+  "description": "webdev.ca — web design, development, marketing and hosting",
+  "private": true,
+  "type": "module"
+}
