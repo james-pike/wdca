@@ -1,4 +1,4 @@
-import { component$, useContext, useSignal, useTask$, useVisibleTask$ } from '@builder.io/qwik';
+import { component$, useContext, useSignal, useTask$, useVisibleTask$, type JSXOutput, type Signal } from '@builder.io/qwik';
 import {
   SiAstro,
   SiCss3,
@@ -95,12 +95,46 @@ export const FaceGraph = ({ g }: { g: number }) => {
   );
 };
 
+/** How long the hero's graph panel shows each drawing before moving to the next. */
+const GRAPH_HOLD = 4200;
+
+/**
+ * The hero's graph panel as a carousel: it steps through the drawings by itself,
+ * a click moves it on at once, and a row of marks shows which one is up. It is a
+ * component of its own so a step redraws this panel and nothing else on the cube.
+ */
+export const LiveGraph = component$<{ sig: Signal<number> }>(({ sig }) => {
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(
+    ({ cleanup }) => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const timer = setInterval(() => {
+        const el = document.querySelector('.wd-hero-cube .fa-carousel');
+        // only while the Design solid is showing, on screen, in a visible tab
+        if (document.hidden || !el?.closest('.wd-body.is-on') || el.closest('.wd-off')) return;
+        sig.value++;
+      }, GRAPH_HOLD);
+      cleanup(() => clearInterval(timer));
+    },
+    { strategy: 'document-ready' },
+  );
+  const n = ((sig.value % GRAPHS) + GRAPHS) % GRAPHS;
+  return (
+    <g class="fa-carousel">
+      <FaceGraph g={n} />
+      {Array.from({ length: GRAPHS }, (_, k) => (
+        <rect key={k} class={['fa-page', k === n && 'is-on']} x={17.9 + k * 1.6} y="44.7" width="1" height="0.5" />
+      ))}
+    </g>
+  );
+});
+
 /**
  * The line drawing for one service (0 to 4, in the order of the tabs), or the
  * schedule (5). Drawn in a 43 by 48 box. Shared by the hero cube's right face,
  * the service pages and the questions.
  */
-export const FaceArt = ({ i, graph = 0 }: { i: number; graph?: number }) => (
+export const FaceArt = ({ i, graph }: { i: number; graph?: JSXOutput }) => (
   <>
     {i === 0 && (
       <>
@@ -120,7 +154,7 @@ export const FaceArt = ({ i, graph = 0 }: { i: number; graph?: number }) => (
           <path key={d} class="fa-shim" pathLength="1" d={d} style={`--k:${n}`} />
         ))}
         <rect class="fa-h" x="4" y="28" width="35" height="15" />
-        <FaceGraph g={graph} />
+        {graph ?? <FaceGraph g={0} />}
       </>
     )}
     {i === 1 && (
@@ -220,11 +254,11 @@ export const FaceArt = ({ i, graph = 0 }: { i: number; graph?: number }) => (
 );
 
 /** A drawing on its own plotted panel, outside the cube. */
-export const FacePic = ({ i, class: cls }: { i: number; class?: string }) => (
+export const FacePic = ({ i, class: cls, art }: { i: number; class?: string; art?: JSXOutput }) => (
   <svg viewBox="0 0 43 48" class={['wd-facepic wd-face is-on', cls]} aria-hidden="true">
     <path class="tickmarks" d="M1.5 5V1.5H5M38 1.5h3.5V5M1.5 43v3.5H5M38 46.5h3.5V43" />
     <g class="wd-face__art">
-      <FaceArt i={i} />
+      {art ?? <FaceArt i={i} />}
     </g>
   </svg>
 );
@@ -341,19 +375,23 @@ const CodeLine = ({ text, y }: { text: string; y: number }) => {
     </text>
   );
 };
-/** What each layer is made of, top layer first: two on the left side, two on the right. */
+/** What each layer is made of, top layer first: three on the left wall, three on the right. */
 const STACK_TECH = [
   // top slab: frameworks
   [
-    [['Qwik', QwikMark], ['React', SiReact], ['Vue', SiVuedotjs], ['Svelte', SiSvelte]],
-    [['Tailwind', SiTailwindcss], ['Next.js', SiNextdotjs], ['Astro', SiAstro], ['Django', SiDjango]],
+    [['Qwik', QwikMark], ['React', SiReact], ['Vue', SiVuedotjs]],
+    [['Astro', SiAstro], ['Next.js', SiNextdotjs], ['Tailwind', SiTailwindcss]],
   ],
   // bottom slab: the languages they are written in
   [
-    [['TypeScript', SiTypescript], ['JavaScript', SiJavascript], ['HTML', SiHtml5], ['CSS', SiCss3]],
-    [['Python', SiPython], ['Rust', SiRust], ['Go', SiGo], ['PHP', SiPhp]],
+    [['TypeScript', SiTypescript], ['HTML', SiHtml5], ['CSS', SiCss3]],
+    [['Python', SiPython], ['Rust', SiRust], ['Go', SiGo]],
   ],
 ] as const;
+/** The title each slab carries on its left wall, as the cube's list face carries its service. */
+const STACK_NAMES = ['Frameworks', 'Languages'];
+/** One wall holds three tiles side by side under its heading; this is a tile's width. */
+const TILE_W = 41 / 3;
 /** The hero cube's faces. Kept apart from the small cube used elsewhere on the site, so the
  * hero's viewing angle can change without redrawing those. */
 const HERO_CUBE: [string, string][] = [
@@ -439,7 +477,8 @@ const MATRIX_LIT: [number, number, number][][] = [
 /** The cube's wall details at slab height (a wall is 43 wide, a slab 24 tall): crop marks in
  * the four corners, and the same ruled lines the cube's walls carry. */
 const SLAB_TICKS = 'M1.5 5V1.5H5M38 1.5h3.5V5M1.5 19v3.5H5M38 22.5h3.5V19';
-const SLAB_RULES = 'M0 12h43M10.75 0v24M21.5 0v24M32.25 0v24';
+/* a rule under the heading, and one between each pair of tiles */
+const SLAB_RULES = `M1.5 6.4h40M${(1 + TILE_W).toFixed(2)} 7.6v14M${(1 + TILE_W * 2).toFixed(2)} 7.6v14`;
 const BODIES: {
   name: string;
   faces: [string, string][];
@@ -782,24 +821,33 @@ export const HeroCube = component$(() => {
                         {/* the cube's corner marks and ruled lines, cut to the slab's height */}
                         <path class="wd-slabmark wd-slabmark--tick" d={SLAB_TICKS} />
                         <path class="wd-slabmark wd-slabmark--rule" d={SLAB_RULES} />
+                        {/* the slab's heading, set like the cube's: its name on one wall, its place on the other */}
+                        {side === 'l' ? (
+                          <text class="wd-stack__head" x="3.4" y="4.9">
+                            {STACK_NAMES[n]}
+                          </text>
+                        ) : (
+                          <text class="wd-face__count" x="39.6" y="4.7" text-anchor="end">
+                            {`0${n + 1} / 0${b.stack}`}
+                          </text>
+                        )}
                         {(STACK_TECH[n]?.[c] ?? []).map(([name, Logo], r) => {
-                          const x = (r % 2) * 21.5;
-                          const y = Math.floor(r / 2) * 10.8;
+                          const x = 1 + r * TILE_W;
                           return (
                             <g key={name} class={['wd-stack__tech', tech.value === name && 'is-on']}>
                               <rect
                                 class="wd-stack__hit"
-                                x={x + 0.8}
-                                y={1.5 + y}
-                                width="19.9"
-                                height="10.2"
+                                x={x + 0.6}
+                                y="7.2"
+                                width={TILE_W - 1.2}
+                                height="14.9"
                                 onPointerEnter$={() => (tech.value = name)}
                                 onClick$={() => (tech.value = name)}
                               />
-                              <svg class={`wd-stack__logo is-${(n * 2 + c + r) % 4}`} x={x + 1.7} y={4.1 + y} width="5" height="5" viewBox="0 0 24 24">
+                              <svg class={`wd-stack__logo is-${(n * 2 + c + r) % 4}`} x={x + TILE_W / 2 - 4.1} y="8.2" width="8.2" height="8.2" viewBox="0 0 24 24">
                                 <Logo />
                               </svg>
-                              <text class="wd-stack__label" x={x + 7.7} y={7.4 + y}>
+                              <text class="wd-stack__label" x={x + TILE_W / 2} y="20.3" text-anchor="middle">
                                 {name}
                               </text>
                             </g>
@@ -1016,7 +1064,7 @@ export const HeroCube = component$(() => {
                 </g>
               ) : (
                 <g class="wd-face__art">
-                  <FaceArt i={i} graph={graph.value} />
+                  <FaceArt i={i} graph={i === 0 ? <LiveGraph sig={graph} /> : undefined} />
                 </g>
               )}
               {i === 0 && <rect class="wd-face__hit" x="4" y="28" width="35" height="15" onClick$={() => graph.value++} />}

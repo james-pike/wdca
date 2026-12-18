@@ -42,7 +42,7 @@
     --background: #f6f8ff;
     --foreground: var(--ink);
     --muted: #e7ecfb;
-    --muted-foreground: #46507a;
+    --muted-foreground: var(--pb1);
     --popover: #ffffff;
     --popover-foreground: var(--ink);
     --card: #ffffff;
@@ -66,14 +66,14 @@
     --stroke-width: 1px;
     --border-radius: 0.125rem;
     --shadow-base: none;
-    --shadow-2xs: 0 1px rgb(10 18 48 / 0.05);
-    --shadow-xs: 0 1px 2px 0 rgb(10 18 48 / 0.06);
-    --shadow-sm: 0 1px 2px 0 rgb(10 18 48 / 0.08);
-    --shadow-md: 0 6px 14px -6px rgb(10 18 48 / 0.18);
-    --shadow-lg: 0 14px 30px -12px rgb(10 18 48 / 0.28);
-    --shadow-xl: 0 24px 48px -16px rgb(10 18 48 / 0.34);
-    --shadow-2xl: 0 32px 64px -20px rgb(10 18 48 / 0.45);
-    --shadow-inner: inset 0 1px 2px rgb(10 18 48 / 0.06);
+    --shadow-2xs: 0 1px rgb(from var(--nb1) r g b / 0.05);
+    --shadow-xs: 0 1px 2px 0 rgb(from var(--nb1) r g b / 0.06);
+    --shadow-sm: 0 1px 2px 0 rgb(from var(--nb1) r g b / 0.08);
+    --shadow-md: 0 6px 14px -6px rgb(from var(--nb1) r g b / 0.18);
+    --shadow-lg: 0 14px 30px -12px rgb(from var(--nb1) r g b / 0.28);
+    --shadow-xl: 0 24px 48px -16px rgb(from var(--nb1) r g b / 0.34);
+    --shadow-2xl: 0 32px 64px -20px rgb(from var(--nb1) r g b / 0.45);
+    --shadow-inner: inset 0 1px 2px rgb(from var(--nb1) r g b / 0.06);
     --transform-press: scale(0.97);
     --header-h: 3.5rem;
     --brand-font: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -84,21 +84,21 @@
     --ca: #f0323d;
     --zap: #ffcb3d;
 
-    --background: #0a1230;
+    --background: var(--nb1);
     --foreground: #f6f8ff;
-    --muted: #131d49;
+    --muted: var(--nb2);
     --muted-foreground: #a9b5e0;
-    --popover: #0e1840;
+    --popover: var(--nb3);
     --popover-foreground: #f6f8ff;
-    --card: #0e1840;
+    --card: var(--nb3);
     --card-foreground: #f6f8ff;
-    --border: #23306b;
-    --input: #2e3d82;
+    --border: var(--nb4);
+    --input: var(--pb2);
     --primary: var(--web);
     --primary-foreground: #ffffff;
     --secondary: var(--ca);
     --secondary-foreground: #ffffff;
-    --accent: #18245a;
+    --accent: var(--nb5);
     --accent-foreground: #f6f8ff;
     --alert: var(--ca);
     --alert-foreground: #ffffff;
@@ -996,11 +996,11 @@ body {
 .wd-pop__red { fill: var(--ca); }
 .wd-pop__white { fill: #f6f8ff; }
 .wd-pop__blue { fill: var(--web); }
-.wd-pop__shade { fill: #0a1230; opacity: 0.16; }
-.wd-pop__groove { fill: none; stroke: #0a1230; stroke-width: 1.5; stroke-linecap: round; opacity: 0.14; }
+.wd-pop__shade { fill: var(--nb1); opacity: 0.16; }
+.wd-pop__groove { fill: none; stroke: var(--nb1); stroke-width: 1.5; stroke-linecap: round; opacity: 0.14; }
 .wd-pop__shine { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: 0.55; }
 .wd-pop__stick { fill: #e9c98f; }
-.wd-pop__stickshade { fill: #0a1230; opacity: 0.18; }
+.wd-pop__stickshade { fill: var(--nb1); opacity: 0.18; }
 .wd-pop__drip { fill: var(--web); transform-box: fill-box; transform-origin: 50% 0; }
 :root:not(.dark) .wd-pop__white { stroke: color-mix(in oklab, var(--ink) 18%, transparent); stroke-width: 1; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1046,7 +1046,7 @@ body {
   text-anchor: middle;
   fill: #fff;
 }
-.wd-pop__word--dev { fill: #0a1230; }
+.wd-pop__word--dev { fill: var(--nb1); }
 
 /* ------------------------------------------------- solids, route and fades */
 .wd-shapes { --sh: var(--foreground); }
@@ -1078,7 +1078,7 @@ body {
 .wd-solid.is-ca { --c: var(--ca); }
 .wd-solid:is(.is-web, .is-zap, .is-ca) .t { fill: color-mix(in oklab, var(--c) 70%, #fff); }
 .wd-solid:is(.is-web, .is-zap, .is-ca) .l { fill: var(--c); }
-.wd-solid:is(.is-web, .is-zap, .is-ca) .r { fill: color-mix(in oklab, var(--c) 62%, #0a1230); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .r { fill: color-mix(in oklab, var(--c) 62%, var(--nb1)); }
 .wd-solid--ball {
   aspect-ratio: 1;
   border-radius: 50%;
@@ -1091,7 +1091,7 @@ body {
   background: radial-gradient(circle at 34% 28%,
     color-mix(in oklab, var(--c) 55%, #fff),
     var(--c) 50%,
-    color-mix(in oklab, var(--c) 58%, #0a1230));
+    color-mix(in oklab, var(--c) 58%, var(--nb1)));
 }
 @media (prefers-reduced-motion: no-preference) {
   .wd-float-1 { animation: wd-float 6s ease-in-out infinite; }
@@ -1271,19 +1271,19 @@ body {
    its plain surfaces.
    ===================================================================== */
 .dark {
-  --background: #04061a;
-  --card: #080d26;
-  --popover: #080d26;
-  --border: #172150;
-  --muted: #0b1130;
+  --background: var(--nb6);
+  --card: var(--nb7);
+  --popover: var(--nb7);
+  --border: var(--nb8);
+  --muted: var(--nb9);
   --zap: #e8b84a;
   --ca: #e23a45;
   --edge-glow: color-mix(in oklab, var(--web) 38%, transparent);
 }
 .dark body {
   background:
-    radial-gradient(90rem 50rem at 85% -10%, rgb(47 102 245 / 0.16), transparent 60%),
-    linear-gradient(180deg, #04061a, #060a22 45%, #03051a);
+    radial-gradient(90rem 50rem at 85% -10%, rgb(from var(--pb3) r g b / 0.16), transparent 60%),
+    linear-gradient(180deg, var(--nb6), var(--nb10) 45%, var(--nb11));
   background-attachment: scroll;
 }
 
@@ -1296,12 +1296,12 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(52rem 30rem at 88% 8%, rgb(47 102 245 / 0.13), transparent 70%),
-    radial-gradient(40rem 26rem at 6% 96%, rgb(96 64 230 / 0.08), transparent 70%);
+    radial-gradient(52rem 30rem at 88% 8%, rgb(from var(--pb3) r g b / 0.13), transparent 70%),
+    radial-gradient(40rem 26rem at 6% 96%, rgb(from var(--pb4) r g b / 0.08), transparent 70%);
 }
 .dark .wd-section:nth-of-type(even)::before {
   background:
-    radial-gradient(52rem 30rem at 10% 6%, rgb(47 102 245 / 0.12), transparent 70%),
+    radial-gradient(52rem 30rem at 10% 6%, rgb(from var(--pb3) r g b / 0.12), transparent 70%),
     radial-gradient(40rem 26rem at 94% 92%, rgb(226 58 69 / 0.05), transparent 70%);
 }
 .dark .wd-section::after, .dark .wd-hero::after {
@@ -1311,23 +1311,23 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(rgb(140 170 255 / 0.045) 1px, transparent 1px) 0 0 / 2rem 2rem,
-    linear-gradient(90deg, rgb(140 170 255 / 0.045) 1px, transparent 1px) 0 0 / 2rem 2rem;
+    linear-gradient(rgb(from var(--pb5) r g b / 0.045) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, rgb(from var(--pb5) r g b / 0.045) 1px, transparent 1px) 0 0 / 2rem 2rem;
   -webkit-mask: radial-gradient(70% 80% at 50% 40%, #000 20%, transparent 85%);
   mask: radial-gradient(70% 80% at 50% 40%, #000 20%, transparent 85%);
 }
 .dark .wd-hero {
   background:
-    radial-gradient(46rem 30rem at 76% 34%, rgb(47 102 245 / 0.30), transparent 70%),
-    radial-gradient(30rem 20rem at 20% 110%, rgb(96 64 230 / 0.14), transparent 70%),
+    radial-gradient(46rem 30rem at 76% 34%, rgb(from var(--pb3) r g b / 0.30), transparent 70%),
+    radial-gradient(30rem 20rem at 20% 110%, rgb(from var(--pb4) r g b / 0.14), transparent 70%),
     transparent;
 }
-.dark .wd-section.border-b, .dark .wd-hero.border-b { border-color: rgb(140 170 255 / 0.09); }
-.dark .wd-section[class*='bg-muted'] { background-color: rgb(8 13 40 / 0.45); }
+.dark .wd-section.border-b, .dark .wd-hero.border-b { border-color: rgb(from var(--pb5) r g b / 0.09); }
+.dark .wd-section[class*='bg-muted'] { background-color: rgb(from var(--nb12) r g b / 0.45); }
 
 /* Headings: white falling to a cool blue. */
 .dark .wd-h2, .dark .wd-display {
-  background: linear-gradient(180deg, #fff 35%, #a9bcff 115%);
+  background: linear-gradient(180deg, #fff 35%, var(--pb6) 115%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1338,11 +1338,11 @@ body {
 /* Header: smoked glass with a line of light under it. */
 .dark header.sticky, .dark body > header, .dark #main ~ * { --tw-border-opacity: 1; }
 .dark header {
-  background: rgb(4 6 26 / 0.72);
+  background: rgb(from var(--nb6) r g b / 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
   border-color: transparent;
-  box-shadow: 0 1px 0 rgb(140 170 255 / 0.08);
+  box-shadow: 0 1px 0 rgb(from var(--pb5) r g b / 0.08);
 }
 .dark header::after {
   content: '';
@@ -1351,7 +1351,7 @@ body {
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--web) 30%, #9db4ff 50%, var(--web) 70%, transparent);
+  background: linear-gradient(90deg, transparent, var(--web) 30%, var(--pb7) 50%, var(--web) 70%, transparent);
   opacity: 0.55;
 }
 
@@ -1359,14 +1359,14 @@ body {
    shadow. A hair of the background shows through. */
 .dark .wd-box {
   background:
-    linear-gradient(180deg, rgb(120 160 255 / 0.07), transparent 9rem),
-    linear-gradient(180deg, rgb(9 14 40 / 0.94), rgb(5 8 26 / 0.96));
-  border-color: rgb(120 160 255 / 0.16);
+    linear-gradient(180deg, rgb(from var(--pb8) r g b / 0.07), transparent 9rem),
+    linear-gradient(180deg, rgb(from var(--nb13) r g b / 0.94), rgb(from var(--nb14) r g b / 0.96));
+  border-color: rgb(from var(--pb8) r g b / 0.16);
   box-shadow:
-    inset 0 1px 0 rgb(170 195 255 / 0.14),
+    inset 0 1px 0 rgb(from var(--pb9) r g b / 0.14),
     0 0 0 1px rgb(0 0 0 / 0.5),
     0 2.5rem 5rem -2.5rem rgb(0 0 0 / 0.9),
-    0 0 4rem -1.5rem rgb(47 102 245 / 0.28);
+    0 0 4rem -1.5rem rgb(from var(--pb3) r g b / 0.28);
 }
 .dark .wd-box::before {
   box-shadow: 0 0 1rem 0 var(--accent);
@@ -1384,12 +1384,12 @@ body {
   border-bottom: 1px solid color-mix(in oklab, var(--accent) 80%, #fff);
   pointer-events: none;
 }
-.dark .wd-cells { background: rgb(120 160 255 / 0.11); }
-.dark .wd-cells > * { background: linear-gradient(180deg, #090e29, #070b22); }
-.dark .wd-cells > .wd-cells { background: rgb(120 160 255 / 0.11); }
+.dark .wd-cells { background: rgb(from var(--pb8) r g b / 0.11); }
+.dark .wd-cells > * { background: linear-gradient(180deg, var(--nb15), var(--nb16)); }
+.dark .wd-cells > .wd-cells { background: rgb(from var(--pb8) r g b / 0.11); }
 .dark .wd-box__bar, .dark .wd-box .wd-tabs {
-  background: linear-gradient(180deg, rgb(120 160 255 / 0.09), rgb(120 160 255 / 0.03));
-  border-color: rgb(120 160 255 / 0.13);
+  background: linear-gradient(180deg, rgb(from var(--pb8) r g b / 0.09), rgb(from var(--pb8) r g b / 0.03));
+  border-color: rgb(from var(--pb8) r g b / 0.13);
   color: #8e9cc9;
 }
 .dark .wd-box__bar {
@@ -1402,15 +1402,15 @@ body {
 .dark :is(a, button).bg-primary,
 .dark .wd-tabs [role='tab'][aria-selected='true'],
 .dark .wd-pick:is([aria-pressed='true'], [data-pressed]) {
-  background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8);
+  background-image: linear-gradient(180deg, var(--pb10), var(--web) 48%, var(--pb11));
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.28),
-    0 0 0 1px rgb(20 40 120 / 0.8),
-    0 0.5rem 1.5rem -0.5rem rgb(47 102 245 / 0.75);
-  text-shadow: 0 1px 0 rgb(10 20 80 / 0.5);
+    0 0 0 1px rgb(from var(--nb17) r g b / 0.8),
+    0 0.5rem 1.5rem -0.5rem rgb(from var(--pb3) r g b / 0.75);
+  text-shadow: 0 1px 0 rgb(from var(--nb18) r g b / 0.5);
 }
 .dark :is(a, button).bg-primary:hover { filter: brightness(1.12); }
-.dark .wd-arrow { background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8); }
+.dark .wd-arrow { background-image: linear-gradient(180deg, var(--pb10), var(--web) 48%, var(--pb11)); }
 
 /* Ticks, step numbers and glyphs take a gradient too. */
 .dark .wd-tick, .dark .wd-num, .dark .wd-glyph:not(.wd-glyph--bars) {
@@ -1421,11 +1421,11 @@ body {
 .dark .wd-glyph.is-ca { filter: drop-shadow(0 0 0.5rem rgb(226 58 69 / 0.45)); }
 
 /* Route: the line carries a faint charge and its nodes glow. */
-.dark .wd-sh--rule { background: linear-gradient(180deg, rgb(120 160 255 / 0.04), rgb(120 160 255 / 0.22), rgb(120 160 255 / 0.04)); }
-.dark .wd-sh--rule.is-jog { background: linear-gradient(90deg, var(--web), #9db4ff, var(--web)); opacity: 0.6; box-shadow: 0 0 0.75rem var(--web); }
+.dark .wd-sh--rule { background: linear-gradient(180deg, rgb(from var(--pb8) r g b / 0.04), rgb(from var(--pb8) r g b / 0.22), rgb(from var(--pb8) r g b / 0.04)); }
+.dark .wd-sh--rule.is-jog { background: linear-gradient(90deg, var(--web), var(--pb7), var(--web)); opacity: 0.6; box-shadow: 0 0 0.75rem var(--web); }
 .dark .wd-solid--ball:not(.wd-solid--live):is(.is-web, .is-zap, .is-ca) { box-shadow: 0 0 0.9rem 0.1rem var(--c); }
-.dark .wd-sh--ring { border-color: rgb(140 170 255 / 0.16); box-shadow: 0 0 5rem -1rem rgb(47 102 245 / 0.5) inset; }
-.dark .wd-sh.is-soft { background: linear-gradient(180deg, rgb(120 160 255 / 0.035), rgb(120 160 255 / 0.012)); }
+.dark .wd-sh--ring { border-color: rgb(from var(--pb5) r g b / 0.16); box-shadow: 0 0 5rem -1rem rgb(from var(--pb3) r g b / 0.5) inset; }
+.dark .wd-sh.is-soft { background: linear-gradient(180deg, rgb(from var(--pb8) r g b / 0.035), rgb(from var(--pb8) r g b / 0.012)); }
 
 /* Solids: faces shade from lit to nothing, and every edge is a thin line of light. */
 .wdgs-t1 { stop-color: color-mix(in oklab, var(--sh) 22%, transparent); }
@@ -1438,43 +1438,43 @@ body {
 .dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .l:not(.o, .on) { fill: url(#wdg-l); }
 .dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: url(#wdg-r); }
 .dark .wd-solid > path:not(.o, .on) {
-  stroke: rgb(150 180 255 / 0.2);
+  stroke: rgb(from var(--pb12) r g b / 0.2);
   stroke-width: 0.28;
   stroke-linejoin: round;
 }
 .dark .wd-solid:is(.is-web, .is-zap, .is-ca) > path:not(.o, .on) { stroke: color-mix(in oklab, var(--c) 65%, transparent); }
-.dark .wd-solid--ball { box-shadow: inset 0 0 0 1px rgb(150 180 255 / 0.12), inset -1rem -1.5rem 3rem rgb(0 0 0 / 0.35); }
+.dark .wd-solid--ball { box-shadow: inset 0 0 0 1px rgb(from var(--pb12) r g b / 0.12), inset -1rem -1.5rem 3rem rgb(0 0 0 / 0.35); }
 
 /* Work cards: deeper windows; the coloured blocks are embers, not paint. */
 .dark .wd-wire {
-  background: linear-gradient(180deg, #0c1438, #070b22);
-  border-color: rgb(120 160 255 / 0.13);
+  background: linear-gradient(180deg, var(--nb19), var(--nb16));
+  border-color: rgb(from var(--pb8) r g b / 0.13);
 }
-.dark .wd-carousel .bg-background { background: linear-gradient(180deg, #070b22, #05081a); border-color: rgb(120 160 255 / 0.14); }
-.dark .wd-cell { background: linear-gradient(180deg, rgb(140 170 255 / 0.15), rgb(140 170 255 / 0.07)); }
-.dark .wd-cell.is-web { background: linear-gradient(160deg, #4a7dff, #1f43b8); }
+.dark .wd-carousel .bg-background { background: linear-gradient(180deg, var(--nb16), var(--nb14)); border-color: rgb(from var(--pb8) r g b / 0.14); }
+.dark .wd-cell { background: linear-gradient(180deg, rgb(from var(--pb5) r g b / 0.15), rgb(from var(--pb5) r g b / 0.07)); }
+.dark .wd-cell.is-web { background: linear-gradient(160deg, var(--pb13), var(--pb14)); }
 .dark .wd-cell.is-zap, .dark .wd-cell.is-dot { background: linear-gradient(160deg, #e8b84a, #a3761c); }
 .dark .wd-cell.is-ca { background: linear-gradient(160deg, #e23a45, #8c1a2b); }
-.dark .wd-cell--scene { background: linear-gradient(180deg, #1c3aa8, #0b1640); }
-.dark .wd-wire__bar u { background: rgb(140 170 255 / 0.12); }
-.dark .wd-bullet { background: rgb(140 170 255 / 0.16); }
-.dark .wd-bullet[data-active] { background: linear-gradient(90deg, var(--web), #9db4ff); box-shadow: 0 0 0.6rem var(--web); }
+.dark .wd-cell--scene { background: linear-gradient(180deg, var(--pb15), var(--nb20)); }
+.dark .wd-wire__bar u { background: rgb(from var(--pb5) r g b / 0.12); }
+.dark .wd-bullet { background: rgb(from var(--pb5) r g b / 0.16); }
+.dark .wd-bullet[data-active] { background: linear-gradient(90deg, var(--web), var(--pb7)); box-shadow: 0 0 0.6rem var(--web); }
 
 /* Speed mock-up and code. */
-.dark .wd-mock-img { background: linear-gradient(120deg, #2450d8, #3a2a9a 60%, #6a2350); }
-.dark .wd-code { background: rgb(3 5 20 / 0.7); }
+.dark .wd-mock-img { background: linear-gradient(120deg, var(--pb11), var(--pb16) 60%, #6a2350); }
+.dark .wd-code { background: rgb(from var(--nb21) r g b / 0.7); }
 .dark .wd-chip { background-image: linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent); }
 
 /* Form controls sit in wells. */
-.dark :is(input, textarea, [role='combobox'], button[aria-haspopup]):not(.bg-primary) { background-color: rgb(3 5 20 / 0.55); border-color: rgb(120 160 255 / 0.18); }
+.dark :is(input, textarea, [role='combobox'], button[aria-haspopup]):not(.bg-primary) { background-color: rgb(from var(--nb21) r g b / 0.55); border-color: rgb(from var(--pb8) r g b / 0.18); }
 .dark :is(input, textarea):focus-visible { box-shadow: 0 0 0 1px var(--web), 0 0 1.25rem -0.25rem var(--web); }
 
 /* Footer. */
-.dark footer { background: linear-gradient(180deg, rgb(8 13 40 / 0.6), #03051a); }
-.dark .wd-stripe { height: 2px; opacity: 0.9; box-shadow: 0 0 1.25rem rgb(47 102 245 / 0.6); }
+.dark footer { background: linear-gradient(180deg, rgb(from var(--nb12) r g b / 0.6), var(--nb11)); }
+.dark .wd-stripe { height: 2px; opacity: 0.9; box-shadow: 0 0 1.25rem rgb(from var(--pb3) r g b / 0.6); }
 
 /* Hero ice pop and stars. */
-.dark .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(47 102 245 / 0.55), rgb(96 64 230 / 0.2) 60%, transparent); }
+.dark .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(from var(--pb3) r g b / 0.55), rgb(from var(--pb4) r g b / 0.2) 60%, transparent); }
 .dark .wd-sky i { opacity: 0.4; }
 
 /* ------------------------------------------------------------ fourth accent */
@@ -1507,8 +1507,8 @@ body {
 .wd-cubetab:hover { color: var(--foreground); }
 .wd-cubetab[aria-pressed='true'] { color: #fff; background: var(--web); }
 .dark .wd-cubetab[aria-pressed='true'] {
-  background-image: linear-gradient(180deg, #5b8cff, var(--web) 48%, #2450d8);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0.5rem 1.5rem -0.5rem rgb(47 102 245 / 0.75);
+  background-image: linear-gradient(180deg, var(--pb10), var(--web) 48%, var(--pb11));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), 0 0.5rem 1.5rem -0.5rem rgb(from var(--pb3) r g b / 0.75);
 }
 /* A small tumble each time the cube changes, like a die settling. One
    identical animation per tab, so switching always restarts it. */
@@ -1651,8 +1651,8 @@ body {
 .wd-svc:nth-child(4)::after { background: var(--ca); }
 .wd-svc:hover .wd-svc__sub, .wd-svc[aria-pressed='true'] .wd-svc__sub { color: var(--foreground); }
 .wd-cells > .wd-svc[aria-pressed='true'] { background: color-mix(in oklab, var(--web) 12%, var(--card)); }
-.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(47 102 245 / 0.26), rgb(47 102 245 / 0.05)); }
-.dark .wd-cells > .wd-svc:hover:not([aria-pressed='true']) { background: linear-gradient(180deg, #0c1334, #080c26); }
+.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(from var(--pb3) r g b / 0.26), rgb(from var(--pb3) r g b / 0.05)); }
+.dark .wd-cells > .wd-svc:hover:not([aria-pressed='true']) { background: linear-gradient(180deg, var(--nb22), var(--nb23)); }
 .dark .wd-svc[aria-pressed='true']::after { box-shadow: 0 0 0.9rem currentColor; }
 /* The strip's last cell should not leave a hole on phones (5 cells, 2 columns). */
 @media (max-width: 639px) { .wd-svcstrip > :last-child { grid-column: span 2; } }
@@ -1663,18 +1663,18 @@ body {
 /* ============================================================ more solids */
 /* A fourth face tone, for solids with a wall facing the viewer. */
 .wd-solid .f { fill: color-mix(in oklab, var(--sh) 4.5%, transparent); }
-.wd-solid:is(.is-web, .is-zap, .is-ca) .f { fill: color-mix(in oklab, var(--c) 80%, #0a1230); }
+.wd-solid:is(.is-web, .is-zap, .is-ca) .f { fill: color-mix(in oklab, var(--c) 80%, var(--nb1)); }
 .wd-solid--live:is(.is-web, .is-zap, .is-ca) .f { fill: color-mix(in oklab, var(--c) 16%, transparent); }
 .wd-solid .o.f { fill: url(#wdd-r); }
 .wd-solid .on.f { fill: url(#wdd-l-on); }
 .dark .wd-solid:not(.is-web, .is-zap, .is-ca) > .f:not(.o, .on) { fill: url(#wdg-l); opacity: 0.6; }
 .wd-solid--tube .t { fill-rule: evenodd; }
 .wd-solid--tube > .r:not(.o, .on) { fill: color-mix(in oklab, #000 45%, transparent); }
-.dark .wd-solid--tube:not(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: rgb(0 2 14 / 0.7); }
+.dark .wd-solid--tube:not(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: rgb(from var(--nb24) r g b / 0.7); }
 
 /* Finish: the face that catches the light gets a brighter rim, toned solids
    carry a top-to-bottom falloff, and the ball gets a rim light and a spot. */
-.dark .wd-solid > .t:not(.o, .on) { stroke: rgb(185 208 255 / 0.42); stroke-width: 0.34; }
+.dark .wd-solid > .t:not(.o, .on) { stroke: rgb(from var(--pb17) r g b / 0.42); stroke-width: 0.34; }
 .dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > .t:not(.o, .on) { fill: color-mix(in oklab, var(--c) 42%, transparent); stroke: color-mix(in oklab, var(--c) 70%, #fff); }
 .dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > :is(.l, .f):not(.o, .on) { fill: color-mix(in oklab, var(--c) 17%, transparent); }
 .dark .wd-solid--live:is(.is-web, .is-zap, .is-ca) > .r:not(.o, .on) { fill: color-mix(in oklab, var(--c) 7%, transparent); }
@@ -1682,7 +1682,7 @@ body {
   background:
     radial-gradient(circle at 30% 24%, rgb(200 218 255 / 0.22), transparent 26%),
     radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--c, var(--sh)) 20%, transparent), color-mix(in oklab, var(--c, var(--sh)) 3%, transparent) 72%);
-  box-shadow: inset 0 0 0 1px rgb(150 180 255 / 0.14), inset -1.5rem -2rem 4rem rgb(0 0 0 / 0.45), inset 0.4rem 0.5rem 1.2rem rgb(170 200 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(from var(--pb12) r g b / 0.14), inset -1.5rem -2rem 4rem rgb(0 0 0 / 0.45), inset 0.4rem 0.5rem 1.2rem rgb(from var(--pb18) r g b / 0.08);
 }
 
 /* Snappier cube: faces swap quickly and the lines type in almost together. */
@@ -1721,7 +1721,7 @@ body {
 .wd-art .fk { fill: #fff; }
 .wd-art .fp { fill: var(--card); }
 .wd-token .tk { font-family: var(--brand-font); font-weight: 700; font-size: 5.2px; fill: #fff; text-anchor: middle; }
-.dark .wd-art { filter: drop-shadow(0 0 0.9rem rgb(47 102 245 / 0.35)); }
+.dark .wd-art { filter: drop-shadow(0 0 0.9rem rgb(from var(--pb3) r g b / 0.35)); }
 .wd-art { transform: translateY(calc((1 - var(--on, 0)) * 0.75rem)); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .wd-art.is-on { --on: 1; }
 
@@ -1841,8 +1841,8 @@ body {
   -webkit-mask: radial-gradient(95% 90% at 42% 38%, #000 52%, transparent 100%);
   mask: radial-gradient(95% 90% at 42% 38%, #000 52%, transparent 100%);
 }
-.dark .wd-hero-cube > path:not(.o, .on) { stroke: rgb(150 180 255 / 0.13); }
-.dark .wd-hero-cube > .t:not(.o, .on) { stroke: rgb(185 208 255 / 0.22); }
+.dark .wd-hero-cube > path:not(.o, .on) { stroke: rgb(from var(--pb12) r g b / 0.13); }
+.dark .wd-hero-cube > .t:not(.o, .on) { stroke: rgb(from var(--pb17) r g b / 0.22); }
 .wd-hero-cube .o { opacity: 0.6; }
 .wd-hero-cube .wd-face.is-on { opacity: 0.84; }
 .wd-hero-cube .wd-face__art { filter: saturate(0.72); opacity: 0.86; }
@@ -1934,9 +1934,9 @@ body {
     transition-delay: 0.12s, 0.12s, 0s;
   }
   .dark .wd-svc__more {
-    background: linear-gradient(180deg, #0d1640, #070b22);
-    border-color: rgb(120 160 255 / 0.2);
-    box-shadow: 0 2rem 3rem -1rem rgb(0 0 0 / 0.85), 0 0 3rem -1rem rgb(47 102 245 / 0.4);
+    background: linear-gradient(180deg, var(--nb25), var(--nb16));
+    border-color: rgb(from var(--pb8) r g b / 0.2);
+    box-shadow: 0 2rem 3rem -1rem rgb(0 0 0 / 0.85), 0 0 3rem -1rem rgb(from var(--pb3) r g b / 0.4);
   }
   .wd-svc__lead { font-size: 0.9375rem; line-height: 1.35; font-weight: 600; color: var(--foreground); }
   .wd-svc__list { display: grid; gap: 0.3rem; font-size: 0.8125rem; color: var(--muted-foreground); }
@@ -1975,9 +1975,9 @@ body {
 .wd-svcbox { position: relative; z-index: 1; scroll-margin-top: 5rem; }
 .wd-svcbox > .wd-svcstrip { z-index: auto !important; }
 .wd-svcpage { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
-.dark .wd-svcpage { border-top-color: rgb(120 160 255 / 0.11); }
+.dark .wd-svcpage { border-top-color: rgb(from var(--pb8) r g b / 0.11); }
 .wd-svc[aria-pressed='true'] { margin-bottom: -1px; padding-bottom: calc(1rem + 1px); z-index: 1; }
-.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(47 102 245 / 0.3), #090e29); }
+.dark .wd-cells > .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, rgb(from var(--pb3) r g b / 0.3), var(--nb15)); }
 .wd-svcpage__lead { font-family: var(--brand-font); font-weight: 700; font-size: clamp(1.5rem, 2.4vw, 2.125rem); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
 @media (min-width: 1024px) { .wd-svcpage { min-height: 15.5rem; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -2145,7 +2145,7 @@ body {
   .wd-faq__cols > * + * { border-top: 0; border-left: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
   .wd-faq__cols { min-height: 15rem; }
 }
-.dark .wd-faq__cols > * + * { border-color: rgb(120 160 255 / 0.11); }
+.dark .wd-faq__cols > * + * { border-color: rgb(from var(--pb8) r g b / 0.11); }
 .wd-faq .wd-faq-item [data-open] ~ *, .wd-faq .wd-faq-item { border-color: color-mix(in oklab, var(--foreground) 10%, transparent); }
 .wd-faq .wd-faq-item[data-open] > h3 button { color: var(--go); }
 /* The two question columns run the full height of the panel. */
@@ -2184,7 +2184,7 @@ body {
 /* ============================================ questions: titled groups, no tabs */
 .wd-faq { display: block; }
 .wd-faqgroup + .wd-faqgroup { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
-.dark .wd-faqgroup + .wd-faqgroup { border-color: rgb(120 160 255 / 0.11); }
+.dark .wd-faqgroup + .wd-faqgroup { border-color: rgb(from var(--pb8) r g b / 0.11); }
 .wd-faqgroup__title {
   padding: 1rem 1.25rem 0.25rem;
   font-family: var(--brand-font);
@@ -2193,7 +2193,7 @@ body {
   letter-spacing: -0.02em;
   color: var(--web);
 }
-.dark .wd-faqgroup__title { color: #8fb0ff; }
+.dark .wd-faqgroup__title { color: var(--pb19); }
 .wd-faq .wd-faq__cols { min-height: 0; }
 .wd-faq .wd-faq__cols > * + * { border-top: 0; }
 @media (min-width: 1024px) {
@@ -2273,9 +2273,9 @@ body {
   transition: border-color 0.4s ease;
 }
 .dark .wd-workcard {
-  border-color: rgb(120 160 255 / 0.13);
-  background: linear-gradient(180deg, rgb(16 24 58 / 0.75), rgb(7 10 30 / 0.9));
-  box-shadow: inset 0 1px 0 rgb(170 200 255 / 0.08);
+  border-color: rgb(from var(--pb8) r g b / 0.13);
+  background: linear-gradient(180deg, rgb(from var(--nb26) r g b / 0.75), rgb(from var(--nb27) r g b / 0.9));
+  box-shadow: inset 0 1px 0 rgb(from var(--pb18) r g b / 0.08);
 }
 .wd-workcard::before {
   content: '';
@@ -2352,7 +2352,7 @@ body {
   border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
   scrollbar-width: none;
 }
-.dark .wd-worktabs { border-color: rgb(120 160 255 / 0.11); background: linear-gradient(180deg, rgb(47 102 245 / 0.1), transparent); }
+.dark .wd-worktabs { border-color: rgb(from var(--pb8) r g b / 0.11); background: linear-gradient(180deg, rgb(from var(--pb3) r g b / 0.1), transparent); }
 .wd-worktab {
   position: relative; flex: none; padding: 0.625rem 1.125rem 0.75rem;
   font-family: var(--brand-font); font-weight: 600; font-size: 1rem; letter-spacing: -0.01em; white-space: nowrap;
@@ -2391,7 +2391,7 @@ body {
 .wd-w--form { -webkit-text-fill-color: var(--foreground); }
 /* Light: the word glows. */
 .wd-w--light { -webkit-text-fill-color: var(--web); text-shadow: 0 0 1.1em color-mix(in oklab, var(--web) 45%, transparent); }
-.dark .wd-w--light { -webkit-text-fill-color: #fff; text-shadow: 0 0 0.18em rgb(190 215 255 / 0.9), 0 0 0.6em rgb(90 140 255 / 0.85), 0 0 1.5em rgb(47 102 245 / 0.75); }
+.dark .wd-w--light { -webkit-text-fill-color: #fff; text-shadow: 0 0 0.18em rgb(190 215 255 / 0.9), 0 0 0.6em rgb(from var(--pb20) r g b / 0.85), 0 0 1.5em rgb(from var(--pb3) r g b / 0.75); }
 /* Depth: the word is extruded back into the page. */
 .wd-w--depth {
   -webkit-text-fill-color: var(--foreground);
@@ -2429,7 +2429,7 @@ body {
   transform: translateX(-110%); transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .wd-cta:hover::after { transform: translateX(110%); }
-.dark .wd-cta { filter: drop-shadow(0 0 1.1rem rgb(47 102 245 / 0.55)); }
+.dark .wd-cta { filter: drop-shadow(0 0 1.1rem rgb(from var(--pb3) r g b / 0.55)); }
 /* Second action: a text link whose rule draws across on hover. */
 .wd-hero__link {
   position: relative; padding-block: 0.4rem;
@@ -2536,10 +2536,10 @@ body {
   /* One level down from the page's square grid: a finer, fainter weave turned 45 degrees,
      with a pinpoint where the lines cross. */
   background:
-    radial-gradient(circle at 0 0, rgb(170 200 255 / 0.1) 0.45px, transparent 0.9px) 0 0 / 0.375rem 0.375rem,
-    repeating-linear-gradient(45deg, rgb(150 180 255 / 0.02) 0 1px, transparent 1px 0.2652rem),
-    repeating-linear-gradient(-45deg, rgb(150 180 255 / 0.02) 0 1px, transparent 1px 0.2652rem),
-    linear-gradient(180deg, #090e29, #070b22);
+    radial-gradient(circle at 0 0, rgb(from var(--pb18) r g b / 0.1) 0.45px, transparent 0.9px) 0 0 / 0.375rem 0.375rem,
+    repeating-linear-gradient(45deg, rgb(from var(--pb12) r g b / 0.02) 0 1px, transparent 1px 0.2652rem),
+    repeating-linear-gradient(-45deg, rgb(from var(--pb12) r g b / 0.02) 0 1px, transparent 1px 0.2652rem),
+    linear-gradient(180deg, var(--nb15), var(--nb16));
 }
 /* The palette row, above each section heading. */
 .wd-section .wd-wrap > .wd-h2::before, .wd-faqside .wd-h2::before {
@@ -2604,7 +2604,7 @@ body {
 .wd-svcpage__wide .wd-svcpage__text { font-size: 1rem; max-width: 34rem; }
 .wd-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; background: color-mix(in oklab, var(--foreground) 14%, transparent); border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); }
 .wd-specs > div { padding: 0.7rem 0.9rem; background: var(--card); }
-.dark .wd-specs > div { background: #070b22; }
+.dark .wd-specs > div { background: var(--nb16); }
 .wd-specs dt { font-size: 0.75rem; color: var(--muted-foreground); }
 .wd-specs dd { margin: 0.15rem 0 0; font-weight: 600; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .wd-specs > div:nth-child(1) dd { color: var(--go); }
@@ -2627,10 +2627,10 @@ body {
 .wd-hero-cube .wd-face .tickmarks { stroke: color-mix(in oklab, var(--foreground) 38%, transparent); }
 .wd-hero-cube .o { opacity: 0.6; }
 /* Lit edges, and a stronger glow behind it at night. */
-.dark .wd-hero-cube .wd-body__faces path:not(.o, .on) { stroke: rgb(140 175 255 / 0.42); stroke-width: 0.22; stroke-linejoin: round; }
+.dark .wd-hero-cube .wd-body__faces path:not(.o, .on) { stroke: rgb(from var(--pb21) r g b / 0.42); stroke-width: 0.22; stroke-linejoin: round; }
 .dark .wd-hero-cube .wd-body__faces .t:not(.o, .on) { opacity: 1; }
 .dark .wd-hero-cube .wd-body__faces .l:not(.o, .on) { opacity: 1; }
-.dark .wd-hero-cubewrap { filter: drop-shadow(0 0 3.5rem rgb(47 102 245 / 0.4)); }
+.dark .wd-hero-cubewrap { filter: drop-shadow(0 0 3.5rem rgb(from var(--pb3) r g b / 0.4)); }
 
 /* =================================================== hero solid: the sphere */
 /* The AI solid: shaded like the spheres behind the page, with a dot screen
@@ -2638,18 +2638,18 @@ body {
 .wd-sphere__body { fill: url(#wdg-ball); }
 .wd-sphere__dots { fill: url(#wdd-ball); mask: url(#wdm-ball); opacity: 0.5; }
 .wd-sphere__shine { fill: url(#wdg-ballshine); }
-.wd-sphere__rim { fill: none; stroke: rgb(150 185 255 / 0.5); stroke-width: 0.25; }
+.wd-sphere__rim { fill: none; stroke: rgb(from var(--pb22) r g b / 0.5); stroke-width: 0.25; }
 .wd-sphere__spin { transform-box: view-box; transform-origin: 50px 51px; rotate: -14deg; }
-.wd-sphere .lat, .wd-sphere .mer { fill: none; stroke: rgb(160 190 255 / 0.2); stroke-width: 0.22; vector-effect: non-scaling-stroke; }
+.wd-sphere .lat, .wd-sphere .mer { fill: none; stroke: rgb(from var(--pb23) r g b / 0.2); stroke-width: 0.22; vector-effect: non-scaling-stroke; }
 .wd-sphere .mer { transform-box: view-box; transform-origin: 50px 51px; transform: scaleX(calc(0.25 + var(--k) * 0.22)); }
 :root:not(.dark) .wd-sphere__body { opacity: 0.9; }
 @keyframes wd-sphere-turn { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
 @media (prefers-reduced-motion: no-preference) {
   .wd-body.is-on .wd-sphere .mer { animation: wd-sphere-turn 9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -4.5s); }
 }
-@media (prefers-reduced-motion: reduce) { .wd-sphere__dots { fill: rgb(185 204 255 / 0.12); } }
+@media (prefers-reduced-motion: reduce) { .wd-sphere__dots { fill: rgb(from var(--pb24) r g b / 0.12); } }
 
-.wd-sphere .lat, .wd-sphere .mer { stroke: rgb(170 198 255 / 0.42); stroke-width: 0.3; }
+.wd-sphere .lat, .wd-sphere .mer { stroke: rgb(from var(--pb25) r g b / 0.42); stroke-width: 0.3; }
 .wd-sphere__dots { opacity: 0.38; }
 
 /* ================================================= hero cube: slow turn */
@@ -2681,7 +2681,7 @@ body {
   .wd-body--ball.is-on .wd-turn--t { animation: wd-ball-t 8s ease-in-out infinite alternate; }
 }
 /* Development stack: the list sits on the front of the layers, so the gaps stay quiet behind it. */
-.dark .wd-hero-cube .wd-body__faces .wd-sphere .mer, .wd-hero-cube .wd-sphere .mer { fill: none; stroke: rgb(175 202 255 / 0.5); stroke-width: 0.3; vector-effect: none; }
+.dark .wd-hero-cube .wd-body__faces .wd-sphere .mer, .wd-hero-cube .wd-sphere .mer { fill: none; stroke: rgb(from var(--pb26) r g b / 0.5); stroke-width: 0.3; vector-effect: none; }
 
 /* ===================================================== cost: draw less */
 /* Off-screen sections stop animating (the class is set by the layout). */
@@ -2691,10 +2691,10 @@ body {
    still gradient behind it instead. */
 .dark .wd-hero-cubewrap, .wd-hero-cubewrap { filter: none; }
 .wd-hero-cube { -webkit-mask: none; mask: none; }
-.dark .wd-hero-cubewrap .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(47 102 245 / 0.5), rgb(60 80 230 / 0.2) 62%, transparent); inset: -10%; }
+.dark .wd-hero-cubewrap .wd-hero-pop__glow { background: radial-gradient(closest-side, rgb(from var(--pb3) r g b / 0.5), rgb(from var(--pb27) r g b / 0.2) 62%, transparent); inset: -10%; }
 /* Development stack: each layer is backed, so layers do not show through. */
 .wd-hero-cube .wd-body__faces .wd-body__back { fill: var(--background); stroke: none; }
-.dark .wd-hero-cube .wd-body__faces .wd-body__back { fill: #070b22; stroke: none; }
+.dark .wd-hero-cube .wd-body__faces .wd-body__back { fill: var(--nb16); stroke: none; }
 
 /* ======================================= cost: the hero solid turns in steps */
 /* Redrawing the solid is the dearest thing on the page, so its turn is drawn
@@ -2836,7 +2836,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-hero-cube .on, .wd-hero-cube .on:hover { opacity: 0 !important; pointer-events: none; }
 
 /* ====================================== test aid: what is animating now */
-.wd-motionlist { position: fixed; top: 4.1rem; right: 0.5rem; z-index: 60; width: 15.5rem; padding: 0.5rem 0.65rem; font-size: 0.6875rem; line-height: 1.35; color: #dfe6ff; background: rgb(5 8 26 / 0.86); border: 1px solid rgb(140 175 255 / 0.3); pointer-events: none; }
+.wd-motionlist { position: fixed; top: 4.1rem; right: 0.5rem; z-index: 60; width: 15.5rem; padding: 0.5rem 0.65rem; font-size: 0.6875rem; line-height: 1.35; color: #dfe6ff; background: rgb(from var(--nb14) r g b / 0.86); border: 1px solid rgb(from var(--pb21) r g b / 0.3); pointer-events: none; }
 .wd-motionlist:empty { display: none; }
 .wd-motionlist p { margin: 0 0 0.3rem; font-weight: 600; color: #fff; }
 .wd-motionlist ul { margin: 0; padding: 0; list-style: none; }
@@ -2854,11 +2854,11 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-sphere__dots { opacity: 0.3; }
 .wd-sphere__shade { fill: url(#wdg-ballshade); pointer-events: none; }
 .wd-sphere__shine { fill: url(#wdg-ballshine); }
-.wd-sphere__rim { fill: url(#wdg-ballrim); stroke: rgb(150 185 255 / 0.55); stroke-width: 0.25; }
+.wd-sphere__rim { fill: url(#wdg-ballrim); stroke: rgb(from var(--pb22) r g b / 0.55); stroke-width: 0.25; }
 .wd-hero-cube .wd-sphere :is(.lat, .mer), .dark .wd-hero-cube .wd-body__faces .wd-sphere :is(.lat, .mer) {
-  display: inline; fill: none; stroke: rgb(150 185 255 / 0.3); stroke-width: 1px; vector-effect: non-scaling-stroke; animation: none;
+  display: inline; fill: none; stroke: rgb(from var(--pb22) r g b / 0.3); stroke-width: 1px; vector-effect: non-scaling-stroke; animation: none;
 }
-.wd-hero-cube .wd-sphere .lat { stroke: rgb(150 185 255 / 0.2); }
+.wd-hero-cube .wd-sphere .lat { stroke: rgb(from var(--pb22) r g b / 0.2); }
 .wd-hero-cube .wd-sphere .mer, .dark .wd-hero-cube .wd-body__faces .wd-sphere .mer {
   transform-box: view-box; transform-origin: 0 0;
   transform: translate(50px, 51px) matrix(calc(45 * sin(var(--l) + var(--yaw))), calc(45 * 0.3746 * cos(var(--l) + var(--yaw))), 0, calc(-45 * 0.9272), 0, 0);
@@ -2900,7 +2900,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
   100.00% { transform: matrix(1.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
 }
 .wd-hero-cube .wd-body__faces .wd-body__back { fill: var(--background); stroke: none; }
-.dark .wd-hero-cube .wd-body__faces .wd-body__back { fill: #070b22; stroke: none; }
+.dark .wd-hero-cube .wd-body__faces .wd-body__back { fill: var(--nb16); stroke: none; }
 @media (prefers-reduced-motion: no-preference) {
   .wd-body--step.is-on .wd-body__faces .t, .wd-body--step.is-on .wd-turn--t { animation: wd-turn-t 16s steps(12) infinite; }
   .wd-body--step.is-on .wd-body__faces .l, .wd-body--step.is-on .wd-turn--l { animation: wd-turn-l 16s steps(12) infinite; }
@@ -3126,15 +3126,15 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
   100.00% { transform: matrix(1.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000); }
 }
 @keyframes wd-gp-spin { to { rotate: 360deg; } }
-.wd-gp__shroud { fill: rgb(4 7 24 / 0.55); stroke: rgb(140 175 255 / 0.3); stroke-width: 0.25; }
-.wd-gp__ring { fill: rgb(3 5 18 / 0.7); stroke: rgb(140 175 255 / 0.55); stroke-width: 0.35; }
-.wd-gp__blade { fill: none; stroke: rgb(170 198 255 / 0.6); stroke-width: 1.1; stroke-linecap: round; }
-.wd-gp__hub { fill: #0b1436; stroke: var(--go); stroke-width: 0.45; }
+.wd-gp__shroud { fill: rgb(from var(--nb28) r g b / 0.55); stroke: rgb(from var(--pb21) r g b / 0.3); stroke-width: 0.25; }
+.wd-gp__ring { fill: rgb(from var(--nb29) r g b / 0.7); stroke: rgb(from var(--pb21) r g b / 0.55); stroke-width: 0.35; }
+.wd-gp__blade { fill: none; stroke: rgb(from var(--pb25) r g b / 0.6); stroke-width: 1.1; stroke-linecap: round; }
+.wd-gp__hub { fill: var(--nb30); stroke: var(--go); stroke-width: 0.45; }
 .wd-gp__gold { fill: var(--zap); opacity: 0.85; }
-.wd-gp__notch { fill: none; stroke: rgb(4 7 24 / 0.8); stroke-width: 0.35; }
-.wd-gp__port { fill: rgb(3 5 18 / 0.8); stroke: rgb(140 175 255 / 0.5); stroke-width: 0.3; }
-.wd-gp--r .wd-gp__notch { stroke: rgb(140 175 255 / 0.4); }
-:root:not(.dark) .wd-gp__shroud, :root:not(.dark) .wd-gp__ring, :root:not(.dark) .wd-gp__port { fill: rgb(20 30 70 / 0.12); }
+.wd-gp__notch { fill: none; stroke: rgb(from var(--nb28) r g b / 0.8); stroke-width: 0.35; }
+.wd-gp__port { fill: rgb(from var(--nb29) r g b / 0.8); stroke: rgb(from var(--pb21) r g b / 0.5); stroke-width: 0.3; }
+.wd-gp--r .wd-gp__notch { stroke: rgb(from var(--pb21) r g b / 0.4); }
+:root:not(.dark) .wd-gp__shroud, :root:not(.dark) .wd-gp__ring, :root:not(.dark) .wd-gp__port { fill: rgb(from var(--nb31) r g b / 0.12); }
 .wd-body--gpu .wd-face__title { font-size: 6.4px; }
 .wd-body--gpu .wd-face__item { font-size: 2.2px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -3173,7 +3173,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-stack__logo.is-2 { color: var(--zap); }
 .wd-stack__logo.is-3 { color: var(--ca); }
 .wd-stack__logo svg { width: 24px; height: 24px; }
-.dark .wd-stack__logo { color: #7ea2ff; }
+.dark .wd-stack__logo { color: var(--pb28); }
 .dark .wd-stack__logo.is-1 { color: var(--go); }
 .dark .wd-stack__logo.is-2 { color: var(--zap); }
 .dark .wd-stack__logo.is-3 { color: #f0626c; }
@@ -3181,8 +3181,8 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-stack__label { font-size: 2px; }
 
 /* ================ Marketing blocks: piles of slabs, one service per slab */
-.wd-slab__seam { fill: none; stroke: rgb(140 175 255 / 0.4); stroke-width: 0.25; }
-:root:not(.dark) .wd-slab__seam { stroke: rgb(20 30 70 / 0.3); }
+.wd-slab__seam { fill: none; stroke: rgb(from var(--pb21) r g b / 0.4); stroke-width: 0.25; }
+:root:not(.dark) .wd-slab__seam { stroke: rgb(from var(--nb31) r g b / 0.3); }
 .wd-hero-cube .wd-slab__name { font-size: 3.1px; fill: color-mix(in oklab, var(--foreground) 88%, transparent); }
 .wd-body--stairs .wd-face__tick.is-1 { fill: var(--zap); }
 .wd-body--stairs .wd-face__tick.is-2 { fill: var(--ca); }
@@ -3191,12 +3191,12 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 
 /* ======================== the stack: pick a technology, read its code on top */
 .wd-hero-cube .wd-body.is-on .wd-stack__hit { pointer-events: auto !important; cursor: pointer; }
-.wd-stack__hit { fill: var(--web); fill-opacity: 0; stroke: rgb(140 175 255 / 0); stroke-width: 0.2; transition: fill-opacity 0.2s ease, stroke 0.2s ease; }
+.wd-stack__hit { fill: var(--web); fill-opacity: 0; stroke: rgb(from var(--pb21) r g b / 0); stroke-width: 0.2; transition: fill-opacity 0.2s ease, stroke 0.2s ease; }
 .wd-stack__hit:hover { fill-opacity: 0.16; }
-.wd-stack__tech.is-on .wd-stack__hit { fill-opacity: 0.3; stroke: rgb(140 175 255 / 0.7); }
+.wd-stack__tech.is-on .wd-stack__hit { fill-opacity: 0.3; stroke: rgb(from var(--pb21) r g b / 0.7); }
 .wd-stack__tech.is-on .wd-stack__label { fill: #fff; }
-.wd-code__win { fill: rgb(3 5 18 / 0.62); stroke: rgb(140 175 255 / 0.4); stroke-width: 0.25; }
-.wd-code__bar { fill: none; stroke: rgb(140 175 255 / 0.3); stroke-width: 0.2; }
+.wd-code__win { fill: rgb(from var(--nb29) r g b / 0.62); stroke: rgb(from var(--pb21) r g b / 0.4); stroke-width: 0.25; }
+.wd-code__bar { fill: none; stroke: rgb(from var(--pb21) r g b / 0.3); stroke-width: 0.2; }
 .wd-code__file { font-family: var(--brand-font); font-size: 2.1px; fill: color-mix(in oklab, var(--foreground) 60%, transparent); }
 .wd-code__line { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 2.1px; fill: color-mix(in oklab, var(--foreground) 90%, transparent); white-space: pre; }
 .wd-code__str { fill: var(--zap); }
@@ -3232,16 +3232,16 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
   100.00% { transform: translate(calc(var(--a) * 0.0000px + var(--b) * 0.0000px), calc(var(--a) * -0.0000px + var(--b) * 0.0000px)); }
 }
 @keyframes wd-nt-pulse { from { stroke-dashoffset: 0.16; } to { stroke-dashoffset: -1; } }
-.wd-nt__link { fill: none; stroke: rgb(140 175 255 / 0.45); stroke-width: 0.5; }
+.wd-nt__link { fill: none; stroke: rgb(from var(--pb21) r g b / 0.45); stroke-width: 0.5; }
 .wd-nt__pulse { fill: none; stroke: var(--go); stroke-width: 0.9; stroke-linecap: round; stroke-dasharray: 0.16 1; stroke-dashoffset: 0.16; }
 .wd-nt__pulse.is-1 { stroke: var(--zap); }
 .wd-nt__pulse.is-3 { stroke: var(--web); }
-.wd-nt__pad { fill: rgb(3 5 18 / 0.5); stroke: rgb(140 175 255 / 0.35); stroke-width: 0.3; }
-.wd-nt__slot { fill: none; stroke: rgb(150 185 255 / 0.5); stroke-width: 1.2; }
+.wd-nt__pad { fill: rgb(from var(--nb29) r g b / 0.5); stroke: rgb(from var(--pb21) r g b / 0.35); stroke-width: 0.3; }
+.wd-nt__slot { fill: none; stroke: rgb(from var(--pb22) r g b / 0.5); stroke-width: 1.2; }
 .wd-nt__led { fill: var(--go); }
 .wd-nt__box.is-1 .wd-nt__led { fill: var(--zap); }
 .wd-nt__box.is-2 .wd-nt__led { fill: var(--ca); }
-.wd-nt__box.is-3 .wd-nt__led { fill: #7ea2ff; }
+.wd-nt__box.is-3 .wd-nt__led { fill: var(--pb28); }
 .wd-hero-cube .wd-nt__name { font-size: 3px; fill: color-mix(in oklab, var(--foreground) 88%, transparent); }
 .wd-body--net .wd-face__title { font-size: 4px; }
 .wd-body--net .wd-face__count { font-size: 2px; }
@@ -3267,14 +3267,14 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 }
 
 /* ============================= Hosting solid, abstract: hub, ring and nodes */
-.wd-nt__ring { fill: none; stroke: rgb(140 175 255 / 0.5); stroke-width: 0.4; }
-.wd-nt__ring--in { stroke: rgb(140 175 255 / 0.22); stroke-dasharray: 1 1.6; }
-.wd-nt__link { stroke: rgb(140 175 255 / 0.4); stroke-width: 0.4; }
+.wd-nt__ring { fill: none; stroke: rgb(from var(--pb21) r g b / 0.5); stroke-width: 0.4; }
+.wd-nt__ring--in { stroke: rgb(from var(--pb21) r g b / 0.22); stroke-dasharray: 1 1.6; }
+.wd-nt__link { stroke: rgb(from var(--pb21) r g b / 0.4); stroke-width: 0.4; }
 .wd-nt__pulse { stroke-width: 0.8; }
 .wd-nt__rim { fill: none; stroke: var(--go); stroke-width: 0.5; }
 .wd-nt__rim.is-1 { stroke: var(--zap); }
 .wd-nt__rim.is-2 { stroke: var(--ca); }
-.wd-nt__rim.is-3 { stroke: #7ea2ff; }
+.wd-nt__rim.is-3 { stroke: var(--pb28); }
 .wd-hero-cube .wd-nt__name { font-size: 3.2px; }
 .wd-body--net .wd-face__title { font-size: 6px; }
 .wd-body--net .wd-face__count { font-size: 2.4px; }
@@ -3318,23 +3318,23 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 
 /* ================================= the stack: edges and corners softened */
 .wd-hero-cube .wd-body--hex .wd-layer path { stroke-linejoin: round; stroke-linecap: round; }
-.dark .wd-hero-cube .wd-body--hex .wd-layer .wd-body__back { stroke: #070b22; stroke-width: 1.3; stroke-linejoin: round; }
-.dark .wd-hero-cube .wd-body--hex .wd-layer path:not(.o, .on, .wd-body__back) { stroke: rgb(140 175 255 / 0.3); stroke-width: 0.3; }
+.dark .wd-hero-cube .wd-body--hex .wd-layer .wd-body__back { stroke: var(--nb16); stroke-width: 1.3; stroke-linejoin: round; }
+.dark .wd-hero-cube .wd-body--hex .wd-layer path:not(.o, .on, .wd-body__back) { stroke: rgb(from var(--pb21) r g b / 0.3); stroke-width: 0.3; }
 
 /* ====================================== Hosting: the drum, a little finer */
-.wd-hero-cube .wd-body--cyl .wd-body__line { stroke: rgb(150 185 255 / 0.34); stroke-width: 0.3; }
-.dark .wd-hero-cube .wd-body--cyl .wd-body__faces path:not(.o, .on) { stroke: rgb(140 175 255 / 0.36); stroke-width: 0.22; stroke-linejoin: round; }
+.wd-hero-cube .wd-body--cyl .wd-body__line { stroke: rgb(from var(--pb22) r g b / 0.34); stroke-width: 0.3; }
+.dark .wd-hero-cube .wd-body--cyl .wd-body__faces path:not(.o, .on) { stroke: rgb(from var(--pb21) r g b / 0.36); stroke-width: 0.22; stroke-linejoin: round; }
 /* a soft band of light down the drum's left side, so it reads as round */
 .wd-body--cyl .wd-body__faces { filter: none; }
 /* the slabs of the sliced cube do not take the stack's turn */
 .wd-hero-cube .wd-body--hex .wd-slice__slab * { animation: none !important; }
 
 /* ============ AI solid: the zeta function's path through zero, on a plate */
-.wd-zeta__plate { fill: #060a22; }
+.wd-zeta__plate { fill: var(--nb10); }
 :root:not(.dark) .wd-zeta__plate { fill: #eef2ff; }
-.wd-zeta__axis { fill: none; stroke: rgb(150 185 255 / 0.3); stroke-width: 0.25; }
-.wd-zeta__ring { fill: none; stroke: rgb(150 185 255 / 0.16); stroke-width: 0.25; stroke-dasharray: 0.8 1.4; }
-.wd-zeta__ghost { fill: none; stroke: rgb(150 185 255 / 0.16); stroke-width: 0.3; stroke-linejoin: round; }
+.wd-zeta__axis { fill: none; stroke: rgb(from var(--pb22) r g b / 0.3); stroke-width: 0.25; }
+.wd-zeta__ring { fill: none; stroke: rgb(from var(--pb22) r g b / 0.16); stroke-width: 0.25; stroke-dasharray: 0.8 1.4; }
+.wd-zeta__ghost { fill: none; stroke: rgb(from var(--pb22) r g b / 0.16); stroke-width: 0.3; stroke-linejoin: round; }
 .wd-zeta__curve { fill: none; stroke: var(--go); stroke-width: 0.7; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .wd-zeta__zero { fill: var(--zap); }
 .wd-zeta__halo { fill: none; stroke: var(--zap); stroke-width: 0.4; opacity: 0; transform-box: fill-box; transform-origin: center; }
@@ -3351,11 +3351,11 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 }
 
 /* ============================= AI plate: curve colours win, plate kept flat */
-.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__plate { fill: #060a22 !important; stroke: none !important; filter: none; }
-.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ghost { fill: none !important; stroke: rgb(150 185 255 / 0.22) !important; stroke-width: 0.3 !important; }
+.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__plate { fill: var(--nb10) !important; stroke: none !important; filter: none; }
+.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ghost { fill: none !important; stroke: rgb(from var(--pb22) r g b / 0.22) !important; stroke-width: 0.3 !important; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__curve { fill: none !important; stroke: var(--go) !important; stroke-width: 0.8 !important; }
-.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__axis { fill: none !important; stroke: rgb(150 185 255 / 0.3) !important; stroke-width: 0.25 !important; }
-.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ring { fill: none !important; stroke: rgb(150 185 255 / 0.18) !important; stroke-width: 0.25 !important; }
+.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__axis { fill: none !important; stroke: rgb(from var(--pb22) r g b / 0.3) !important; stroke-width: 0.25 !important; }
+.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ring { fill: none !important; stroke: rgb(from var(--pb22) r g b / 0.18) !important; stroke-width: 0.25 !important; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__zero { fill: var(--zap) !important; stroke: none !important; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__halo { fill: none !important; stroke: var(--zap) !important; }
 
@@ -3374,7 +3374,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ghost { stroke-width: 0.22 !important; }
 
 /* ============================== AI plate: gradient descent on its contours */
-.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ring { stroke: rgb(150 185 255 / 0.26) !important; stroke-dasharray: none; }
+.wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ring { stroke: rgb(from var(--pb22) r g b / 0.26) !important; stroke-dasharray: none; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__curve { stroke-width: 0.8 !important; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__ghost { stroke-width: 0.3 !important; }
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__steps { fill: none !important; stroke: #fff !important; stroke-width: 1.5 !important; stroke-linecap: round; opacity: 0.85; }
@@ -3399,10 +3399,10 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__dots { fill: url(#wdd-ball) !important; stroke: none !important; opacity: 0.2; }
 
 /* ===================== the stack: each layer has an underside and a shadow */
-.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: #03051a !important; stroke: rgb(140 175 255 / 0.55) !important; stroke-width: 0.35 !important; stroke-linejoin: round; opacity: 1 !important; }
-.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: rgb(0 0 8 / 0.55) !important; stroke: none !important; opacity: 1 !important; }
-:root:not(.dark) .wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: #c9d2ee !important; stroke: rgb(20 30 70 / 0.4) !important; }
-:root:not(.dark) .wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: rgb(20 30 70 / 0.18) !important; }
+.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: var(--nb11) !important; stroke: rgb(from var(--pb21) r g b / 0.55) !important; stroke-width: 0.35 !important; stroke-linejoin: round; opacity: 1 !important; }
+.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: rgb(from var(--nb32) r g b / 0.55) !important; stroke: none !important; opacity: 1 !important; }
+:root:not(.dark) .wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: #c9d2ee !important; stroke: rgb(from var(--nb31) r g b / 0.4) !important; }
+:root:not(.dark) .wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: rgb(from var(--nb31) r g b / 0.18) !important; }
 
 /* ============== dot texture toned down to match the Hosting sphere's dots */
 .dark .wd-hero-cube :is(.wd-body--cube, .wd-body--stairs, .wd-body--hex) .wd-body__faces .o.t { opacity: 0.17; }
@@ -3412,13 +3412,13 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-hero-cube .wd-body--zeta .wd-zeta .wd-zeta__dots { opacity: 0.14; }
 
 /* ==================== AI solid: a tensor, three grids whose cells fire */
-.wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: rgb(8 13 42 / 0.86) !important; stroke: rgb(140 175 255 / 0.7) !important; stroke-width: 0.35 !important; stroke-linejoin: round; opacity: 1 !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__shadow { fill: rgb(0 0 10 / 0.45) !important; stroke: none !important; opacity: 1 !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__cell { fill: rgb(150 185 255 / 0.07) !important; stroke: rgb(150 185 255 / 0.22) !important; stroke-width: 0.18 !important; opacity: 1 !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: rgb(from var(--nb33) r g b / 0.86) !important; stroke: rgb(from var(--pb21) r g b / 0.7) !important; stroke-width: 0.35 !important; stroke-linejoin: round; opacity: 1 !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__shadow { fill: rgb(from var(--nb34) r g b / 0.45) !important; stroke: none !important; opacity: 1 !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__cell { fill: rgb(from var(--pb22) r g b / 0.07) !important; stroke: rgb(from var(--pb22) r g b / 0.22) !important; stroke-width: 0.18 !important; opacity: 1 !important; }
 .wd-hero-cube .wd-body--zeta .wd-mx__fire { fill: var(--go) !important; stroke: none !important; opacity: 0.18; }
 .wd-hero-cube .wd-body--zeta .wd-mx__fire.is-1 { fill: var(--zap) !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__fire.is-2 { fill: #5b8cff !important; }
-:root:not(.dark) .wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: rgb(240 244 255 / 0.9) !important; stroke: rgb(20 30 70 / 0.5) !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__fire.is-2 { fill: var(--pb10) !important; }
+:root:not(.dark) .wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: rgb(240 244 255 / 0.9) !important; stroke: rgb(from var(--nb31) r g b / 0.5) !important; }
 /* in the grid's own plane, moving by the same amount on both axes is straight up on screen */
 @keyframes wd-mx-fire {
   0%, 55%, 100% { opacity: 0.14; transform: none; }
@@ -3508,18 +3508,18 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
    lit tops, walls that darken toward the ground, bright upper edges, and one
    accent colour per piece */
 .dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--stairs .wd-body__faces) path.t:not(.o, .on, .wd-body__back, .wd-layer__under, .wd-layer__shadow) { fill: url(#wdg-xt) !important; stroke: rgb(185 210 255 / 0.95) !important; stroke-width: 0.4 !important; stroke-linejoin: round; }
-.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--stairs .wd-body__faces) path.l:not(.o, .on, .wd-body__back) { fill: url(#wdg-xl) !important; stroke: rgb(140 175 255 / 0.4) !important; stroke-width: 0.25 !important; }
-.dark .wd-hero-cube .wd-body--hex .wd-layer path.f:not(.o, .on, .wd-body__back) { fill: url(#wdg-xf) !important; stroke: rgb(140 175 255 / 0.4) !important; stroke-width: 0.25 !important; }
-.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--stairs .wd-body__faces) path.r:not(.o, .on, .wd-body__back) { fill: url(#wdg-xr) !important; stroke: rgb(140 175 255 / 0.32) !important; stroke-width: 0.25 !important; }
+.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--stairs .wd-body__faces) path.l:not(.o, .on, .wd-body__back) { fill: url(#wdg-xl) !important; stroke: rgb(from var(--pb21) r g b / 0.4) !important; stroke-width: 0.25 !important; }
+.dark .wd-hero-cube .wd-body--hex .wd-layer path.f:not(.o, .on, .wd-body__back) { fill: url(#wdg-xf) !important; stroke: rgb(from var(--pb21) r g b / 0.4) !important; stroke-width: 0.25 !important; }
+.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--stairs .wd-body__faces) path.r:not(.o, .on, .wd-body__back) { fill: url(#wdg-xr) !important; stroke: rgb(from var(--pb21) r g b / 0.32) !important; stroke-width: 0.25 !important; }
 /* dots stay as a faint grain over the new shading */
 .dark .wd-hero-cube :is(.wd-body--stairs, .wd-body--hex) .wd-body__faces .o.t { opacity: 0.2; }
 
 /* the stack: a strip of light under each layer, a different colour on each */
-.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: #02041a !important; stroke: var(--strip, var(--go)) !important; stroke-width: 0.7 !important; }
+.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__under { fill: var(--nb35) !important; stroke: var(--strip, var(--go)) !important; stroke-width: 0.7 !important; }
 .wd-hero-cube .wd-body--hex .wd-layer:nth-of-type(1) { --strip: var(--zap); }
-.wd-hero-cube .wd-body--hex .wd-layer:nth-of-type(2) { --strip: #5b8cff; }
+.wd-hero-cube .wd-body--hex .wd-layer:nth-of-type(2) { --strip: var(--pb10); }
 .wd-hero-cube .wd-body--hex .wd-layer:nth-of-type(3) { --strip: var(--go); }
-.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: color-mix(in oklab, var(--strip, var(--go)) 16%, rgb(0 0 8 / 0.6)) !important; }
+.wd-hero-cube .wd-body--hex .wd-layer .wd-layer__shadow { fill: color-mix(in oklab, var(--strip, var(--go)) 16%, rgb(from var(--nb32) r g b / 0.6)) !important; }
 /* lighter lettering: the logos carry the colour */
 .wd-hero-cube .wd-stack__label { font-weight: 500; font-style: normal; letter-spacing: 0.02em; fill: color-mix(in oklab, var(--foreground) 82%, transparent); }
 .wd-hero-cube .wd-stack__tech.is-on .wd-stack__label { fill: #fff; font-weight: 600; }
@@ -3528,7 +3528,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .dark .wd-hero-cube .wd-body--stairs .wd-st--t0 path.t.o { fill: url(#wdg-xa0) !important; opacity: 1 !important; }
 .dark .wd-hero-cube .wd-body--stairs .wd-st--t1 path.t.o { fill: url(#wdg-xa1) !important; opacity: 0.8 !important; }
 .dark .wd-hero-cube .wd-body--stairs .wd-st--t2 path.t.o { fill: url(#wdg-xa2) !important; opacity: 0.7 !important; }
-.wd-hero-cube .wd-body--stairs .wd-slab__seam { stroke: rgb(150 185 255 / 0.28); stroke-width: 0.18; }
+.wd-hero-cube .wd-body--stairs .wd-slab__seam { stroke: rgb(from var(--pb22) r g b / 0.28); stroke-width: 0.18; }
 .wd-hero-cube .wd-body--stairs .wd-slab__name { font-weight: 500; }
 .dark .wd-hero-cube .wd-body--stairs .wd-st--t0 .wd-face__title { fill: #fff; }
 
@@ -3544,7 +3544,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 /* ============ the list face is a carousel: click it for the next page of items */
 .wd-face__hit { fill: transparent; }
 .wd-hero-cube .wd-body.is-on .wd-face__hit { pointer-events: auto !important; cursor: pointer; }
-.wd-hero-cube .wd-body.is-on .wd-face__hit:hover { fill: rgb(140 175 255 / 0.05); }
+.wd-hero-cube .wd-body.is-on .wd-face__hit:hover { fill: rgb(from var(--pb21) r g b / 0.05); }
 .wd-face__pip { transition: fill 0.3s ease; }
 @keyframes wd-page-in { from { opacity: 0; transform: translateX(5px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -3579,8 +3579,8 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 
 /* the slabs seen during the slice are shaded like the finished stack */
 .dark .wd-hero-cube .wd-body--hex .wd-slice path.t:not(.o, .on, .wd-body__back) { fill: url(#wdg-xt) !important; stroke: rgb(185 210 255 / 0.95) !important; stroke-width: 0.4 !important; stroke-linejoin: round; }
-.dark .wd-hero-cube .wd-body--hex .wd-slice path.l:not(.o, .on, .wd-body__back) { fill: url(#wdg-xl) !important; stroke: rgb(140 175 255 / 0.4) !important; stroke-width: 0.25 !important; }
-.dark .wd-hero-cube .wd-body--hex .wd-slice path.r:not(.o, .on, .wd-body__back) { fill: url(#wdg-xr) !important; stroke: rgb(140 175 255 / 0.32) !important; stroke-width: 0.25 !important; }
+.dark .wd-hero-cube .wd-body--hex .wd-slice path.l:not(.o, .on, .wd-body__back) { fill: url(#wdg-xl) !important; stroke: rgb(from var(--pb21) r g b / 0.4) !important; stroke-width: 0.25 !important; }
+.dark .wd-hero-cube .wd-body--hex .wd-slice path.r:not(.o, .on, .wd-body__back) { fill: url(#wdg-xr) !important; stroke: rgb(from var(--pb21) r g b / 0.32) !important; stroke-width: 0.25 !important; }
 .dark .wd-hero-cube .wd-body--hex .wd-slice path.f { display: none; }
 .dark .wd-hero-cube .wd-body--hex .wd-slice path.o.t { fill: url(#wdd-ct2); opacity: 0.2; }
 .dark .wd-hero-cube .wd-body--hex .wd-slice path.o.l { fill: url(#wdd-cl2); opacity: 0.16; }
@@ -3602,11 +3602,11 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
    cell weave and box grid are three levels of one system. */
 .dark .wd-cells > :not(.wd-cells) :is(.wd-facepic, .wd-faqgroup, pre.wd-code) {
   background-image:
-    linear-gradient(rgb(160 190 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(160 190 255 / 0.05) 1px, transparent 1px);
+    linear-gradient(rgb(from var(--pb23) r g b / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(from var(--pb23) r g b / 0.05) 1px, transparent 1px);
   background-size: 0.75rem 0.75rem;
   background-position: var(--gx, 0) var(--gy, 0);
-  background-color: rgb(6 10 32 / 0.55);
+  background-color: rgb(from var(--nb36) r g b / 0.55);
 }
 /* the drawing's own ruled lines step aside for the shared grid */
 .dark .wd-cells > :not(.wd-cells) .wd-facepic > .grid { display: none; }
@@ -3628,7 +3628,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
   --facet-t: color-mix(in oklab, var(--foreground) 11%, transparent);
   --facet-l: color-mix(in oklab, var(--foreground) 6.5%, transparent);
   --facet-r: color-mix(in oklab, var(--foreground) 3%, transparent);
-  --facet-edge: rgb(140 175 255 / 0.42);
+  --facet-edge: rgb(from var(--pb21) r g b / 0.42);
   --facet-edge-w: 0.22px;
   --facet-dots-t: 0.2;
   --facet-dots-l: 0.19;
@@ -3641,7 +3641,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .dark .wd-hero-cube :is(.wd-body--cube .wd-body__faces, .wd-body--hex .wd-layer, .wd-body--hex .wd-slice, .wd-body--stairs .wd-body__faces) path.o.l { fill: url(#wdd-cl2) !important; opacity: var(--facet-dots-l) !important; }
 .dark .wd-hero-cube :is(.wd-body--cube .wd-body__faces, .wd-body--hex .wd-layer, .wd-body--hex .wd-slice, .wd-body--stairs .wd-body__faces) path.o.r { fill: url(#wdd-cr2) !important; opacity: var(--facet-dots-r) !important; }
 /* what sits behind a face is the same everywhere too */
-.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--hex .wd-slice, .wd-body--stairs .wd-body__faces) .wd-body__back { fill: #070b22 !important; stroke: none !important; }
+.dark .wd-hero-cube :is(.wd-body--hex .wd-layer, .wd-body--hex .wd-slice, .wd-body--stairs .wd-body__faces) .wd-body__back { fill: var(--nb16) !important; stroke: none !important; }
 
 /* the stack's slabs carry the cube's corner marks and ruled lines */
 .wd-hero-cube .wd-slabmark { fill: none !important; pointer-events: none; }
@@ -3861,9 +3861,9 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
   .wd-body--zeta.is-on .wd-mx__plane { animation: wd-mx-turn 16s steps(12) infinite; }
 }
 /* detail lines on the sphere and the grids, toned down like the rest */
-.wd-hero-cube .wd-sphere :is(.lat, .mer), .dark .wd-hero-cube .wd-body__faces .wd-sphere :is(.lat, .mer) { stroke: rgb(175 202 255 / 0.28) !important; stroke-width: 0.24 !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__cell { stroke: rgb(150 185 255 / 0.13) !important; fill: rgb(150 185 255 / 0.05) !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__sheet { stroke: rgb(140 175 255 / 0.45) !important; stroke-width: 0.25 !important; }
+.wd-hero-cube .wd-sphere :is(.lat, .mer), .dark .wd-hero-cube .wd-body__faces .wd-sphere :is(.lat, .mer) { stroke: rgb(from var(--pb26) r g b / 0.28) !important; stroke-width: 0.24 !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__cell { stroke: rgb(from var(--pb22) r g b / 0.13) !important; fill: rgb(from var(--pb22) r g b / 0.05) !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__sheet { stroke: rgb(from var(--pb21) r g b / 0.45) !important; stroke-width: 0.25 !important; }
 
 /* ===================== logo: the four palette blocks, red one carrying .ca */
 .wd-logo--blocks { display: inline-flex; align-items: center; gap: 0.42em; line-height: 1; font-family: var(--brand-font); }
@@ -3883,8 +3883,8 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 }
 
 /* nothing behind a symbol shows through it */
-.dark .wd-hero-cube .wd-body--cube .wd-body__faces .wd-body__back { fill: #070b22 !important; stroke: #070b22 !important; stroke-width: 0.3 !important; opacity: 1 !important; }
-.wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: #080d2a !important; }
+.dark .wd-hero-cube .wd-body--cube .wd-body__faces .wd-body__back { fill: var(--nb16) !important; stroke: var(--nb16) !important; stroke-width: 0.3 !important; opacity: 1 !important; }
+.wd-hero-cube .wd-body--zeta .wd-mx__sheet { fill: var(--nb33) !important; }
 
 /* =============== logo, second drawing: two letters of the name in each colour */
 .wd-logo--pairs { display: inline-flex; align-items: stretch; gap: 0.1em; line-height: 1; font-family: var(--brand-font); }
@@ -4162,9 +4162,9 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-mk__cap, .wd-mk__col { stroke: none !important; }
 .wd-mk__col { fill-opacity: 0.8; }
 .wd-mk__ring { fill: none !important; stroke-width: 4.2; }
-.wd-mk__ring.is-base { stroke: rgb(150 185 255 / 0.14); }
-.wd-mk__panel { fill: #0a1030; fill-opacity: 0.86; stroke: rgb(150 185 255 / 0.5); stroke-width: 0.25; }
-.wd-mk__grid { fill: none; stroke: rgb(150 185 255 / 0.14); stroke-width: 0.15; }
+.wd-mk__ring.is-base { stroke: rgb(from var(--pb22) r g b / 0.14); }
+.wd-mk__panel { fill: var(--nb37); fill-opacity: 0.86; stroke: rgb(from var(--pb22) r g b / 0.5); stroke-width: 0.25; }
+.wd-mk__grid { fill: none; stroke: rgb(from var(--pb22) r g b / 0.14); stroke-width: 0.15; }
 .wd-mk__area { fill: var(--go); fill-opacity: 0.13; }
 .wd-mk__line { fill: none; stroke: var(--go); stroke-width: 0.7; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
 .wd-mk__dot { fill: var(--zap); }
@@ -4611,14 +4611,14 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 
 /* ===== Hosting: no words on the globe, only nodes, routes and pings */
 .wd-hero-cube .wd-body--ball .wd-turn { display: none !important; }
-.wd-ping__route { fill: none; stroke: rgb(170 200 255 / 0.3); stroke-width: 0.22; }
+.wd-ping__route { fill: none; stroke: rgb(from var(--pb18) r g b / 0.3); stroke-width: 0.22; }
 .wd-ping__pulse { fill: none; stroke-width: 0.6; stroke-linecap: round; stroke-dasharray: 0.16 1; stroke-dashoffset: 0.16; opacity: 0; }
 .wd-ping__node { stroke: none; }
 .wd-ping__ring { fill: none; stroke-width: 0.3; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
-.wd-ping :is(.is-0) { stroke: #6f9bff; } .wd-ping :is(.is-1) { stroke: var(--go); } .wd-ping :is(.is-2) { stroke: var(--zap); } .wd-ping :is(.is-3) { stroke: #ff6b76; }
-.wd-ping__node.is-0 { fill: #6f9bff; } .wd-ping__node.is-1 { fill: var(--go); } .wd-ping__node.is-2 { fill: var(--zap); } .wd-ping__node.is-3 { fill: #ff6b76; }
+.wd-ping :is(.is-0) { stroke: var(--pb29); } .wd-ping :is(.is-1) { stroke: var(--go); } .wd-ping :is(.is-2) { stroke: var(--zap); } .wd-ping :is(.is-3) { stroke: #ff6b76; }
+.wd-ping__node.is-0 { fill: var(--pb29); } .wd-ping__node.is-1 { fill: var(--go); } .wd-ping__node.is-2 { fill: var(--zap); } .wd-ping__node.is-3 { fill: #ff6b76; }
 .wd-ping__ring.is-hub { stroke: #fff; }
-.wd-ping__hub { fill: #0a1030; stroke: #fff; stroke-width: 0.35; }
+.wd-ping__hub { fill: var(--nb37); stroke: #fff; stroke-width: 0.35; }
 .wd-ping__core { fill: #fff; }
 @keyframes wd-ping-pulse { 0% { stroke-dashoffset: 0.16; opacity: 0; } 5% { opacity: 1; } 26% { opacity: 1; } 30%, 100% { stroke-dashoffset: -1; opacity: 0; } }
 @keyframes wd-ping-ring { 0%, 28% { transform: scale(0.3); opacity: 0; } 32% { opacity: 0.9; } 55%, 100% { transform: scale(1.5); opacity: 0; } }
@@ -4635,7 +4635,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-ping__route { stroke: rgb(120 200 255 / 0.34); stroke-width: 0.2; }
 .wd-ping__trail { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.3 1; stroke-dashoffset: 0.3; opacity: 0; }
 .wd-ping__pulse { stroke: #fff !important; stroke-width: 0.5; stroke-dasharray: 0.07 1; stroke-dashoffset: 0.07; }
-.wd-ping__n.is-0 { color: #6f9bff; } .wd-ping__n.is-1 { color: #3fe0d0; } .wd-ping__n.is-2 { color: #ffcb3d; } .wd-ping__n.is-3 { color: #ff6b76; }
+.wd-ping__n.is-0 { color: var(--pb29); } .wd-ping__n.is-1 { color: #3fe0d0; } .wd-ping__n.is-2 { color: #ffcb3d; } .wd-ping__n.is-3 { color: #ff6b76; }
 .wd-ping__halo { fill: currentColor; fill-opacity: 0.14; stroke: none; }
 .wd-ping__halo.is-hub { fill: #7fd8ff; fill-opacity: 0.1; }
 .wd-ping__node { fill: #fff !important; stroke: currentColor; stroke-width: 0.5; }
@@ -4645,7 +4645,7 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 .wd-ping__ret.is-a { stroke-dasharray: 1.2 1.52; }
 .wd-ping__ret.is-b { stroke-dasharray: 7 4.62; stroke-width: 0.22; opacity: 0.8; }
 .wd-ping__cross { fill: none; stroke: #9be7ff; stroke-width: 0.25; opacity: 0.7; }
-.wd-ping__hub { fill: #071030; stroke: #fff; stroke-width: 0.35; }
+.wd-ping__hub { fill: var(--nb38); stroke: #fff; stroke-width: 0.35; }
 .wd-ping__core { fill: #9be7ff; }
 .wd-ping__grad { fill: none; stroke: rgb(155 231 255 / 0.4); stroke-width: 1.1; stroke-dasharray: 0.18 2.05; }
 .wd-ping__scanline { fill: none; stroke: #7ff3e4; stroke-width: 0.35; }
@@ -4720,3 +4720,352 @@ html.wd-lite .wd-hero:not(.is-awake, :hover) :is(.wd-hero-cubewrap *, .wd-hero__
 /* stack logos only brighten in turn; no scaling, so they stay fixed to their wall */
 @keyframes wd-logo-glow { 0%, 60%, 100% { opacity: 0.78; } 14% { opacity: 1; } }
 .wd-hero-cube .wd-body--hex .wd-stack__logo { animation-name: wd-logo-glow !important; transform: none !important; }
+
+
+/* ===== brand tints. Every blue the site paints with is one of these; each keeps its own
+   lightness and strength, and takes its hue from the primary once a primary token is set. */
+:root {
+  --pb1: rgb(70 80 122);
+  --pb2: rgb(46 61 130);
+  --pb3: rgb(47 102 245);
+  --pb4: rgb(96 64 230);
+  --pb5: rgb(140 170 255);
+  --pb6: rgb(169 188 255);
+  --pb7: rgb(157 180 255);
+  --pb8: rgb(120 160 255);
+  --pb9: rgb(170 195 255);
+  --pb10: rgb(91 140 255);
+  --pb11: rgb(36 80 216);
+  --pb12: rgb(150 180 255);
+  --pb13: rgb(74 125 255);
+  --pb14: rgb(31 67 184);
+  --pb15: rgb(28 58 168);
+  --pb16: rgb(58 42 154);
+  --pb17: rgb(185 208 255);
+  --pb18: rgb(170 200 255);
+  --pb19: rgb(143 176 255);
+  --pb20: rgb(90 140 255);
+  --pb21: rgb(140 175 255);
+  --pb22: rgb(150 185 255);
+  --pb23: rgb(160 190 255);
+  --pb24: rgb(185 204 255);
+  --pb25: rgb(170 198 255);
+  --pb26: rgb(175 202 255);
+  --pb27: rgb(60 80 230);
+  --pb28: rgb(126 162 255);
+  --pb29: rgb(111 155 255);
+  --pg1: rgb(44 73 180);
+  --pg2: rgb(19 31 92);
+  --pg3: rgb(126 166 255);
+  --pg4: rgb(49 96 214);
+  --pg5: rgb(35 70 163);
+  --pg6: rgb(51 80 184);
+  --pg7: rgb(26 42 116);
+  --pg8: rgb(15 26 82);
+  --pg9: rgb(27 42 114);
+  --pg10: rgb(22 34 95);
+  --pg11: rgb(15 24 72);
+  --pg12: rgb(47 102 245);
+  --nb1: rgb(10 18 48);
+  --nb2: rgb(19 29 73);
+  --nb3: rgb(14 24 64);
+  --nb4: rgb(35 48 107);
+  --nb5: rgb(24 36 90);
+  --nb6: rgb(4 6 26);
+  --nb7: rgb(8 13 38);
+  --nb8: rgb(23 33 80);
+  --nb9: rgb(11 17 48);
+  --nb10: rgb(6 10 34);
+  --nb11: rgb(3 5 26);
+  --nb12: rgb(8 13 40);
+  --nb13: rgb(9 14 40);
+  --nb14: rgb(5 8 26);
+  --nb15: rgb(9 14 41);
+  --nb16: rgb(7 11 34);
+  --nb17: rgb(20 40 120);
+  --nb18: rgb(10 20 80);
+  --nb19: rgb(12 20 56);
+  --nb20: rgb(11 22 64);
+  --nb21: rgb(3 5 20);
+  --nb22: rgb(12 19 52);
+  --nb23: rgb(8 12 38);
+  --nb24: rgb(0 2 14);
+  --nb25: rgb(13 22 64);
+  --nb26: rgb(16 24 58);
+  --nb27: rgb(7 10 30);
+  --nb28: rgb(4 7 24);
+  --nb29: rgb(3 5 18);
+  --nb30: rgb(11 20 54);
+  --nb31: rgb(20 30 70);
+  --nb32: rgb(0 0 8);
+  --nb33: rgb(8 13 42);
+  --nb34: rgb(0 0 10);
+  --nb35: rgb(2 4 26);
+  --nb36: rgb(6 10 32);
+  --nb37: rgb(10 16 48);
+  --nb38: rgb(7 16 48);
+  --nb39: rgb(2 3 12);
+  --nb40: rgb(10 17 54);
+  --nb41: rgb(8 13 44);
+  --nb42: rgb(5 8 34);
+  --pgdot: #b9ccff;
+}
+html[data-tt*="primary-"] {
+  --pgdot: oklch(from var(--web) 0.848 0.074 h);
+  --pg1: oklch(from var(--web) 0.452 0.173 h);
+  --pg3: oklch(from var(--web) 0.734 0.137 h);
+  --pg4: oklch(from var(--web) 0.527 0.189 h);
+  --pg5: oklch(from var(--web) 0.428 0.156 h);
+  --pg6: oklch(from var(--web) 0.472 0.168 h);
+  --pg12: oklch(from var(--web) 0.563 0.222 h);
+  --pb1: oklch(from var(--web) 0.442 0.070 h);
+  --pb2: oklch(from var(--web) 0.387 0.117 h);
+  --pb3: oklch(from var(--web) 0.563 0.222 h);
+  --pb4: oklch(from var(--web) 0.516 0.234 h);
+  --pb5: oklch(from var(--web) 0.750 0.128 h);
+  --pb6: oklch(from var(--web) 0.805 0.098 h);
+  --pb7: oklch(from var(--web) 0.781 0.111 h);
+  --pb8: oklch(from var(--web) 0.718 0.146 h);
+  --pb9: oklch(from var(--web) 0.820 0.089 h);
+  --pb10: oklch(from var(--web) 0.662 0.179 h);
+  --pb11: oklch(from var(--web) 0.494 0.213 h);
+  --pb12: oklch(from var(--web) 0.777 0.113 h);
+  --pb13: oklch(from var(--web) 0.625 0.201 h);
+  --pb14: oklch(from var(--web) 0.439 0.189 h);
+  --pb15: oklch(from var(--web) 0.406 0.179 h);
+  --pb16: oklch(from var(--web) 0.383 0.172 h);
+  --pb17: oklch(from var(--web) 0.856 0.070 h);
+  --pb18: oklch(from var(--web) 0.830 0.084 h);
+  --pb19: oklch(from var(--web) 0.764 0.120 h);
+  --pb20: oklch(from var(--web) 0.662 0.179 h);
+  --pb21: oklch(from var(--web) 0.760 0.122 h);
+  --pb22: oklch(from var(--web) 0.787 0.107 h);
+  --pb23: oklch(from var(--web) 0.803 0.098 h);
+  --pb24: oklch(from var(--web) 0.848 0.074 h);
+  --pb25: oklch(from var(--web) 0.826 0.086 h);
+  --pb26: oklch(from var(--web) 0.838 0.080 h);
+  --pb27: oklch(from var(--web) 0.516 0.225 h);
+  --pb28: oklch(from var(--web) 0.725 0.142 h);
+  --pb29: oklch(from var(--web) 0.703 0.155 h);
+}
+
+/* ===== theme string: the tokens listed in <html data-tt="…"> restyle the site.
+   Same token names as the token site's schema; a field with no token keeps the site's look. */
+html[data-tt~="primary-red-600"] { --web: var(--color-red-600); --ring: var(--color-red-600); }
+html.dark[data-tt~="primary-red-600"] { --web: var(--color-red-500); --ring: var(--color-red-400); }
+html[data-tt~="primary-orange-600"] { --web: var(--color-orange-600); --ring: var(--color-orange-600); }
+html.dark[data-tt~="primary-orange-600"] { --web: var(--color-orange-500); --ring: var(--color-orange-400); }
+html[data-tt~="primary-amber-600"] { --web: var(--color-amber-600); --ring: var(--color-amber-600); }
+html.dark[data-tt~="primary-amber-600"] { --web: var(--color-amber-500); --ring: var(--color-amber-400); }
+html[data-tt~="primary-green-600"] { --web: var(--color-green-600); --ring: var(--color-green-600); }
+html.dark[data-tt~="primary-green-600"] { --web: var(--color-green-500); --ring: var(--color-green-400); }
+html[data-tt~="primary-emerald-600"] { --web: var(--color-emerald-600); --ring: var(--color-emerald-600); }
+html.dark[data-tt~="primary-emerald-600"] { --web: var(--color-emerald-500); --ring: var(--color-emerald-400); }
+html[data-tt~="primary-teal-600"] { --web: var(--color-teal-600); --ring: var(--color-teal-600); }
+html.dark[data-tt~="primary-teal-600"] { --web: var(--color-teal-500); --ring: var(--color-teal-400); }
+html[data-tt~="primary-cyan-600"] { --web: var(--color-cyan-600); --ring: var(--color-cyan-600); }
+html.dark[data-tt~="primary-cyan-600"] { --web: var(--color-cyan-500); --ring: var(--color-cyan-400); }
+html[data-tt~="primary-sky-600"] { --web: var(--color-sky-600); --ring: var(--color-sky-600); }
+html.dark[data-tt~="primary-sky-600"] { --web: var(--color-sky-500); --ring: var(--color-sky-400); }
+html[data-tt~="primary-blue-600"] { --web: var(--color-blue-600); --ring: var(--color-blue-600); }
+html.dark[data-tt~="primary-blue-600"] { --web: var(--color-blue-500); --ring: var(--color-blue-400); }
+html[data-tt~="primary-indigo-600"] { --web: var(--color-indigo-600); --ring: var(--color-indigo-600); }
+html.dark[data-tt~="primary-indigo-600"] { --web: var(--color-indigo-500); --ring: var(--color-indigo-400); }
+html[data-tt~="primary-violet-600"] { --web: var(--color-violet-600); --ring: var(--color-violet-600); }
+html.dark[data-tt~="primary-violet-600"] { --web: var(--color-violet-500); --ring: var(--color-violet-400); }
+html[data-tt~="primary-purple-600"] { --web: var(--color-purple-600); --ring: var(--color-purple-600); }
+html.dark[data-tt~="primary-purple-600"] { --web: var(--color-purple-500); --ring: var(--color-purple-400); }
+html[data-tt~="primary-fuchsia-600"] { --web: var(--color-fuchsia-600); --ring: var(--color-fuchsia-600); }
+html.dark[data-tt~="primary-fuchsia-600"] { --web: var(--color-fuchsia-500); --ring: var(--color-fuchsia-400); }
+html[data-tt~="primary-pink-600"] { --web: var(--color-pink-600); --ring: var(--color-pink-600); }
+html.dark[data-tt~="primary-pink-600"] { --web: var(--color-pink-500); --ring: var(--color-pink-400); }
+html[data-tt~="primary-rose-600"] { --web: var(--color-rose-600); --ring: var(--color-rose-600); }
+html.dark[data-tt~="primary-rose-600"] { --web: var(--color-rose-500); --ring: var(--color-rose-400); }
+html[data-tt~="base-slate"] { --ink: var(--color-slate-950); --background: #fff; --foreground: var(--color-slate-950); --muted: var(--color-slate-100); --muted-foreground: var(--color-slate-700); --popover: #fff; --popover-foreground: var(--color-slate-950); --card: #fff; --card-foreground: var(--color-slate-950); --border: var(--color-slate-200); --input: var(--color-slate-300); --accent: var(--color-slate-100); --accent-foreground: var(--color-slate-900); }
+html.dark[data-tt~="base-slate"] { --background: var(--color-slate-950); --foreground: var(--color-slate-50); --muted: var(--color-slate-800); --muted-foreground: var(--color-slate-300); --popover: var(--color-slate-950); --popover-foreground: var(--color-slate-50); --card: var(--color-slate-900); --card-foreground: var(--color-slate-50); --border: var(--color-slate-800); --input: var(--color-slate-700); --accent: var(--color-slate-800); --accent-foreground: var(--color-slate-50); }
+html.dark[data-tt~="base-slate"] body { background: radial-gradient(90rem 50rem at 85% -10%, color-mix(in oklab, var(--web) 16%, transparent), transparent 60%), var(--color-slate-950); }
+html[data-tt~="base-gray"] { --ink: var(--color-gray-950); --background: #fff; --foreground: var(--color-gray-950); --muted: var(--color-gray-100); --muted-foreground: var(--color-gray-700); --popover: #fff; --popover-foreground: var(--color-gray-950); --card: #fff; --card-foreground: var(--color-gray-950); --border: var(--color-gray-200); --input: var(--color-gray-300); --accent: var(--color-gray-100); --accent-foreground: var(--color-gray-900); }
+html.dark[data-tt~="base-gray"] { --background: var(--color-gray-950); --foreground: var(--color-gray-50); --muted: var(--color-gray-800); --muted-foreground: var(--color-gray-300); --popover: var(--color-gray-950); --popover-foreground: var(--color-gray-50); --card: var(--color-gray-900); --card-foreground: var(--color-gray-50); --border: var(--color-gray-800); --input: var(--color-gray-700); --accent: var(--color-gray-800); --accent-foreground: var(--color-gray-50); }
+html.dark[data-tt~="base-gray"] body { background: radial-gradient(90rem 50rem at 85% -10%, color-mix(in oklab, var(--web) 16%, transparent), transparent 60%), var(--color-gray-950); }
+html[data-tt~="base-zinc"] { --ink: var(--color-zinc-950); --background: #fff; --foreground: var(--color-zinc-950); --muted: var(--color-zinc-100); --muted-foreground: var(--color-zinc-700); --popover: #fff; --popover-foreground: var(--color-zinc-950); --card: #fff; --card-foreground: var(--color-zinc-950); --border: var(--color-zinc-200); --input: var(--color-zinc-300); --accent: var(--color-zinc-100); --accent-foreground: var(--color-zinc-900); }
+html.dark[data-tt~="base-zinc"] { --background: var(--color-zinc-950); --foreground: var(--color-zinc-50); --muted: var(--color-zinc-800); --muted-foreground: var(--color-zinc-300); --popover: var(--color-zinc-950); --popover-foreground: var(--color-zinc-50); --card: var(--color-zinc-900); --card-foreground: var(--color-zinc-50); --border: var(--color-zinc-800); --input: var(--color-zinc-700); --accent: var(--color-zinc-800); --accent-foreground: var(--color-zinc-50); }
+html.dark[data-tt~="base-zinc"] body { background: radial-gradient(90rem 50rem at 85% -10%, color-mix(in oklab, var(--web) 16%, transparent), transparent 60%), var(--color-zinc-950); }
+html:not([data-tt*="base-"]), html[data-tt~="base-neutral"] { --ink: var(--color-neutral-950); --background: #fff; --foreground: var(--color-neutral-950); --muted: var(--color-neutral-100); --muted-foreground: var(--color-neutral-700); --popover: #fff; --popover-foreground: var(--color-neutral-950); --card: #fff; --card-foreground: var(--color-neutral-950); --border: var(--color-neutral-200); --input: var(--color-neutral-300); --accent: var(--color-neutral-100); --accent-foreground: var(--color-neutral-900); }
+html.dark:not([data-tt*="base-"]), html.dark[data-tt~="base-neutral"] { --background: var(--color-neutral-950); --foreground: var(--color-neutral-50); --muted: var(--color-neutral-800); --muted-foreground: var(--color-neutral-300); --popover: var(--color-neutral-950); --popover-foreground: var(--color-neutral-50); --card: var(--color-neutral-900); --card-foreground: var(--color-neutral-50); --border: var(--color-neutral-800); --input: var(--color-neutral-700); --accent: var(--color-neutral-800); --accent-foreground: var(--color-neutral-50); }
+html.dark:not([data-tt*="base-"]) body, html.dark[data-tt~="base-neutral"] body { background: radial-gradient(90rem 50rem at 85% -10%, color-mix(in oklab, var(--web) 16%, transparent), transparent 60%), var(--color-neutral-950); }
+html[data-tt~="base-stone"] { --ink: var(--color-stone-950); --background: #fff; --foreground: var(--color-stone-950); --muted: var(--color-stone-100); --muted-foreground: var(--color-stone-700); --popover: #fff; --popover-foreground: var(--color-stone-950); --card: #fff; --card-foreground: var(--color-stone-950); --border: var(--color-stone-200); --input: var(--color-stone-300); --accent: var(--color-stone-100); --accent-foreground: var(--color-stone-900); }
+html.dark[data-tt~="base-stone"] { --background: var(--color-stone-950); --foreground: var(--color-stone-50); --muted: var(--color-stone-800); --muted-foreground: var(--color-stone-300); --popover: var(--color-stone-950); --popover-foreground: var(--color-stone-50); --card: var(--color-stone-900); --card-foreground: var(--color-stone-50); --border: var(--color-stone-800); --input: var(--color-stone-700); --accent: var(--color-stone-800); --accent-foreground: var(--color-stone-50); }
+html.dark[data-tt~="base-stone"] body { background: radial-gradient(90rem 50rem at 85% -10%, color-mix(in oklab, var(--web) 16%, transparent), transparent 60%), var(--color-stone-950); }
+/* dark surfaces: every navy the site paints with keeps its own lightness and takes its
+   colour from the chosen base */
+html[data-tt~="base-slate"] { --base-ref: var(--color-slate-800); }
+html[data-tt~="base-gray"] { --base-ref: var(--color-gray-800); }
+html[data-tt~="base-zinc"] { --base-ref: var(--color-zinc-800); }
+html:not([data-tt*="base-"]), html[data-tt~="base-neutral"] { --base-ref: var(--color-neutral-800); }
+html[data-tt~="base-stone"] { --base-ref: var(--color-stone-800); }
+/* every base but the original navy re-derives the dark surfaces; with no base token the site is neutral */
+html:not([data-tt~="base-navy"]) {
+  --nb1: oklch(from var(--base-ref) 0.195 c h);
+  --nb2: oklch(from var(--base-ref) 0.251 c h);
+  --nb3: oklch(from var(--base-ref) 0.228 c h);
+  --nb4: oklch(from var(--base-ref) 0.334 c h);
+  --nb5: oklch(from var(--base-ref) 0.286 c h);
+  --nb6: oklch(from var(--base-ref) 0.135 c h);
+  --nb7: oklch(from var(--base-ref) 0.172 c h);
+  --nb8: oklch(from var(--base-ref) 0.269 c h);
+  --nb9: oklch(from var(--base-ref) 0.194 c h);
+  --nb10: oklch(from var(--base-ref) 0.158 c h);
+  --nb11: oklch(from var(--base-ref) 0.130 c h);
+  --nb12: oklch(from var(--base-ref) 0.173 c h);
+  --nb13: oklch(from var(--base-ref) 0.177 c h);
+  --nb14: oklch(from var(--base-ref) 0.143 c h);
+  --nb15: oklch(from var(--base-ref) 0.178 c h);
+  --nb16: oklch(from var(--base-ref) 0.162 c h);
+  --nb17: oklch(from var(--base-ref) 0.321 c h);
+  --nb18: oklch(from var(--base-ref) 0.234 c h);
+  --nb19: oklch(from var(--base-ref) 0.209 c h);
+  --nb20: oklch(from var(--base-ref) 0.221 c h);
+  --nb21: oklch(from var(--base-ref) 0.123 c h);
+  --nb22: oklch(from var(--base-ref) 0.203 c h);
+  --nb23: oklch(from var(--base-ref) 0.169 c h);
+  --nb24: oklch(from var(--base-ref) 0.093 c h);
+  --nb25: oklch(from var(--base-ref) 0.223 c h);
+  --nb26: oklch(from var(--base-ref) 0.224 c h);
+  --nb27: oklch(from var(--base-ref) 0.155 c h);
+  --nb28: oklch(from var(--base-ref) 0.137 c h);
+  --nb29: oklch(from var(--base-ref) 0.121 c h);
+  --nb30: oklch(from var(--base-ref) 0.207 c h);
+  --nb31: oklch(from var(--base-ref) 0.252 c h);
+  --nb32: oklch(from var(--base-ref) 0.061 c h);
+  --nb33: oklch(from var(--base-ref) 0.175 c h);
+  --nb34: oklch(from var(--base-ref) 0.065 c h);
+  --nb35: oklch(from var(--base-ref) 0.124 c h);
+  --nb36: oklch(from var(--base-ref) 0.156 c h);
+  --nb37: oklch(from var(--base-ref) 0.190 c h);
+  --nb38: oklch(from var(--base-ref) 0.188 c h);
+  --nb39: oklch(from var(--base-ref) 0.103 c h);
+  --nb40: oklch(from var(--base-ref) 0.199 c h);
+  --nb41: oklch(from var(--base-ref) 0.177 c h);
+  --nb42: oklch(from var(--base-ref) 0.151 c h);
+  --pg2: oklch(from var(--base-ref) 0.274 c h);
+  --pg7: oklch(from var(--base-ref) 0.324 c h);
+  --pg8: oklch(from var(--base-ref) 0.251 c h);
+  --pg9: oklch(from var(--base-ref) 0.322 c h);
+  --pg10: oklch(from var(--base-ref) 0.285 c h);
+  --pg11: oklch(from var(--base-ref) 0.236 c h);
+}
+/* colour harmonies: the three accents are placed on the wheel from the primary's hue */
+html[data-tt~="harmony-complementary"] { --go: oklch(from var(--web) l c calc(h + 180)); --zap: oklch(from var(--web) calc(l + 0.16) c h); --ca: oklch(from var(--web) calc(l * 0.82) c calc(h + 180)); }
+html[data-tt~="harmony-analogous"] { --go: oklch(from var(--web) l c calc(h + 30)); --zap: oklch(from var(--web) l c calc(h - 30)); --ca: oklch(from var(--web) l c calc(h + 60)); }
+html[data-tt~="harmony-triadic"] { --go: oklch(from var(--web) l c calc(h + 120)); --zap: oklch(from var(--web) l c calc(h + 240)); --ca: oklch(from var(--web) calc(l * 0.82) c calc(h + 120)); }
+html[data-tt~="harmony-split"] { --go: oklch(from var(--web) l c calc(h + 150)); --zap: oklch(from var(--web) l c calc(h + 210)); --ca: oklch(from var(--web) calc(l * 0.82) c h); }
+html[data-tt~="harmony-tetradic"] { --go: oklch(from var(--web) l c calc(h + 90)); --zap: oklch(from var(--web) l c calc(h + 180)); --ca: oklch(from var(--web) l c calc(h + 270)); }
+html[data-tt~="harmony-monochrome"] { --go: oklch(from var(--web) calc(l + 0.16) c h); --zap: oklch(from var(--web) calc(l + 0.28) calc(c * 0.7) h); --ca: oklch(from var(--web) calc(l * 0.72) c h); }
+html[data-tt~="ink-soft"] { --foreground: #2b3458; --muted-foreground: #5d678f; }
+html.dark[data-tt~="ink-soft"] { --foreground: #cfd6f2; --muted-foreground: #8f9bc8; }
+html[data-tt~="ink-strong"] { --foreground: #00040f; --muted-foreground: #2f3860; }
+html.dark[data-tt~="ink-strong"] { --foreground: #ffffff; --muted-foreground: #cdd6f7; }
+html[data-tt~="hcolor-primary"] :is(h2, h3) { color: var(--web) !important; }
+html[data-tt~="hcolor-muted"] :is(h2, h3) { color: var(--muted-foreground) !important; }
+html[data-tt~="hcolor-gradient"] :is(h2, h3) { background-image: linear-gradient(90deg, var(--web), var(--go)) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+html[data-tt~="sel-primary"] ::selection { background: var(--web); color: #fff; }
+html[data-tt~="sel-secondary"] ::selection { background: var(--ca); color: #fff; }
+html[data-tt~="sel-inverse"] ::selection { background: var(--foreground); color: var(--background); }
+html[data-tt~="font-serif"] { --brand-font: Georgia, 'Iowan Old Style', 'Times New Roman', serif; }
+html[data-tt~="font-mono"] { --brand-font: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+html[data-tt~="fs-sm"] { font-size: 93.75%; }
+html[data-tt~="fs-lg"] { font-size: 106.25%; }
+html[data-tt~="fs-xl"] { font-size: 112.5%; }
+/* text size scales everything measured in rem; hold the page's width where it was */
+html[data-tt~="fs-sm"] .wd-wrap { max-width: calc(90rem / 0.9375); }
+html[data-tt~="fs-lg"] .wd-wrap { max-width: calc(90rem / 1.0625); }
+html[data-tt~="fs-xl"] .wd-wrap { max-width: calc(90rem / 1.125); }
+html[data-tt~="lh-tight"] :is(p, li, dd) { line-height: 1.3 !important; }
+html[data-tt~="lh-snug"] :is(p, li, dd) { line-height: 1.45 !important; }
+html[data-tt~="lh-relaxed"] :is(p, li, dd) { line-height: 1.75 !important; }
+html[data-tt~="lh-loose"] :is(p, li, dd) { line-height: 1.95 !important; }
+html[data-tt~="hw-400"] :is(h1, h2, h3, .wd-display) { font-weight: 400 !important; }
+html[data-tt~="hw-500"] :is(h1, h2, h3, .wd-display) { font-weight: 500 !important; }
+html[data-tt~="htrack-tighter"] :is(h1, h2, h3, .wd-display) { letter-spacing: -0.05em !important; }
+html[data-tt~="htrack-normal"] :is(h1, h2, h3, .wd-display) { letter-spacing: 0 !important; }
+html[data-tt~="htrack-wide"] :is(h1, h2, h3, .wd-display) { letter-spacing: 0.04em !important; }
+html[data-tt~="hcase-upper"] :is(h1, h2, h3, .wd-display) { text-transform: uppercase !important; }
+html[data-tt~="hcase-caps"] :is(h1, h2, h3, .wd-display) { font-variant-caps: small-caps !important; }
+html[data-tt~="hcase-title"] :is(h1, h2, h3, .wd-display) { text-transform: capitalize !important; }
+html[data-tt~="border-radius-0"] { --border-radius: 0rem; }
+html[data-tt~="border-radius-dot-25"] { --border-radius: 0.25rem; }
+html[data-tt~="border-radius-dot-50"] { --border-radius: 0.5rem; }
+html[data-tt~="border-radius-dot-75"] { --border-radius: 0.75rem; }
+html[data-tt~="border-radius-1"] { --border-radius: 1rem; }
+html[data-tt~="density-compact"] { --spacing: 0.21rem; }
+html[data-tt~="density-comfy"] { --spacing: 0.285rem; }
+html[data-tt~="density-roomy"] { --spacing: 0.32rem; }
+html[data-tt~="focus-thick"] :focus-visible { outline: 3px solid var(--ring) !important; outline-offset: 0 !important; }
+html[data-tt~="focus-offset"] :focus-visible { outline: 2px solid var(--ring) !important; outline-offset: 4px !important; }
+html[data-tt~="focus-glow"] :focus-visible { outline: 2px solid var(--ring) !important; outline-offset: 1px !important; box-shadow: 0 0 0 6px color-mix(in oklab, var(--ring) 35%, transparent) !important; }
+html[data-tt~="sbar-thin"] { scrollbar-width: thin; }
+html[data-tt~="sbar-accent"] { scrollbar-color: var(--web) transparent; }
+html[data-tt~="sbar-hidden"] { scrollbar-width: none; }
+
+/* the setting cells on the Design page */
+.wd-svcpage__items > li.wd-svcpage__set { justify-content: flex-start; padding: 1.25rem; }
+@media (min-width: 1024px) { .wd-svcpage__items > li.wd-svcpage__set { padding: 1.5rem 1.75rem; } }
+.wd-svcpage__set > h3, .wd-svcpage__set > .wd-svcpage__text { padding-right: 3.5rem; }
+.wd-tstr__fields { display: grid; gap: 0.8rem; margin-top: 1rem; min-width: 0; }
+.wd-tstr__row { display: grid; gap: 0.3rem; min-width: 0; }
+.wd-tstr__name { font-size: 0.75rem; font-weight: 500; color: var(--muted-foreground); }
+.wd-tstr__string { display: block; width: 100%; padding: 0.6rem 0.75rem; resize: vertical; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.8125rem; line-height: 1.55; color: var(--go); background: var(--card); border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent); border-radius: var(--border-radius); }
+.dark .wd-tstr__string { background: #070b22; }
+.wd-tstr__string:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.wd-tstr__opts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
+.wd-tchip { padding: 0.28rem 0.6rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.2; color: var(--muted-foreground); background: transparent; border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); border-radius: var(--border-radius); cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
+.wd-tchip:hover { color: var(--foreground); border-color: color-mix(in oklab, var(--foreground) 36%, transparent); }
+.wd-tchip[aria-pressed="true"] { color: #fff; background: var(--web); border-color: var(--web); }
+.wd-tchip:disabled { opacity: 0.45; cursor: default; }
+.wd-swatch { width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid rgb(255 255 255 / 0.25); border-radius: var(--border-radius); cursor: pointer; }
+.wd-swatch[aria-pressed="true"] { outline: 2px solid var(--foreground); outline-offset: 2px; }
+
+/* ===== service page: cells that can be picked. The picked cell's topic fills the left column. */
+.wd-svcpage__items > li.is-pick { cursor: pointer; transition: background-color 0.25s ease, box-shadow 0.25s ease; }
+.wd-svcpage__items > li.is-pick.is-on { background-color: color-mix(in oklab, var(--web) 12%, transparent); box-shadow: inset 0 2px 0 var(--go); }
+.wd-svcpage__items > li.is-pick.is-on .wd-svcpage__n { -webkit-text-stroke-color: color-mix(in oklab, var(--go) 70%, transparent); }
+.wd-svcpage__items > li.is-pick.is-on .wd-solid { transform: translateY(-0.35rem); }
+.wd-svcpage__items > li.is-pick.is-on .wd-solid .on { opacity: 0.9; }
+.wd-svcpage__items > li.is-pick:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; }
+.wd-svcpage__topic { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; font-size: 0.875rem; font-weight: 600; color: var(--go); }
+.wd-svcpage__points { display: grid; gap: 0.45rem; margin: 1.1rem 0 0; padding: 0; list-style: none; max-width: 34rem; }
+.wd-svcpage__points > li { position: relative; padding-left: 1.35rem; font-size: 1rem; line-height: 1.45; }
+.wd-svcpage__points > li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.6rem; height: 2px; background: var(--go); }
+@keyframes wd-detail-in { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .wd-svcpage__detail { animation: wd-detail-in 0.3s ease both; } }
+
+/* marks used by the per-cell drawings */
+.wd-face__art .fa-t { font-family: var(--brand-font); font-weight: 700; font-size: 5.2px; letter-spacing: -0.02em; fill: var(--foreground); }
+.wd-face__art .fa-dim { opacity: 0.55; }
+/* the left column keeps one height as cells are picked, so the page does not jump */
+@media (min-width: 1024px) { .wd-svcpage__detail { min-height: 20.25rem; } }
+
+/* ===== Design face: the graph panel is a carousel. Each drawing slides in from the right,
+   and the marks under the panel show which of the five is up. */
+@keyframes wd-graph-in { from { opacity: 0; transform: translateX(2.4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .wd-face__art .fa-graph { animation: wd-graph-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; } }
+.wd-face__art .fa-page { fill: color-mix(in oklab, var(--foreground) 22%, transparent); transition: fill 0.3s ease; }
+.wd-face__art .fa-page.is-on { fill: var(--go); }
+
+/* fan blades in the GPU drawing */
+.wd-face__art .fa-spin { transform-box: fill-box; transform-origin: 50% 50%; }
+@keyframes wd-fa-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) { .wd-face.is-on .fa-spin { animation: wd-fa-spin 1.4s linear infinite; } }
+.wd-svcpage__items > li.wd-svcpage__wide.is-pick.is-on { box-shadow: inset 0 2px 0 var(--go); }
+
+/* ===== the cube begins its turn to the other side: every turning piece starts half a cycle in.
+   Both ends of that half cycle are the head-on pose, so nothing else has to change. */
+.wd-hero-cube .wd-body--cube.is-on :is(.wd-body__faces > :is(.t, .l, .r), .wd-turn) { animation-delay: -8s; }
+
+/* ===== Development stack: both slabs, and the drawing on top, turn the same way */
+.wd-hero-cube .wd-body--hex.is-on .wd-layer--back :is(.t, .l, .f, .r), .wd-hero-cube .wd-body--hex.is-on .wd-turn--r { animation-direction: normal; }
+
+/* ===== Development stack, drawn like the cube: each slab has a heading and its place in
+   the stack, and three large tiles on a wall, the mark above its name. */
+.wd-stack__head { font-family: var(--brand-font); font-weight: 700; font-size: 3.5px; letter-spacing: -0.03em; fill: var(--foreground); }
+.wd-hero-cube .wd-stack__label { font-size: 2.15px; letter-spacing: 0; }

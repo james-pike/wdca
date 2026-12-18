@@ -134,36 +134,36 @@ export const Shapes = component$<{ items: Shape[]; mode?: 'scene' | 'scene-on' }
  * an offset grid on top, a fine square grid on the left, tight rows on the
  * right. The "-on" set is what a face shows while the pointer is on it.
  */
-const DEFS = `<radialGradient id="wdg-ball" cx="0.36" cy="0.3" r="0.8"><stop offset="0" stop-color="#2c49b4"/><stop offset="0.5" stop-color="#131f5c"/><stop offset="1" stop-color="#060a22"/></radialGradient>
-<radialGradient id="wdg-ballshade" cx="0.36" cy="0.3" r="0.78"><stop offset="0.55" stop-color="#02030c" stop-opacity="0"/><stop offset="1" stop-color="#02030c" stop-opacity="0.72"/></radialGradient>
-<radialGradient id="wdg-ballrim" cx="0.5" cy="0.5" r="0.5"><stop offset="0.86" stop-color="#7ea6ff" stop-opacity="0"/><stop offset="1" stop-color="#7ea6ff" stop-opacity="0.38"/></radialGradient>
+const DEFS = `<radialGradient id="wdg-ball" cx="0.36" cy="0.3" r="0.8"><stop offset="0" style="stop-color:var(--pg1)"/><stop offset="0.5" style="stop-color:var(--pg2)"/><stop offset="1" style="stop-color:var(--nb10)"/></radialGradient>
+<radialGradient id="wdg-ballshade" cx="0.36" cy="0.3" r="0.78"><stop offset="0.55" style="stop-color:var(--nb39)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--nb39)" stop-opacity="0.72"/></radialGradient>
+<radialGradient id="wdg-ballrim" cx="0.5" cy="0.5" r="0.5"><stop offset="0.86" style="stop-color:var(--pg3)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--pg3)" stop-opacity="0.38"/></radialGradient>
 <radialGradient id="wdg-ballshine" cx="0.3" cy="0.22" r="0.26"><stop offset="0" stop-color="#dfe8ff" stop-opacity="0.34"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient>
 <radialGradient id="wdg-ballfade" cx="0.36" cy="0.3" r="0.8"><stop offset="0.2" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0.15"/></radialGradient>
 <mask id="wdm-ball"><circle cx="50" cy="51" r="45" fill="url(#wdg-ballfade)"/></mask>
 <clipPath id="wdc-ball"><circle cx="50" cy="51" r="45"/></clipPath>
-<pattern id="wdd-ball" width="0.53" height="0.53" patternUnits="userSpaceOnUse"><circle cx="0.265" cy="0.265" r="0.08" fill="#b9ccff"/></pattern>
-<linearGradient id="wdg-bw" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3160d6"/><stop offset="1" stop-color="#2346a3"/></linearGradient>
+<pattern id="wdd-ball" width="0.53" height="0.53" patternUnits="userSpaceOnUse"><circle cx="0.265" cy="0.265" r="0.08" style="fill:var(--pgdot)"/></pattern>
+<linearGradient id="wdg-bw" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color:var(--pg4)"/><stop offset="1" style="stop-color:var(--pg5)"/></linearGradient>
 <linearGradient id="wdg-bd" x1="1" y1="0" x2="0.65" y2="1"><stop offset="0" stop-color="#d7dff8"/><stop offset="1" stop-color="#aab7e2"/></linearGradient>
 <linearGradient id="wdg-bc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bb2e3c"/><stop offset="1" stop-color="#8f1f2e"/></linearGradient>
 <linearGradient id="wdg-brand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></linearGradient>
 <linearGradient id="wdg-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="wdgs-t1"/><stop offset="1" class="wdgs-t2"/></linearGradient>
 <linearGradient id="wdg-l" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" class="wdgs-l1"/><stop offset="1" class="wdgs-l2"/></linearGradient>
 <linearGradient id="wdg-r" x1="0" y1="0" x2="-0.25" y2="1"><stop offset="0" class="wdgs-r1"/><stop offset="1" class="wdgs-r2"/></linearGradient>
-<pattern id="wdd-ct" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(0.896 0.458 -0.896 0.458 50 5)"><circle cx="0.75" cy="0.75" r="0.3" fill="#b9ccff"/></pattern>
-<pattern id="wdd-cl" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.5116 0 1 7 27)"><circle cx="0.75" cy="0.75" r="0.24" fill="#b9ccff"/></pattern>
-<pattern id="wdd-cr" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.5116 0 1 50 49)"><circle cx="0.75" cy="0.75" r="0.24" fill="#b9ccff"/></pattern>
-<linearGradient id="wdg-xt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3350b8"/><stop offset="0.55" stop-color="#1a2a74"/><stop offset="1" stop-color="#0f1a52"/></linearGradient>
-<linearGradient id="wdg-xl" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#1b2a72"/><stop offset="1" stop-color="#0a1136"/></linearGradient>
-<linearGradient id="wdg-xf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16225f"/><stop offset="1" stop-color="#080d2c"/></linearGradient>
-<linearGradient id="wdg-xr" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0f1848"/><stop offset="1" stop-color="#050822"/></linearGradient>
+<pattern id="wdd-ct" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(0.896 0.458 -0.896 0.458 50 5)"><circle cx="0.75" cy="0.75" r="0.3" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-cl" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.5116 0 1 7 27)"><circle cx="0.75" cy="0.75" r="0.24" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-cr" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.5116 0 1 50 49)"><circle cx="0.75" cy="0.75" r="0.24" style="fill:var(--pgdot)"/></pattern>
+<linearGradient id="wdg-xt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pg6)"/><stop offset="0.55" style="stop-color:var(--pg7)"/><stop offset="1" style="stop-color:var(--pg8)"/></linearGradient>
+<linearGradient id="wdg-xl" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" style="stop-color:var(--pg9)"/><stop offset="1" style="stop-color:var(--nb40)"/></linearGradient>
+<linearGradient id="wdg-xf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pg10)"/><stop offset="1" style="stop-color:var(--nb41)"/></linearGradient>
+<linearGradient id="wdg-xr" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" style="stop-color:var(--pg11)"/><stop offset="1" style="stop-color:var(--nb42)"/></linearGradient>
 <linearGradient id="wdg-xa0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2b53a" stop-opacity="0.75"/><stop offset="1" stop-color="#f2b53a" stop-opacity="0.2"/></linearGradient>
-<linearGradient id="wdg-xa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f66f5" stop-opacity="0.85"/><stop offset="1" stop-color="#2f66f5" stop-opacity="0.25"/></linearGradient>
+<linearGradient id="wdg-xa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pg12)" stop-opacity="0.85"/><stop offset="1" style="stop-color:var(--pg12)" stop-opacity="0.25"/></linearGradient>
 <linearGradient id="wdg-xa2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0c4" stop-opacity="0.7"/><stop offset="1" stop-color="#3fd0c4" stop-opacity="0.18"/></linearGradient>
-<pattern id="wdd-ct2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(0.8958 0.2812 -0.8958 0.2812 50 10.5)"><circle cx="0.265" cy="0.265" r="0.09" fill="#b9ccff"/></pattern>
-<pattern id="wdd-cl2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.3140 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.075" fill="#b9ccff"/></pattern>
-<pattern id="wdd-cr2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.3140 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.075" fill="#b9ccff"/></pattern>
-<pattern id="wdd-hl" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.8667 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.08" fill="#b9ccff"/></pattern>
-<pattern id="wdd-hr" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.8667 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.08" fill="#b9ccff"/></pattern>
+<pattern id="wdd-ct2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(0.8958 0.2812 -0.8958 0.2812 50 10.5)"><circle cx="0.265" cy="0.265" r="0.09" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-cl2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.3140 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.075" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-cr2" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.3140 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.075" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-hl" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0.8667 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.08" style="fill:var(--pgdot)"/></pattern>
+<pattern id="wdd-hr" width="0.53" height="0.53" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -0.8667 0 1 0 0)"><circle cx="0.265" cy="0.265" r="0.08" style="fill:var(--pgdot)"/></pattern>
 <pattern id="wdd-t" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="matrix(0.89 0.455 -0.89 0.455 0 0)"><circle cx="0.5" cy="0.5" r="0.28" class="wdd-1"/><circle cx="1.5" cy="1.5" r="0.28" class="wdd-1"/></pattern>
 <pattern id="wdd-l" width="1.3" height="1.3" patternUnits="userSpaceOnUse" patternTransform="matrix(0.89 0.455 0 1 0 0)"><circle cx="0.65" cy="0.65" r="0.235" class="wdd-2"/></pattern>
 <pattern id="wdd-r" width="1.7" height="0.95" patternUnits="userSpaceOnUse" patternTransform="matrix(0.89 -0.455 0 1 0 0)"><circle cx="0.45" cy="0.475" r="0.224" class="wdd-3"/></pattern>

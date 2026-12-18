@@ -37,6 +37,15 @@ const HEADLINES: [string, 'form' | 'light' | 'depth' | 'motion'][][] = [
   [['Ask', 'motion'], ['answer', 'light'], ['limit', 'form'], ['review', 'depth']],
 ];
 
+/* The bold line under the headline, one per service. Kept short enough to stay on one line. */
+const SUBTITLES = [
+  'Brands and pages people enjoy using.',
+  'Sites, stores and tools, built to last.',
+  'The right visitors, found and kept.',
+  'Fast, backed up and looked after.',
+  'Assistants that help, within limits.',
+];
+
 export const Hero = component$(() => {
   const tab = useContext(ServiceTabContext);
   return (
@@ -71,8 +80,7 @@ export const Hero = component$(() => {
             ))}
           </h1>
           <p class="wd-hero__sub mt-6 max-w-xl text-lg">
-            <strong>webdev.ca is a design studio for the web.</strong>{' '}
-            <span class="wd-hero__sub2">One Canadian team, from sketch to server.</span>
+            <strong>{SUBTITLES[tab.value ?? 0] ?? SUBTITLES[0]}</strong>
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href="#start" class={cn(buttonVariants({ look: 'primary', size: 'lg' }), 'wd-cta px-7')}>

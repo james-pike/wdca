@@ -14,6 +14,8 @@ export default component$(() => {
         <meta charset="utf-8" />
         <link rel="manifest" href="/manifest.json" />
         <RouterHead />
+        {/* saved theme tokens go on <html> before the first paint, so a restyled page never flashes the default */}
+        <script dangerouslySetInnerHTML="try{var t=localStorage.getItem('wd-tokens');if(t)document.documentElement.setAttribute('data-tt',t)}catch(e){}" />
       </head>
       <body lang="en">
         {/* Dark (midnight blue) is the brand default; the header toggle
