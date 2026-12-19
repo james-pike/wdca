@@ -5069,3 +5069,15 @@ html[data-tt~="sbar-hidden"] { scrollbar-width: none; }
    the stack, and three large tiles on a wall, the mark above its name. */
 .wd-stack__head { font-family: var(--brand-font); font-weight: 700; font-size: 3.5px; letter-spacing: -0.03em; fill: var(--foreground); }
 .wd-hero-cube .wd-stack__label { font-size: 2.15px; letter-spacing: 0; }
+
+/* ===== tablets in portrait: the symbol stays inside the page margin. It grows from its
+   right edge towards the headline, so nothing runs off the side. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wd-hero-cubewrap { transform: scale(1.1); transform-origin: 100% 45%; }
+  .wd-body--ball { transform: scale(0.94); transform-origin: 100% 50%; transform-box: view-box; }
+}
+/* tablets in landscape and small laptops: the same, the symbol pulled in from the right edge */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wd-hero-cubewrap { translate: -1.25rem 0; }
+  .wd-body--ball { transform: scale(0.9); transform-origin: 100% 50%; transform-box: view-box; }
+}
