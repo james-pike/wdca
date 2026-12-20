@@ -304,7 +304,7 @@ export const ServicePanel = component$<{ active: number }>(({ active }) => {
               <span class="wd-tick" aria-hidden="true" />
               {onFeature ? s.feature?.title : s.items[picked][0]}
             </p>
-            <h2 class="wd-svcpage__lead">{detail.lead}</h2>
+            <h2 data-lines="2" class="wd-svcpage__lead">{detail.lead}</h2>
             <p class="wd-svcpage__body mt-3 text-muted-foreground">{detail.body}</p>
             <ul class="wd-svcpage__points">
               {detail.points.map((point) => (
@@ -314,7 +314,7 @@ export const ServicePanel = component$<{ active: number }>(({ active }) => {
           </div>
         ) : (
           <>
-            <h2 class="wd-svcpage__lead">{s.lead}</h2>
+            <h2 data-lines="2" class="wd-svcpage__lead">{s.lead}</h2>
             <p class="wd-svcpage__body mt-3 text-muted-foreground">{s.body}</p>
           </>
         )}

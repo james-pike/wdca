@@ -41,7 +41,7 @@ export const ThemeCells = component$(() => {
 
   return (
     <>
-      <li key="string" class="wd-svcpage__set">
+      <li key="string" class="wd-svcpage__set sm:col-span-2">
         <span class="wd-svcpage__n" aria-hidden="true">1</span>
         <h3 class="flex items-center gap-2 font-bold">
           <span class="wd-tick" aria-hidden="true" />

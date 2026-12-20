@@ -2367,7 +2367,7 @@ body {
 .wd-worktab[aria-pressed='true'] { color: var(--foreground); }
 .wd-worktab[aria-pressed='true']::after { transform: scaleX(1); }
 .wd-worktab:focus-visible { outline: 2px solid var(--go); outline-offset: -2px; }
-.wd-workgrid { display: grid; gap: 0.75rem; padding: 0.75rem; }
+.wd-workgrid { display: grid; gap: var(--tray); padding: var(--tray); }
 .wd-workgrid[hidden] { display: none; }
 @media (min-width: 640px) { .wd-workgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .wd-workgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -4977,9 +4977,9 @@ html[data-tt~="fs-sm"] { font-size: 93.75%; }
 html[data-tt~="fs-lg"] { font-size: 106.25%; }
 html[data-tt~="fs-xl"] { font-size: 112.5%; }
 /* text size scales everything measured in rem; hold the page's width where it was */
-html[data-tt~="fs-sm"] .wd-wrap { max-width: calc(90rem / 0.9375); }
-html[data-tt~="fs-lg"] .wd-wrap { max-width: calc(90rem / 1.0625); }
-html[data-tt~="fs-xl"] .wd-wrap { max-width: calc(90rem / 1.125); }
+html[data-tt~="fs-sm"] .wd-wrap { max-width: calc(var(--wrap, 90rem) / 0.9375); }
+html[data-tt~="fs-lg"] .wd-wrap { max-width: calc(var(--wrap, 90rem) / 1.0625); }
+html[data-tt~="fs-xl"] .wd-wrap { max-width: calc(var(--wrap, 90rem) / 1.125); }
 html[data-tt~="lh-tight"] :is(p, li, dd) { line-height: 1.3 !important; }
 html[data-tt~="lh-snug"] :is(p, li, dd) { line-height: 1.45 !important; }
 html[data-tt~="lh-relaxed"] :is(p, li, dd) { line-height: 1.75 !important; }
@@ -5078,6 +5078,249 @@ html[data-tt~="sbar-hidden"] { scrollbar-width: none; }
 }
 /* tablets in landscape and small laptops: the same, the symbol pulled in from the right edge */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .wd-hero-cubewrap { translate: -1.25rem 0; }
+  .wd-hero-cubewrap { translate: -1.25rem 1rem; }
   .wd-body--ball { transform: scale(0.9); transform-origin: 100% 50%; transform-box: view-box; }
 }
+
+/* ===== font options, sized alike. Each typeface is scaled by the height of its lower-case
+   letters to match the site's own face, whatever font the device supplies for it. Serif faces
+   run small, so they are brought up to full height. Monospace letters are the same height but
+   about a seventh wider, which cannot be removed without making them look small; where that
+   extra width pushes text past a line cap, fit-lines.ts steps that text down. */
+html[data-tt~="font-serif"] { font-size-adjust: 0.56; }
+html[data-tt~="font-mono"] { font-size-adjust: 0.56; }
+
+/* ===== desktop: the symbol sat about 2rem above the middle of the hero text; it is lowered
+   so the two share a centre line. */
+@media (min-width: 1280px) { .wd-hero-cubewrap { translate: 0 2rem; } }
+
+/* ===== service pages, layered like What we build: the page is a padded tray, and the write-up
+   and each cell are separate cards with the same gap between and around them, so the content
+   floats inside the box instead of filling it edge to edge. */
+.wd-svcbox .wd-svcpage { gap: var(--tray); padding: var(--tray); background: none; }
+.wd-svcbox .wd-svcpage > .wd-svcpage__items { gap: var(--tray); background: none; }
+.wd-svcbox .wd-svcpage > :not(.wd-svcpage__items), .wd-svcbox .wd-svcpage__items > li {
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.dark .wd-svcbox .wd-svcpage > :not(.wd-svcpage__items), .dark .wd-svcbox .wd-svcpage__items > li {
+  border-color: rgb(from var(--pb8) r g b / 0.13);
+  box-shadow: inset 0 1px 0 rgb(from var(--pb11) r g b / 0.08);
+}
+.wd-svcbox .wd-svcpage__items > li.is-pick:hover { border-color: color-mix(in oklab, var(--go) 45%, transparent); }
+.wd-svcbox .wd-svcpage__items > li.is-pick.is-on { border-color: color-mix(in oklab, var(--go) 55%, transparent); box-shadow: inset 0 2px 0 var(--go); }
+
+/* ===== more tokens. Same scheme as above: one attribute selector per token. */
+/* colour */
+html[data-tt~="accent-quiet"] { --go: color-mix(in oklab, var(--web) 35%, var(--muted-foreground)); --zap: var(--muted-foreground); --ca: color-mix(in oklab, var(--web) 60%, var(--muted-foreground)); }
+html[data-tt~="accent-loud"] :is(.wd-tick, .wd-cta) { filter: saturate(1.5) brightness(1.1); }
+html[data-tt~="accent-loud"] { --pgdot: var(--go); }
+html[data-tt~="hcolor-accent"] :is(h2, h3) { color: var(--go) !important; }
+html[data-tt~="hcolor-warm"] :is(h2, h3) { color: var(--zap) !important; }
+html[data-tt~="hcolor-spectrum"] :is(h2, h3) { background-image: linear-gradient(90deg, var(--web), var(--go), var(--zap), var(--ca)) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; }
+html[data-tt~="sel-accent"] ::selection { background: var(--go); color: #04121a; }
+/* type */
+html[data-tt~="font-system"] { --brand-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; font-size-adjust: 0.56; }
+html[data-tt~="font-rounded"] { --brand-font: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Quicksand, Nunito, 'Arial Rounded MT Bold', system-ui, sans-serif; font-size-adjust: 0.56; }
+html[data-tt~="font-slab"] { --brand-font: Rockwell, 'Roboto Slab', 'DejaVu Serif', 'Courier Prime', Cambria, serif; font-size-adjust: 0.56; }
+html[data-tt~="fs-xs"] { font-size: 87.5%; }
+html[data-tt~="fs-xs"] .wd-wrap { max-width: calc(var(--wrap, 90rem) / 0.875); }
+html[data-tt~="track-tight"] :is(p, li, dd) { letter-spacing: -0.015em; }
+html[data-tt~="track-wide"] :is(p, li, dd) { letter-spacing: 0.03em; }
+html[data-tt~="para-justify"] main p { text-align: justify; hyphens: auto; }
+html[data-tt~="para-balance"] main :is(p, h2, h3) { text-wrap: balance; }
+/* headings */
+html[data-tt~="hfont-serif"] :is(h1, h2, h3, .wd-display) { font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif !important; font-size-adjust: 0.56; }
+html[data-tt~="hfont-slab"] :is(h1, h2, h3, .wd-display) { font-family: Rockwell, 'Roboto Slab', 'DejaVu Serif', Cambria, serif !important; font-size-adjust: 0.56; }
+html[data-tt~="hfont-mono"] :is(h1, h2, h3, .wd-display) { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace !important; font-size-adjust: 0.56; }
+html[data-tt~="hstyle-italic"] :is(h1, h2, h3, .wd-display) { font-style: italic !important; }
+html[data-tt~="hstyle-underline"] :is(h2, h3) { text-decoration: underline; text-decoration-color: var(--go); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+html[data-tt~="hstyle-outline"] :is(h2, h3) { color: transparent !important; -webkit-text-stroke: 0.035em var(--foreground); }
+html[data-tt~="htrack-wider"] :is(h1, h2, h3, .wd-display) { letter-spacing: 0.1em !important; }
+html[data-tt~="hcase-lower"] :is(h1, h2, h3, .wd-display) { text-transform: lowercase !important; }
+/* shape and space */
+html[data-tt~="border-radius-1-dot-5"] { --border-radius: 1.5rem; }
+html[data-tt~="btn-pill"] :is(.wd-cta, a[class*="rounded"], button[class*="rounded"], .wd-tchip) { border-radius: 999px !important; clip-path: none !important; }
+html[data-tt~="btn-square"] :is(.wd-cta, a[class*="rounded"], button[class*="rounded"], .wd-tchip) { border-radius: 0 !important; clip-path: none !important; }
+html[data-tt~="width-narrow"] { --wrap: 72rem; }
+html[data-tt~="width-wide"] { --wrap: 104rem; }
+html[data-tt~="width-full"] { --wrap: 100vw; }
+html[data-tt*="width-"] .wd-wrap { max-width: var(--wrap); }
+html[data-tt*="width-"][data-tt~="fs-xs"] .wd-wrap { max-width: calc(var(--wrap) / 0.875); }
+html[data-tt*="width-"][data-tt~="fs-sm"] .wd-wrap { max-width: calc(var(--wrap) / 0.9375); }
+html[data-tt*="width-"][data-tt~="fs-lg"] .wd-wrap { max-width: calc(var(--wrap) / 1.0625); }
+html[data-tt*="width-"][data-tt~="fs-xl"] .wd-wrap { max-width: calc(var(--wrap) / 1.125); }
+html[data-tt~="texture-off"] :is(.wd-svcbox .wd-svcpage > *, .wd-svcpage__items > li, .wd-svc, .wd-hero, .wd-hero::before, .wd-hero::after) { background-image: none !important; }
+/* motion */
+html[data-tt~="motion-off"] *, html[data-tt~="motion-off"] *::before, html[data-tt~="motion-off"] *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+html[data-tt~="motion-calm"] :is(.wd-hero-cubewrap, .wd-svcpage__art, .wd-workart) *, html[data-tt~="motion-calm"] .wd-hero__title .wd-w { animation-play-state: paused !important; }
+html[data-tt~="motion-calm"] :is(.wd-hero:hover .wd-hero-cubewrap, .wd-svcpage__art:hover, .wd-workart:hover) * { animation-play-state: running !important; }
+html[data-tt~="hover-instant"] * { transition-duration: 0s !important; }
+html[data-tt~="hover-slow"] * { transition-duration: 0.6s !important; }
+html[data-tt~="scroll-instant"] { scroll-behavior: auto !important; }
+/* details */
+html[data-tt~="focus-dashed"] :focus-visible { outline: 2px dashed var(--ring) !important; outline-offset: 3px !important; }
+html[data-tt~="link-underline"] :is(main, footer) a:not([class*="button"], .wd-cta, [class*="bg-"]) { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+html[data-tt~="link-accent"] :is(main, footer) a:not([class*="button"], .wd-cta, [class*="bg-"]) { color: var(--go); }
+html[data-tt~="cursor-cross"], html[data-tt~="cursor-cross"] :is(main, header, footer) { cursor: crosshair; }
+
+/* ===== What we build runs the full width of the page: the box no longer leaves a column
+   for the side drawing, which is dropped from this section, so each card is wider. */
+#work .wd-wrap > .wd-box { margin-right: 0; }
+#work .wd-rigs .wd-rig { display: none; }
+@media (min-width: 1024px) { .wd-workgrid { gap: var(--tray); padding: var(--tray); } }
+/* the setting cells size to their own content: the wide string cell is short, the rest as tall as their lists */
+.wd-svcpage__items:has(> .wd-svcpage__set) { grid-auto-rows: auto; }
+
+
+/* ===== What we build, rearranged. The tabs are the service tabs' size, each with a line
+   under its name. Each area lays its three pieces out its own way: a lead piece, shown in a
+   browser frame with a list of what it includes, and two supporting pieces set beside or
+   under it. Three arrangements (a, b, c) are shared between the five areas. */
+.wd-workstrip { border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.wd-workstrip .wd-worktab { color: inherit; font-size: inherit; }
+.wd-workstrip .wd-worktab::after { top: 0; bottom: auto; height: 2px; }
+.wd-workstrip .wd-svc[aria-pressed='true'] { background: linear-gradient(180deg, color-mix(in oklab, var(--web) 16%, transparent), transparent); }
+@media (min-width: 1024px) {
+  .wd-workstrip .wd-svc { padding: 1.15rem 1.25rem 1.2rem; }
+  .wd-workstrip .wd-svc__name { font-size: 1.2rem; }
+  .wd-workstrip .wd-svc__sub { font-size: 0.875rem; }
+}
+.wd-workcard { display: flex; flex-direction: column; height: 100%; --acc: var(--go); }
+.wd-workcard.is-p1 { --acc: var(--zap); }
+.wd-workcard.is-p2 { --acc: var(--web); }
+.wd-workcard::before { background: var(--acc); }
+.wd-workcard:hover { border-color: color-mix(in oklab, var(--acc) 45%, transparent); }
+.wd-workcard__kind { color: var(--acc); }
+.wd-workcard__pic { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.wd-workcard__body { display: flex; flex: 1; flex-direction: column; padding: 1.25rem; min-width: 0; }
+.wd-workcard__text { margin-top: 0.5rem; flex: 1; font-size: 0.875rem; color: var(--muted-foreground); }
+.wd-workcard__points { margin-top: 0.9rem; display: grid; gap: 0.4rem; font-size: 0.875rem; }
+.wd-workcard__points li { position: relative; padding-left: 1.4rem; }
+.wd-workcard__points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 0.7rem; height: 2px; background: var(--acc); }
+/* the lead piece's browser frame */
+.wd-workchrome { display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.75rem; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: color-mix(in oklab, var(--foreground) 4%, transparent); }
+.wd-workchrome i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ca); }
+.wd-workchrome i:nth-child(2) { background: var(--zap); }
+.wd-workchrome i:nth-child(3) { background: var(--go); }
+.wd-workchrome span { margin-left: 0.5rem; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.15rem 0.6rem; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.6875rem; color: var(--muted-foreground); }
+.wd-workcard.is-lead .wd-workcard__title { font-size: 1.75rem; }
+.wd-workcard.is-lead .wd-workcard__text { flex: 0 0 auto; font-size: 0.9375rem; }
+.wd-workcard.is-lead .wd-workcard__tags { margin-top: auto; }
+.wd-workcard.is-lead .wd-workcard__points { margin-bottom: 1rem; }
+@media (min-width: 1024px) {
+  .wd-workgrid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  /* a piece laid on its side: picture and words next to each other */
+  .wd-workgrid.is-a :is(.is-p1, .is-p2), .wd-workgrid.is-b .is-p0, .wd-workgrid.is-c :is(.is-p1, .is-p2) { flex-direction: row; }
+  .wd-workgrid :is(.is-p0, .is-p1, .is-p2) > .wd-workcard__pic { flex: none; }
+  .wd-workgrid.is-a :is(.is-p1, .is-p2) > .wd-workcard__pic, .wd-workgrid.is-c :is(.is-p1, .is-p2) > .wd-workcard__pic { width: 46%; border-right: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+  .wd-workgrid.is-b .is-p0 > .wd-workcard__pic { width: 50%; border-right: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+  .wd-workgrid.is-a :is(.is-p1, .is-p2) .wd-workart, .wd-workgrid.is-b .is-p0 .wd-workart, .wd-workgrid.is-c :is(.is-p1, .is-p2) .wd-workart { flex: 1; aspect-ratio: auto; min-height: 11rem; border-bottom: 0; }
+  /* a: the lead fills the left, two pieces stack on the right */
+  .wd-workgrid.is-a .is-p0 { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .wd-workgrid.is-a .is-p1 { grid-column: 8 / 13; grid-row: 1; }
+  .wd-workgrid.is-a .is-p2 { grid-column: 8 / 13; grid-row: 2; }
+  /* b: the lead runs across the top, two pieces sit under it with their pictures below the words */
+  .wd-workgrid.is-b .is-p0 { grid-column: 1 / 13; }
+  .wd-workgrid.is-b .is-p1 { grid-column: 1 / 7; flex-direction: column-reverse; }
+  .wd-workgrid.is-b .is-p2 { grid-column: 7 / 13; flex-direction: column-reverse; }
+  .wd-workgrid.is-b :is(.is-p1, .is-p2) .wd-workart { aspect-ratio: 120 / 44; border-bottom: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+  .wd-workgrid.is-b .is-p0 .wd-workcard__body { padding: 1.75rem; justify-content: center; }
+  /* c: the lead stands tall on the right, two pieces run wide on the left, the second with its picture on the far side */
+  .wd-workgrid.is-c .is-p0 { grid-column: 8 / 13; grid-row: 1 / 3; }
+  .wd-workgrid.is-c .is-p1 { grid-column: 1 / 8; grid-row: 1; }
+  .wd-workgrid.is-c .is-p2 { grid-column: 1 / 8; grid-row: 2; flex-direction: row-reverse; }
+  .wd-workgrid.is-c .is-p2 > .wd-workcard__pic { border-right: 0; border-left: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+}
+/* the area tabs keep the old tab class for its hooks, not its look */
+.wd-workstrip { overflow: clip; }
+.wd-workstrip .wd-worktab { white-space: normal; margin: 0; }
+.wd-workstrip .wd-worktab::after { left: 0; right: 0; width: auto; }
+.wd-workstrip .wd-svc__sub { font-family: inherit; font-weight: 400; letter-spacing: 0; color: var(--muted-foreground); }
+
+/* ===== the hero's opening is a page of its own. The headline, subtitle, button and the
+   symbol sit in one bordered panel that hangs from the header, the way a service page hangs
+   from its tabs; the services box follows it with the same gap the pages use inside. */
+.wd-hero > .wd-wrap { padding-top: 0; row-gap: var(--tray); }
+.wd-hero > .wd-wrap::before {
+  content: ''; grid-area: 1 / 1 / 3 / -1; align-self: stretch; z-index: 0; pointer-events: none;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); border-top: 0;
+  background:
+    radial-gradient(circle at 0 0, color-mix(in oklab, var(--foreground) 9%, transparent) 0.45px, transparent 0.9px) 0 0 / 6px 6px,
+    linear-gradient(180deg, color-mix(in oklab, var(--foreground) 2%, color-mix(in oklab, var(--background) 35%, transparent)), color-mix(in oklab, var(--foreground) 4%, color-mix(in oklab, var(--background) 78%, transparent)));
+}
+.dark .wd-hero > .wd-wrap::before {
+  border-color: rgb(from var(--pb8) r g b / 0.16);
+  box-shadow: inset 0 -1px 0 rgb(from var(--pb11) r g b / 0.08), 0 30px 60px -40px rgb(0 0 0 / 0.8);
+}
+/* positioned, so the words are drawn over the panel and not under it */
+.wd-hero > .wd-wrap > div:first-child { grid-area: 1 / 1; position: relative; padding: 2.5rem 1.25rem 0; }
+.wd-hero > .wd-wrap > .wd-hero-cubewrap { grid-area: 2 / 1; margin: -1.5rem 0 0.5rem; }
+.wd-hero > .wd-wrap > .wd-svcbox { grid-row: 3; }
+@media (min-width: 768px) {
+  .wd-hero > .wd-wrap::before { grid-area: 1 / 1 / 2 / -1; }
+  .wd-hero > .wd-wrap > div:first-child { padding: 4rem 0 3rem 2rem; }
+  .wd-hero > .wd-wrap > .wd-hero-cubewrap { grid-area: 1 / 2; margin: 0 1.5rem 0 0; }
+  .wd-hero > .wd-wrap > .wd-svcbox { grid-row: 2; }
+}
+/* from here the symbol is placed by its own offsets, so it leaves the grid; the text column
+   is given the height the symbol needs, and the panel takes that height */
+@media (min-width: 1024px) {
+  .wd-hero > .wd-wrap > .wd-hero-cubewrap { grid-area: auto; margin: 0; }
+  .wd-hero > .wd-wrap > div:first-child { padding: 2rem 0 2rem 2.5rem; min-height: 35rem; justify-content: center; }
+}
+@media (min-width: 1280px) {
+  .wd-hero > .wd-wrap > div:first-child { min-height: 38.5rem; }
+  .wd-hero-cubewrap { translate: -1.5rem 2rem; }
+  .wd-hero .wd-body--ball { transform: scale(0.9); transform-origin: 60% 50%; transform-box: view-box; }
+}
+@media (max-width: 767px) { .wd-hero .wd-body--ball { transform: scale(0.9); transform-origin: 50% 50%; transform-box: view-box; } }
+html[data-tt~="texture-off"] .wd-hero > .wd-wrap::before { background-image: none !important; }
+
+/* ===== the hero panel is a tray, like a service page: a gap all round inside it, and the
+   words and the symbol each on a card of their own. It also stands clear of the header. */
+.wd-hero > .wd-wrap { padding-top: var(--tray); column-gap: var(--tray); }
+.wd-hero > .wd-wrap::before { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); background: none; }
+.dark .wd-hero > .wd-wrap::before { border-top-color: rgb(from var(--pb8) r g b / 0.16); background: rgb(from var(--nb27, #000) r g b / 0.35); }
+.wd-hero > .wd-wrap > div:first-child, .wd-hero > .wd-wrap::after {
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background:
+    radial-gradient(circle at 0 0, color-mix(in oklab, var(--foreground) 9%, transparent) 0.45px, transparent 0.9px) 0 0 / 6px 6px,
+    linear-gradient(180deg, color-mix(in oklab, var(--foreground) 3%, color-mix(in oklab, var(--background) 40%, transparent)), color-mix(in oklab, var(--foreground) 5%, color-mix(in oklab, var(--background) 80%, transparent)));
+}
+.dark .wd-hero > .wd-wrap > div:first-child, .dark .wd-hero > .wd-wrap::after { border-color: rgb(from var(--pb8) r g b / 0.13); box-shadow: inset 0 1px 0 rgb(from var(--pb11) r g b / 0.08); }
+.wd-hero > .wd-wrap::after { content: ''; grid-area: 2 / 1; align-self: stretch; margin: var(--tray); pointer-events: none; }
+.wd-hero > .wd-wrap > div:first-child { margin: var(--tray) var(--tray) 0; padding: 1.75rem 1.25rem; }
+.wd-hero > .wd-wrap > .wd-hero-cubewrap { margin: 0.25rem 0 var(--tray); }
+@media (min-width: 768px) {
+  .wd-hero > .wd-wrap::after { grid-area: 1 / 2; margin: var(--tray) var(--tray) var(--tray) 0; }
+  .wd-hero > .wd-wrap > div:first-child { margin: var(--tray) 0 var(--tray) var(--tray); padding: 3rem 1rem 3rem 2rem; }
+  .wd-hero > .wd-wrap > .wd-hero-cubewrap { margin: 0 1.5rem 0 0; }
+}
+@media (min-width: 1024px) {
+  .wd-hero > .wd-wrap > div:first-child { padding: 2rem 1rem 2rem 2.5rem; min-height: 33.5rem; }
+  .wd-hero > .wd-wrap > .wd-hero-cubewrap { margin: 0; }
+}
+@media (min-width: 1280px) { .wd-hero > .wd-wrap > div:first-child { min-height: 37rem; } }
+html[data-tt~="texture-off"] :is(.wd-hero > .wd-wrap > div:first-child, .wd-hero > .wd-wrap::after) { background-image: none !important; }
+/* the text card keeps to its column, and the symbol to its card */
+.wd-hero > .wd-wrap > div:first-child { min-width: 0; }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wd-hero-cubewrap { transform: scale(0.96); transform-origin: 50% 45%; }
+  .wd-hero > .wd-wrap > .wd-hero-cubewrap { margin: 0 var(--tray) 0 0; }
+}
+@media (min-width: 1280px) { .wd-hero-cubewrap { translate: -1.5rem 3rem; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .wd-hero-cubewrap { translate: -1.5rem 1.75rem; } }
+
+/* ===== one measure for every tray gap on the site: the hero panel, the service pages and
+   What we build all space their cards by it. */
+:root { --tray: 0.3125rem; }
+@media (min-width: 1024px) { :root { --tray: 0.375rem; } }
+
+/* ===== the hero panel is attached to the header, as a page is to its tabs: no gap above it
+   and no line of its own on top; the header's bottom line is the only one between them. */
+.wd-hero > .wd-wrap { padding-top: 0; }
+.wd-hero > .wd-wrap::before, .dark .wd-hero > .wd-wrap::before { border-top: 0; }
+
+/* ===== phones: the hero has no Start a project button; the card ends after the subtitle. */
+@media (max-width: 767px) { .wd-hero > .wd-wrap > div:first-child > div:has(> .wd-cta) { display: none; } }

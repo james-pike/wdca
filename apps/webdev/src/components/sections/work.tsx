@@ -3,44 +3,55 @@ import { Shapes } from '../shapes';
 import { Rig } from '../rigs';
 
 /** What we build, by area. Each area is a tab with three kinds of project.
-    `shape` picks the drawing on the card. */
+    `shape` picks the drawing on the card, `layout` how the three pieces are arranged,
+    and the first piece of each area is the lead: it is drawn larger and lists `points`. */
 const AREAS = [
   {
     name: 'Marketing sites',
+    sub: 'Company, landing, news',
+    layout: 'a',
     cards: [
-      { title: 'Company websites', text: 'Clear pages about what you do, built so search engines and people both read them easily.', tags: ['Content', 'Search', 'Forms'], shape: 'page' },
+      { title: 'Company websites', points: ['Home, services, about and contact pages', 'Titles and descriptions written page by page', 'A contact form that reaches your inbox'], text: 'Clear pages about what you do, built so search engines and people both read them easily.', tags: ['Content', 'Search', 'Forms'], shape: 'page' },
       { title: 'Landing pages', text: 'One page for one offer, from the ad that brings people in to the form they fill out.', tags: ['Campaigns', 'Forms', 'Tracking'], shape: 'landing' },
       { title: 'News and articles', text: 'A place to publish that you can update yourself, with pages that load as fast as the rest.', tags: ['Editing', 'Categories', 'Feeds'], shape: 'article' },
     ],
   },
   {
     name: 'Ecommerce',
+    sub: 'Stores, checkout, catalogues',
+    layout: 'b',
     cards: [
-      { title: 'Online stores', text: 'A catalogue that is quick to browse, a cart that never loses an item, and a checkout built around how you get paid.', tags: ['Catalogue', 'Cart', 'Payments'], shape: 'grid' },
+      { title: 'Online stores', points: ['Product pages with photos, sizes and stock', 'A cart that keeps its items between visits', 'Orders sent to you by email as they arrive'], text: 'A catalogue that is quick to browse, a cart that never loses an item, and a checkout built around how you get paid.', tags: ['Catalogue', 'Cart', 'Payments'], shape: 'grid' },
       { title: 'Checkout and payments', text: 'A short checkout with Canadian taxes, shipping rates and the payment options your customers expect.', tags: ['Taxes', 'Shipping', 'Cards'], shape: 'checkout' },
       { title: 'Large catalogues', text: 'Search, filters and sizes that stay quick when the product list runs into the thousands.', tags: ['Search', 'Filters', 'Variants'], shape: 'catalog' },
     ],
   },
   {
     name: 'Apps and portals',
+    sub: 'Portals, panels, booking',
+    layout: 'c',
     cards: [
-      { title: 'Staff ordering portals', text: 'Sign-in sites where employees order uniforms or kit against an allowance, in English and French.', tags: ['Sign-in', 'Allowances', 'Bilingual'], shape: 'list' },
+      { title: 'Staff ordering portals', points: ['Each employee signs in to their own account', 'Orders counted against a yearly allowance', 'Every screen in English and French'], text: 'Sign-in sites where employees order uniforms or kit against an allowance, in English and French.', tags: ['Sign-in', 'Allowances', 'Bilingual'], shape: 'list' },
       { title: 'Order and invoice panels', text: 'One screen to move orders through production, send them to accounting and see what is owed.', tags: ['Orders', 'Invoicing', 'Reports'], shape: 'table' },
       { title: 'Booking sites', text: 'Dates, places and deposits in a few taps, with confirmations that land in the right inbox.', tags: ['Calendar', 'Deposits', 'Email'], shape: 'calendar' },
     ],
   },
   {
     name: '3D',
+    sub: 'Viewers, configurators, scenes',
+    layout: 'b',
     cards: [
-      { title: 'Product viewers', text: 'A product people can turn and look around in the browser, with no app to install.', tags: ['Models', 'Rotate', 'Zoom'], shape: 'viewer' },
+      { title: 'Product viewers', points: ['The product turns and zooms in the browser', 'Works on phones without an app', 'Loads after the rest of the page'], text: 'A product people can turn and look around in the browser, with no app to install.', tags: ['Models', 'Rotate', 'Zoom'], shape: 'viewer' },
       { title: 'Configurators', text: 'Pick a colour, a size or an option and see the product and its price change as you go.', tags: ['Options', 'Colours', 'Pricing'], shape: 'config' },
       { title: 'Interactive scenes', text: 'Shapes, light and motion drawn live on the page, like the ones on this site.', tags: ['Motion', 'Light', 'Depth'], shape: 'scene' },
     ],
   },
   {
     name: 'AI',
+    sub: 'Assistants, drafting, sorting',
+    layout: 'a',
     cards: [
-      { title: 'Site assistants', text: 'Answers to common questions, drawn only from your own pages, products and policies.', tags: ['Answers', 'Sources', 'Limits'], shape: 'chat' },
+      { title: 'Site assistants', points: ['Answers drawn only from your own pages', 'Says so when it does not know', 'Hands the conversation to a person on request'], text: 'Answers to common questions, drawn only from your own pages, products and policies.', tags: ['Answers', 'Sources', 'Limits'], shape: 'chat' },
       { title: 'Content drafting', text: 'First drafts of product copy and translations, with a person approving each one.', tags: ['Drafts', 'Translation', 'Approval'], shape: 'draft' },
       { title: 'Enquiry sorting', text: 'Incoming messages and orders read, labelled and sent to the right person.', tags: ['Inbox', 'Labels', 'Routing'], shape: 'sort' },
     ],
@@ -82,7 +93,6 @@ const WorkArt = component$<{ shape: string; n: number }>(({ shape, n }) => (
 
 export const Work = component$(() => {
   const area = useSignal(0);
-
   return (
     <section id="work" class="wd-section border-b">
       <Shapes items={[
@@ -101,36 +111,58 @@ export const Work = component$(() => {
         <p class="wd-lead">Five areas cover most of our work. Pick one to see what it includes.</p>
 
         <div class="wd-box wd-acc-ca wd-workbox mt-5">
-          <div class="wd-worktabs" role="group" aria-label="Areas of work">
+          <div class="wd-cells wd-svcstrip wd-workstrip grid" role="group" aria-label="Areas of work">
             {AREAS.map((a, i) => (
               <button
                 key={a.name}
                 type="button"
-                class="wd-worktab"
+                class="wd-svc wd-worktab"
                 aria-pressed={area.value === i}
                 onClick$={() => (area.value = i)}
               >
-                {a.name}
+                <span data-lines="1" class="wd-svc__name">
+                  <span class="wd-tick" aria-hidden="true" />
+                  {a.name}
+                </span>
+                <span class="wd-svc__sub">{a.sub}</span>
               </button>
             ))}
           </div>
           {AREAS.map((a, i) => (
-            <div key={a.name} class="wd-workgrid" hidden={area.value !== i}>
-              {a.cards.map((w, n) => (
-                <article key={w.title} class="wd-workcard flex h-full flex-col">
-                  <WorkArt shape={w.shape} n={n} />
-                  <div class="flex flex-1 flex-col p-5">
-                    <p class="wd-workcard__kind">{a.name}</p>
-                    <h3 class="wd-workcard__title">{w.title}</h3>
-                    <p class="mt-2 flex-1 text-sm text-muted-foreground">{w.text}</p>
-                    <ul class="wd-workcard__tags">
-                      {w.tags.map((t) => (
-                        <li key={t}>{t}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              ))}
+            <div key={a.name} class={`wd-workgrid is-${a.layout}`} hidden={area.value !== i}>
+              {a.cards.map((w, n) => {
+                const points = (w as { points?: string[] }).points;
+                return (
+                  <article key={w.title} class={['wd-workcard', `is-p${n}`, n === 0 && 'is-lead']}>
+                    <div class="wd-workcard__pic">
+                      {n === 0 && (
+                        <div class="wd-workchrome" aria-hidden="true">
+                          <i /><i /><i />
+                          <span>{`webdev.ca/work/${w.title.toLowerCase().replace(/ /g, '-')}`}</span>
+                        </div>
+                      )}
+                      <WorkArt shape={w.shape} n={n} />
+                    </div>
+                    <div class="wd-workcard__body">
+                      <p class="wd-workcard__kind">{a.name}</p>
+                      <h3 class="wd-workcard__title">{w.title}</h3>
+                      <p class="wd-workcard__text">{w.text}</p>
+                      {points && (
+                        <ul class="wd-workcard__points">
+                          {points.map((pt) => (
+                            <li key={pt}>{pt}</li>
+                          ))}
+                        </ul>
+                      )}
+                      <ul class="wd-workcard__tags">
+                        {w.tags.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ))}
         </div>

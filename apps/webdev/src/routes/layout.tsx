@@ -1,5 +1,6 @@
 import { component$, Slot, useContextProvider, useSignal, useVisibleTask$ } from '@builder.io/qwik';
 import { useLocation } from '@builder.io/qwik-city';
+import { watchLineCaps, watchSpeed } from '../components/fit-lines';
 import { Footer } from '../components/footer';
 import { Header } from '../components/header';
 import { MotionList } from '../components/motion-list';
@@ -14,6 +15,14 @@ export default component$(() => {
   // them, so only what is in view costs anything to draw.
   const loc = useLocation();
   // eslint-disable-next-line qwik/no-use-visible-task
+  // eslint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(
+    ({ cleanup }) => {
+      const stops = [watchLineCaps(), watchSpeed()];
+      cleanup(() => stops.forEach((stop) => stop()));
+    },
+    { strategy: 'document-ready' },
+  );
   useVisibleTask$(
     ({ track, cleanup }) => {
       track(() => loc.url.pathname);

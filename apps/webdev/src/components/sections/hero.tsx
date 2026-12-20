@@ -69,7 +69,7 @@ export const Hero = component$(() => {
       <div class="wd-wrap relative grid items-center gap-6 py-10 md:grid-cols-[1.15fr_0.85fr] md:py-16">
         <div>
           {/* Each word is set the way it reads: solid, lit, extruded, moving. */}
-          <h1 class={`wd-display wd-hero__title is-r${tab.value ?? 0} text-[2.6rem] sm:text-6xl lg:text-7xl`}>
+          <h1 data-lines="2" class={`wd-display wd-hero__title is-r${tab.value ?? 0} text-[2.6rem] sm:text-6xl lg:text-7xl`}>
             {(HEADLINES[tab.value ?? 0] ?? HEADLINES[0]).map(([word, look], n) => (
               <>
                 <span key={word} class={`wd-w wd-w--${look}`}>
@@ -79,7 +79,7 @@ export const Hero = component$(() => {
               </>
             ))}
           </h1>
-          <p class="wd-hero__sub mt-6 max-w-xl text-lg">
+          <p data-lines="1" class="wd-hero__sub mt-6 max-w-xl text-lg">
             <strong>{SUBTITLES[tab.value ?? 0] ?? SUBTITLES[0]}</strong>
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -110,7 +110,7 @@ export const Hero = component$(() => {
               }}
               onFocus$={() => (tab.value = i)}
             >
-              <span class="wd-svc__name">
+              <span data-lines="1" class="wd-svc__name">
                 <span class="wd-tick" aria-hidden="true" />
                 {sv.name}
               </span>
