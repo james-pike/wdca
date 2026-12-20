@@ -5324,3 +5324,16 @@ html[data-tt~="texture-off"] :is(.wd-hero > .wd-wrap > div:first-child, .wd-hero
 
 /* ===== phones: the hero has no Start a project button; the card ends after the subtitle. */
 @media (max-width: 767px) { .wd-hero > .wd-wrap > div:first-child > div:has(> .wd-cta) { display: none; } }
+
+/* ===== the hero's words and symbol share one card. The card is the wrap's ::after, laid
+   across both; the text column keeps its place and padding but has no card of its own. */
+.wd-hero > .wd-wrap > div:first-child, .dark .wd-hero > .wd-wrap > div:first-child { border-color: transparent; background: none; box-shadow: none; }
+.wd-hero > .wd-wrap::after { grid-area: 1 / 1 / 3 / -1; margin: var(--tray); }
+@media (min-width: 768px) { .wd-hero > .wd-wrap::after { grid-area: 1 / 1 / 2 / -1; margin: var(--tray); } }
+
+/* ===== phones: a narrower side margin for the whole site (was 1rem). The crop marks at
+   each section's corners move in with it. */
+@media (max-width: 639px) {
+  .wd-wrap { padding-inline: 0.5rem; }
+  .wd-section > .wd-wrap::before { inset-inline: 0.2rem; }
+}
