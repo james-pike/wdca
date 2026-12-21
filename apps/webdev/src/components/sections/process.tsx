@@ -1,4 +1,5 @@
 import { component$ } from '@builder.io/qwik';
+import { Wave } from '../wave';
 import { Shapes } from '../shapes';
 import { Rig } from '../rigs';
 
@@ -28,13 +29,14 @@ export const Process = component$(() => {
         <p class="wd-lead">Four steps, in this order, with something to look at after each one.</p>
         <ol class="wd-box wd-cells mt-5 grid sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([title, text], i) => (
-            <li key={title} class="p-5">
+            <li key={title} class="wd-wavehost p-5">
               <div class="flex items-start justify-between">
                 <span class={['wd-num', i === 2 && 'wd-num--zap', i === 3 && 'wd-num--ca']} aria-hidden="true">
                   {i + 1}
                 </span>
                 <i class={['wd-glyph', GLYPHS[i]]} aria-hidden="true" />
               </div>
+              <Wave k={[2, 10, 11, 8][i]} c={i} mode="strip" />
               <h3 class="mt-3 text-lg font-bold">{title}</h3>
               <p class="mt-1 text-sm text-muted-foreground">{text}</p>
             </li>

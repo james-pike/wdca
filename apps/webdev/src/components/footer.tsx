@@ -2,6 +2,7 @@ import { component$ } from '@builder.io/qwik';
 import { Separator } from '@qwik-ui/styled';
 import { PAGES, SECTIONS, SERVICES, SITE } from '../site';
 import { Logo } from './logo';
+import { Wave } from './wave';
 
 export const Footer = component$(() => {
   return (
@@ -11,6 +12,7 @@ export const Footer = component$(() => {
         <i />
         <i />
       </div>
+      <div class="wd-foot-wave wd-wave--strip"><Wave k={17} c={0} mode="fill" /></div>
       <div class="wd-wrap grid gap-6 py-8 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo height={30} />

@@ -1,4 +1,7 @@
 import { component$, useSignal } from '@builder.io/qwik';
+import { Wave } from '../wave';
+import { WorkDemo } from '../work-demos';
+import { Link } from '@builder.io/qwik-city';
 import { Shapes } from '../shapes';
 import { Rig } from '../rigs';
 
@@ -91,7 +94,8 @@ const WorkArt = component$<{ shape: string; n: number }>(({ shape, n }) => (
   </div>
 ));
 
-export const Work = component$(() => {
+/** `full` is the Work page: every area is laid out, one under another, with no tabs. */
+export const Work = component$<{ full?: boolean }>(({ full }) => {
   const area = useSignal(0);
   return (
     <section id="work" class="wd-section border-b">
@@ -108,10 +112,12 @@ export const Work = component$(() => {
       <Rig k="stack" side="right" />
       <div class="wd-wrap">
         <h2 class="wd-h2">What we build</h2>
-        <p class="wd-lead">Five areas cover most of our work. Pick one to see what it includes.</p>
+        <p class="wd-lead">
+          {full ? 'Five areas cover most of our work. Each is shown here with what it includes.' : 'Five areas cover most of our work. Pick one to see what it includes.'}
+        </p>
 
         <div class="wd-box wd-acc-ca wd-workbox mt-5">
-          <div class="wd-cells wd-svcstrip wd-workstrip grid" role="group" aria-label="Areas of work">
+          <div class="wd-cells wd-svcstrip wd-workstrip grid" role="group" aria-label="Areas of work" hidden={full}>
             {AREAS.map((a, i) => (
               <button
                 key={a.name}
@@ -129,22 +135,36 @@ export const Work = component$(() => {
             ))}
           </div>
           {AREAS.map((a, i) => (
-            <div key={a.name} class={`wd-workgrid is-${a.layout}`} hidden={area.value !== i}>
+            <div key={a.name} id={`work-${a.name.toLowerCase().replace(/ /g, '-')}`} class={['wd-workarea', full && 'is-full']} hidden={!full && area.value !== i}>
+              {full && (
+                <div class={`wd-faqgroup__head wd-workarea__head is-g${i % 4}`}>
+                  <span class="wd-faqgroup__n" aria-hidden="true">{`0${i + 1}`}</span>
+                  <h3 class="wd-faqgroup__title">{a.name}</h3>
+                  <Wave k={[10, 2, 8, 7, 0][i % 5]} c={i} mode="inline" />
+                  <span class="wd-faqgroup__count">{a.sub}</span>
+                </div>
+              )}
+            <div class={`wd-workgrid is-${a.layout}`}>
               {a.cards.map((w, n) => {
                 const points = (w as { points?: string[] }).points;
+                const real = w as { client?: string; shot?: string; alt?: string };
                 return (
                   <article key={w.title} class={['wd-workcard', `is-p${n}`, n === 0 && 'is-lead']}>
                     <div class="wd-workcard__pic">
                       {n === 0 && (
                         <div class="wd-workchrome" aria-hidden="true">
                           <i /><i /><i />
-                          <span>{`webdev.ca/work/${w.title.toLowerCase().replace(/ /g, '-')}`}</span>
+                          <span>{real.shot ? w.title : `sample.example/${w.title.toLowerCase().replace(/ /g, '-')}`}</span>
                         </div>
                       )}
-                      <WorkArt shape={w.shape} n={n} />
+                      {real.shot ? (
+                        <img class="wd-workshot" src={real.shot} alt={real.alt} width="1400" height="560" loading="lazy" decoding="async" />
+                      ) : (
+                        <WorkDemo title={w.title} />
+                      )}
                     </div>
                     <div class="wd-workcard__body">
-                      <p class="wd-workcard__kind">{a.name}</p>
+                      <p class="wd-workcard__kind">{real.client ?? a.name}</p>
                       <h3 class="wd-workcard__title">{w.title}</h3>
                       <p class="wd-workcard__text">{w.text}</p>
                       {points && (
@@ -164,8 +184,14 @@ export const Work = component$(() => {
                 );
               })}
             </div>
+            </div>
           ))}
         </div>
+        {!full && (
+          <Link href="/work/" class="wd-more">
+            See all five areas <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </div>
     </section>
   );

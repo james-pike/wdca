@@ -1,4 +1,5 @@
 import { Slot, component$ } from '@builder.io/qwik';
+import { Wave } from './wave';
 import { Shapes, type Shape } from './shapes';
 
 type Look = 'form' | 'light' | 'depth' | 'motion';
@@ -41,8 +42,9 @@ export const Cells = component$<{ title: string; lead?: string; items: [string, 
         <h2 class="wd-h2">{title}</h2>
         {lead && <p class="wd-lead">{lead}</p>}
         <ul class={['wd-box wd-cells wd-cycle wd-pagecells mt-5 grid sm:grid-cols-2', cols === 3 && 'lg:grid-cols-3']}>
-          {items.map(([name, text]) => (
-            <li key={name} class="p-5 lg:p-7">
+          {items.map(([name, text], n) => (
+            <li key={name} class="wd-wavehost p-5 lg:p-7">
+              <Wave k={[9, 6, 11, 1, 7, 5][n % 6] + (title.length % 3)} c={n} mode="side" />
               <h3 class="flex items-center gap-2">
                 <span class="wd-tick" aria-hidden="true" />
                 {name}
@@ -59,7 +61,8 @@ export const Cells = component$<{ title: string; lead?: string; items: [string, 
 /** The closing band: one line and the way on. */
 export const PageEnd = component$<{ title: string; href: string; action: string }>(({ title, href, action }) => (
   <section class="wd-section">
-    <div class="wd-wrap flex flex-wrap items-center justify-between gap-5">
+    <div class="wd-wrap wd-wavehost flex flex-wrap items-center justify-between gap-5">
+      <Wave k={7} c={1} mode="side" />
       <h2 class="wd-h2 max-w-2xl">{title}</h2>
       <a href={href} class="wd-pageend__cta">
         {action}

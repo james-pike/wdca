@@ -5337,3 +5337,481 @@ html[data-tt~="texture-off"] :is(.wd-hero > .wd-wrap > div:first-child, .wd-hero
   .wd-wrap { padding-inline: 0.5rem; }
   .wd-section > .wd-wrap::before { inset-inline: 0.2rem; }
 }
+
+/* ===== secondary and tertiary colours, picked by hand. They replace what the harmony gives
+   (--go and --zap). With either set, the page blends the theme colours: --mix-b and --mix-c
+   are the second and third stops after the primary, and the background glows, the buttons,
+   the selected tab's bar and gradient headings all use them. */
+html[data-tt~="secondary-red-600"] { --go: var(--color-red-600); } html.dark[data-tt~="secondary-red-600"] { --go: var(--color-red-400); }
+html[data-tt~="tertiary-red-600"] { --zap: var(--color-red-600); } html.dark[data-tt~="tertiary-red-600"] { --zap: var(--color-red-400); }
+html[data-tt~="secondary-orange-600"] { --go: var(--color-orange-600); } html.dark[data-tt~="secondary-orange-600"] { --go: var(--color-orange-400); }
+html[data-tt~="tertiary-orange-600"] { --zap: var(--color-orange-600); } html.dark[data-tt~="tertiary-orange-600"] { --zap: var(--color-orange-400); }
+html[data-tt~="secondary-amber-600"] { --go: var(--color-amber-600); } html.dark[data-tt~="secondary-amber-600"] { --go: var(--color-amber-400); }
+html[data-tt~="tertiary-amber-600"] { --zap: var(--color-amber-600); } html.dark[data-tt~="tertiary-amber-600"] { --zap: var(--color-amber-400); }
+html[data-tt~="secondary-green-600"] { --go: var(--color-green-600); } html.dark[data-tt~="secondary-green-600"] { --go: var(--color-green-400); }
+html[data-tt~="tertiary-green-600"] { --zap: var(--color-green-600); } html.dark[data-tt~="tertiary-green-600"] { --zap: var(--color-green-400); }
+html[data-tt~="secondary-emerald-600"] { --go: var(--color-emerald-600); } html.dark[data-tt~="secondary-emerald-600"] { --go: var(--color-emerald-400); }
+html[data-tt~="tertiary-emerald-600"] { --zap: var(--color-emerald-600); } html.dark[data-tt~="tertiary-emerald-600"] { --zap: var(--color-emerald-400); }
+html[data-tt~="secondary-teal-600"] { --go: var(--color-teal-600); } html.dark[data-tt~="secondary-teal-600"] { --go: var(--color-teal-400); }
+html[data-tt~="tertiary-teal-600"] { --zap: var(--color-teal-600); } html.dark[data-tt~="tertiary-teal-600"] { --zap: var(--color-teal-400); }
+html[data-tt~="secondary-cyan-600"] { --go: var(--color-cyan-600); } html.dark[data-tt~="secondary-cyan-600"] { --go: var(--color-cyan-400); }
+html[data-tt~="tertiary-cyan-600"] { --zap: var(--color-cyan-600); } html.dark[data-tt~="tertiary-cyan-600"] { --zap: var(--color-cyan-400); }
+html[data-tt~="secondary-sky-600"] { --go: var(--color-sky-600); } html.dark[data-tt~="secondary-sky-600"] { --go: var(--color-sky-400); }
+html[data-tt~="tertiary-sky-600"] { --zap: var(--color-sky-600); } html.dark[data-tt~="tertiary-sky-600"] { --zap: var(--color-sky-400); }
+html[data-tt~="secondary-blue-600"] { --go: var(--color-blue-600); } html.dark[data-tt~="secondary-blue-600"] { --go: var(--color-blue-400); }
+html[data-tt~="tertiary-blue-600"] { --zap: var(--color-blue-600); } html.dark[data-tt~="tertiary-blue-600"] { --zap: var(--color-blue-400); }
+html[data-tt~="secondary-indigo-600"] { --go: var(--color-indigo-600); } html.dark[data-tt~="secondary-indigo-600"] { --go: var(--color-indigo-400); }
+html[data-tt~="tertiary-indigo-600"] { --zap: var(--color-indigo-600); } html.dark[data-tt~="tertiary-indigo-600"] { --zap: var(--color-indigo-400); }
+html[data-tt~="secondary-violet-600"] { --go: var(--color-violet-600); } html.dark[data-tt~="secondary-violet-600"] { --go: var(--color-violet-400); }
+html[data-tt~="tertiary-violet-600"] { --zap: var(--color-violet-600); } html.dark[data-tt~="tertiary-violet-600"] { --zap: var(--color-violet-400); }
+html[data-tt~="secondary-purple-600"] { --go: var(--color-purple-600); } html.dark[data-tt~="secondary-purple-600"] { --go: var(--color-purple-400); }
+html[data-tt~="tertiary-purple-600"] { --zap: var(--color-purple-600); } html.dark[data-tt~="tertiary-purple-600"] { --zap: var(--color-purple-400); }
+html[data-tt~="secondary-fuchsia-600"] { --go: var(--color-fuchsia-600); } html.dark[data-tt~="secondary-fuchsia-600"] { --go: var(--color-fuchsia-400); }
+html[data-tt~="tertiary-fuchsia-600"] { --zap: var(--color-fuchsia-600); } html.dark[data-tt~="tertiary-fuchsia-600"] { --zap: var(--color-fuchsia-400); }
+html[data-tt~="secondary-pink-600"] { --go: var(--color-pink-600); } html.dark[data-tt~="secondary-pink-600"] { --go: var(--color-pink-400); }
+html[data-tt~="tertiary-pink-600"] { --zap: var(--color-pink-600); } html.dark[data-tt~="tertiary-pink-600"] { --zap: var(--color-pink-400); }
+html[data-tt~="secondary-rose-600"] { --go: var(--color-rose-600); } html.dark[data-tt~="secondary-rose-600"] { --go: var(--color-rose-400); }
+html[data-tt~="tertiary-rose-600"] { --zap: var(--color-rose-600); } html.dark[data-tt~="tertiary-rose-600"] { --zap: var(--color-rose-400); }
+html[data-tt*="tertiary-"] { --mix-b: var(--zap); --mix-c: var(--zap); }
+html[data-tt*="secondary-"] { --mix-b: var(--go); --mix-c: var(--go); }
+html[data-tt*="secondary-"][data-tt*="tertiary-"] { --mix-b: var(--go); --mix-c: var(--zap); }
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"]).dark :is(.wd-section, .wd-hero)::before {
+  background:
+    radial-gradient(52rem 30rem at 88% 8%, rgb(from var(--web) r g b / 0.16), transparent 70%),
+    radial-gradient(44rem 28rem at 6% 96%, rgb(from var(--mix-b) r g b / 0.13), transparent 70%),
+    radial-gradient(36rem 24rem at 48% 52%, rgb(from var(--mix-c) r g b / 0.07), transparent 70%);
+}
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"]).dark .wd-section:nth-of-type(even)::before {
+  background:
+    radial-gradient(52rem 30rem at 10% 6%, rgb(from var(--mix-b) r g b / 0.14), transparent 70%),
+    radial-gradient(44rem 28rem at 94% 92%, rgb(from var(--web) r g b / 0.13), transparent 70%),
+    radial-gradient(36rem 24rem at 55% 45%, rgb(from var(--mix-c) r g b / 0.07), transparent 70%);
+}
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"]) .wd-cta { background-image: linear-gradient(100deg, var(--web), var(--mix-b), var(--mix-c)); }
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"]) .wd-svc::after { background: linear-gradient(90deg, var(--web), var(--mix-b), var(--mix-c)); }
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"])[data-tt~="hcolor-gradient"] :is(h2, h3) { background-image: linear-gradient(90deg, var(--web), var(--mix-b), var(--mix-c)) !important; }
+/* the hero card carries the blend too, as soft glows behind the words and the symbol */
+:is(html[data-tt*="secondary-"], html[data-tt*="tertiary-"]).dark .wd-hero > .wd-wrap::after {
+  background:
+    radial-gradient(34rem 22rem at 78% 40%, rgb(from var(--mix-b) r g b / 0.16), transparent 70%),
+    radial-gradient(30rem 20rem at 12% 100%, rgb(from var(--mix-c) r g b / 0.12), transparent 70%),
+    radial-gradient(30rem 18rem at 30% 0%, rgb(from var(--web) r g b / 0.14), transparent 70%),
+    radial-gradient(circle at 0 0, color-mix(in oklab, var(--foreground) 9%, transparent) 0.45px, transparent 0.9px) 0 0 / 6px 6px;
+}
+
+/* ===== the header follows the page (watchHeader in fit-lines.ts). The link of the section
+   being read is lit and underlined; a thin line along the lower edge fills as the page is
+   read; the bar firms up once the page has left the top; and where the links are hidden,
+   the section's name sits beside the logo. */
+.wd-header { transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.wd-header.is-scrolled { background-color: color-mix(in oklab, var(--background) 94%, transparent); box-shadow: 0 12px 30px -18px rgb(0 0 0 / 0.55); }
+.wd-header::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--web), var(--go), var(--zap));
+  transform: scaleX(var(--read, 0)); transform-origin: left;
+}
+.wd-navitem { position: relative; color: color-mix(in oklab, var(--foreground) 72%, transparent); transition: color 0.25s ease, background-color 0.25s ease; }
+.wd-navitem:hover { color: var(--foreground); }
+.wd-navitem::after {
+  content: ''; position: absolute; left: 0.75rem; right: 0.75rem; bottom: -0.6rem; height: 2px;
+  background: var(--web); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wd-navitem:hover::after { transform: scaleX(0.35); }
+.wd-navitem.is-here, .wd-navitem[aria-current='page'] { color: var(--foreground); background: color-mix(in oklab, var(--web) 14%, transparent); }
+.wd-navitem.is-here::after, .wd-navitem[aria-current='page']::after { transform: scaleX(1); }
+.wd-navlink[aria-current='page'] { color: var(--foreground); }
+.wd-headcta.is-here { box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--web); }
+.wd-menulink.is-here { color: var(--web); }
+.wd-menulink.is-here::before { content: ''; display: inline-block; width: 0.7rem; height: 2px; margin-right: 0.5rem; vertical-align: middle; background: var(--web); }
+.wd-headnow {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--brand-font); font-weight: 600; font-size: 0.8125rem; color: var(--muted-foreground);
+}
+.wd-headnow:not(:empty)::before { content: '/'; margin: 0 0.5rem 0 0.35rem; color: var(--web); font-weight: 700; }
+@media (min-width: 1024px) { .wd-headnow { visibility: hidden; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .wd-header .wd-navitem { padding-inline: 0.55rem; } .wd-header .wd-navitem::after { left: 0.55rem; right: 0.55rem; } }
+.wd-headcta { flex: none; white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1279px) { .wd-header .wd-navitem { padding-inline: 0.4rem; font-size: 0.8125rem; } .wd-header .wd-navitem::after { left: 0.4rem; right: 0.4rem; } }
+
+/* ===== the questions, group by group. The right side is a tray; each group is a card of its
+   own with a coloured band on top: its number, its name set large, and how many questions
+   it holds. The four accents take turns. The side column lists the groups to jump from. */
+#questions .wd-faq { display: grid; gap: var(--tray); padding: var(--tray); background: none; }
+#questions .wd-faqgroup { --acc: var(--web); border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); background-color: color-mix(in oklab, var(--foreground) 3%, var(--background)); scroll-margin-top: calc(var(--header-h, 3.5rem) + 1rem); transition: border-color 0.3s ease; }
+#questions .wd-faqgroup.is-g1 { --acc: var(--go); }
+#questions .wd-faqgroup.is-g2 { --acc: var(--zap); }
+#questions .wd-faqgroup.is-g3 { --acc: var(--ca); }
+.dark #questions .wd-faqgroup { border-color: rgb(from var(--pb8) r g b / 0.13); }
+#questions .wd-faqgroup:is(:hover, :focus-within, :target) { border-color: color-mix(in oklab, var(--acc) 55%, transparent); }
+.wd-faqgroup__head {
+  display: flex; align-items: baseline; gap: 0.75rem; padding: 0.85rem 1.25rem 0.8rem;
+  border-top: 2px solid var(--acc); border-bottom: 1px solid color-mix(in oklab, var(--acc) 28%, transparent);
+  background: linear-gradient(90deg, color-mix(in oklab, var(--acc) 20%, transparent), color-mix(in oklab, var(--acc) 4%, transparent) 70%);
+}
+.wd-faqgroup__n { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.8125rem; font-weight: 600; color: var(--acc); }
+#questions .wd-faqgroup__title { padding: 0; font-size: 1.5rem; line-height: 1.1; color: var(--foreground); }
+.wd-faqgroup__count { margin-left: auto; font-size: 0.8125rem; color: var(--muted-foreground); white-space: nowrap; }
+#questions .wd-faq-item[data-open] > h3 button { color: var(--acc); }
+.wd-faqnav { margin-top: 1.25rem; display: grid; gap: 1px; }
+.wd-faqnav__a { --acc: var(--web); display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.6rem; border-left: 2px solid color-mix(in oklab, var(--acc) 45%, transparent); font-family: var(--brand-font); font-weight: 600; font-size: 0.9375rem; transition: background-color 0.25s ease, border-color 0.25s ease; }
+.wd-faqnav__a.is-g1 { --acc: var(--go); }
+.wd-faqnav__a.is-g2 { --acc: var(--zap); }
+.wd-faqnav__a.is-g3 { --acc: var(--ca); }
+.wd-faqnav__a:hover { border-left-color: var(--acc); background: color-mix(in oklab, var(--acc) 14%, transparent); }
+.wd-faqnav__n { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.75rem; color: var(--acc); }
+.wd-faqnav__count { margin-left: auto; font-size: 0.75rem; font-weight: 400; color: var(--muted-foreground); }
+@media (max-width: 1023px) {
+  .wd-faqside__in > .wd-faqnav { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 0.75rem; }
+  #questions .wd-faqgroup__title { font-size: 1.25rem; }
+}
+
+/* ===== the wide menu under the header (desktop). A tray of four cards: services, the home
+   page's sections, the studio's pages, and the way in. Each link has a line about it; the
+   section being read is marked here too. */
+.wd-mega { position: absolute; left: 0; right: 0; top: 100%; z-index: 1; padding-bottom: 1rem; animation: wd-mega-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wd-mega[hidden] { display: none; }
+@media (max-width: 1023px) { .wd-mega { display: none; } }
+@keyframes wd-mega-in { from { opacity: 0; translate: 0 -0.4rem; } }
+.wd-mega__tray {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.9fr; gap: var(--tray); padding: var(--tray);
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); border-top: 0;
+  background: color-mix(in oklab, var(--background) 96%, transparent); backdrop-filter: blur(14px);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.75);
+}
+.wd-mega__col { display: block; padding: 1rem; border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: color-mix(in oklab, var(--foreground) 3%, transparent); }
+.wd-mega__head { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
+.wd-mega__list { display: grid; gap: 2px; }
+.wd-mega__list.is-two { grid-template-columns: 1fr 1fr; }
+.wd-mega__a { display: flex; flex-direction: column; gap: 0.1rem; width: 100%; padding: 0.55rem 0.65rem; text-align: left; border-left: 2px solid transparent; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.wd-mega__a:hover, .wd-mega__a:focus-visible { background: color-mix(in oklab, var(--web) 14%, transparent); border-left-color: var(--web); }
+.wd-mega__a.is-here, .wd-mega__a[aria-current='page'] { border-left-color: var(--go); background: color-mix(in oklab, var(--go) 10%, transparent); }
+.wd-mega__name { display: flex; align-items: center; gap: 0.45rem; font-family: var(--brand-font); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.02em; }
+.wd-mega__sub { font-size: 0.8125rem; color: var(--muted-foreground); }
+.wd-mega__start { position: relative; display: flex; flex-direction: column; gap: 0.35rem; background: linear-gradient(160deg, color-mix(in oklab, var(--web) 30%, transparent), color-mix(in oklab, var(--go) 12%, transparent)); transition: border-color 0.25s ease; }
+.wd-mega__start:hover { border-color: var(--web); }
+.wd-mega__big { font-family: var(--brand-font); font-weight: 700; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.02em; }
+.wd-mega__arrow { margin-top: auto; align-self: flex-end; transition: translate 0.25s ease; }
+.wd-mega__start:hover .wd-mega__arrow { translate: 0.3rem 0; }
+@media (prefers-reduced-motion: reduce) { .wd-mega { animation: none; } }
+.wd-mega__tray { background: var(--background); }
+
+/* ===== the fuller pages. A "see all" link under a home section; and on the Work page every
+   area is laid out under a band like the question groups'. */
+.wd-more { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem 1rem; border: 1px solid color-mix(in oklab, var(--web) 45%, transparent); font-family: var(--brand-font); font-weight: 600; transition: background-color 0.25s ease, border-color 0.25s ease; }
+.wd-more:hover { background: color-mix(in oklab, var(--web) 16%, transparent); border-color: var(--web); }
+.wd-more span { transition: translate 0.25s ease; }
+.wd-more:hover span { translate: 0.25rem 0; }
+.wd-more--cell { margin: 0; justify-content: center; }
+.wd-workarea.is-full { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); scroll-margin-top: calc(var(--header-h, 3.5rem) + 1rem); }
+.wd-workarea.is-full:first-of-type { border-top: 0; }
+.wd-workarea__head { --acc: var(--web); }
+.wd-workarea__head.is-g1 { --acc: var(--go); }
+.wd-workarea__head.is-g2 { --acc: var(--zap); }
+.wd-workarea__head.is-g3 { --acc: var(--ca); }
+.wd-workarea__head .wd-faqgroup__title { padding: 0; font-size: 1.5rem; line-height: 1.1; color: var(--foreground); }
+
+/* ===== waves through the cells. The upper part of each service cell holds a pattern made of
+   plain boxes (cell-wave in services.tsx): 28 of them, read by each kind in its own way.
+   Every motion runs out and back (`alternate`), so each loop reads the same in both
+   directions, and a delay stepped along the boxes makes the wave travel through the cell.
+   Only transforms and opacity move. Kinds: field (columns of dots riding a wave), echo
+   (outlines spreading from a point), bars (a sound trace), rows (lines of dots shearing),
+   weave (two fields crossing), pulse (dots swelling in turn). */
+.wd-wave {
+  --c: var(--web); --dot: color-mix(in oklab, var(--foreground) 62%, transparent);
+  display: flex; position: absolute; inset: 0 0 auto 0; height: 64%; z-index: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(180deg, #000 45%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect;
+  opacity: 0.55; transition: opacity 0.4s ease;
+}
+.wd-svcpage__items > li:is(:hover, .is-on) > .wd-wave { opacity: 1; }
+.wd-wave.is-c1 { --c: var(--go); }
+.wd-wave.is-c2 { --c: var(--zap); }
+.wd-wave.is-c3 { --c: var(--ca); }
+.wd-wave > i { display: block; flex: 1; min-width: 0; --t: calc(var(--i) * -0.11s); }
+/* field: each column is a string of dots; the columns rise and fall one after another */
+.wd-wave.is-k0 > i, .wd-wave.is-k4 > i {
+  background: radial-gradient(circle, var(--dot) 0.85px, transparent 1.25px) 50% 0 / 100% 7px;
+  animation: wd-wave-y 1.7s ease-in-out var(--t) infinite alternate;
+}
+.wd-wave.is-k0 > i:nth-child(7n + 3) { background-image: radial-gradient(circle, var(--c) 1.1px, transparent 1.5px); }
+/* weave: the same field, with every other column running the opposite way */
+.wd-wave.is-k4 > i:nth-child(even) { animation-direction: alternate-reverse; background-image: radial-gradient(circle, var(--c) 0.85px, transparent 1.25px); opacity: 0.8; }
+/* bars: a sound trace, each bar swelling from the middle line */
+.wd-wave.is-k2 { align-items: center; gap: 3px; padding-inline: 8%; }
+.wd-wave.is-k2 > i { height: 62%; background: linear-gradient(180deg, transparent, var(--dot) 30%, var(--c) 50%, var(--dot) 70%, transparent); animation: wd-wave-bar 1.3s ease-in-out var(--t) infinite alternate; }
+.wd-wave.is-k2 > i:nth-child(3n) { animation-duration: 1.9s; }
+/* rows: lines of dots sliding sideways, each a little after the one above */
+.wd-wave.is-k3 { flex-direction: column; }
+.wd-wave.is-k3 > i { flex: none; height: 7px; width: 130%; margin-left: -15%; background: radial-gradient(circle, var(--dot) 0.85px, transparent 1.25px) 0 50% / 9px 100%; animation: wd-wave-x 2.2s ease-in-out calc(var(--i) * -0.16s) infinite alternate; }
+.wd-wave.is-k3 > i:nth-child(5n + 2) { background-image: radial-gradient(circle, var(--c) 1.1px, transparent 1.5px); }
+/* echo: outlines spreading from one point, each fading as it grows; the rest is a still grid */
+.wd-wave.is-k1, .wd-wave.is-k5 { background: radial-gradient(circle, color-mix(in oklab, var(--foreground) 26%, transparent) 0.7px, transparent 1.1px) 0 0 / 9px 9px; }
+.wd-wave:is(.is-k1, .is-k5) > i { position: absolute; left: 68%; top: 46%; width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; flex: none; border: 1px solid var(--c); border-radius: 50%; opacity: 0; animation: wd-wave-echo 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) calc(var(--i) * -0.7s) infinite; }
+.wd-wave:is(.is-k1, .is-k5) > i:nth-child(n + 7) { display: none; }
+.wd-wave:is(.is-k1, .is-k5) > i:nth-child(even) { border-style: dotted; border-color: var(--dot); border-width: 1.5px; }
+/* pulse: the same echo from a square source, with a second one answering it */
+.wd-wave.is-k5 > i { border-radius: 0; rotate: 45deg; left: 30%; }
+.wd-wave.is-k5 > i:nth-child(n + 7):nth-child(-n + 10) { display: block; left: 74%; top: 38%; rotate: 0deg; border-radius: 50%; animation-delay: calc(var(--i) * -1.05s); border-style: dotted; border-color: var(--dot); }
+@media (max-width: 639px) { .wd-svcpage__items > li > .wd-wave { display: none; } }
+@keyframes wd-wave-y { from { transform: translateY(-9px); opacity: 0.45; } to { transform: translateY(9px); opacity: 1; } }
+@keyframes wd-wave-x { from { transform: translateX(-14px); opacity: 0.5; } to { transform: translateX(14px); opacity: 1; } }
+@keyframes wd-wave-bar { from { transform: scaleY(0.12); opacity: 0.4; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes wd-wave-echo { 0% { transform: scale(0.15); opacity: 0; } 12% { opacity: 0.95; } 100% { transform: scale(5.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wd-wave > i { animation: none !important; } }
+html[data-tt~="motion-off"] .wd-wave > i { animation: none !important; }
+html.wd-lite .wd-svcpage__items > li:not(:hover, .is-on) > .wd-wave > i { animation-play-state: paused; }
+
+/* ===== the service page's left column is all words now: the topic, what it covers, the
+   other topics of the service to move between, and where to read more. */
+.wd-svcpage__more { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.wd-svcpage__morehead { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted-foreground); }
+.wd-svcpage__index { display: grid; gap: 1px; }
+.wd-svcpage__index button { display: flex; align-items: baseline; gap: 0.6rem; width: 100%; padding: 0.4rem 0.6rem; text-align: left; border-left: 2px solid color-mix(in oklab, var(--foreground) 14%, transparent); font-size: 0.9375rem; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.wd-svcpage__index button:hover { background: color-mix(in oklab, var(--web) 10%, transparent); }
+.wd-svcpage__index button[aria-pressed='true'] { border-left-color: var(--go); background: color-mix(in oklab, var(--go) 12%, transparent); font-weight: 600; }
+.wd-svcpage__index b { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.75rem; font-weight: 600; color: var(--go); }
+.wd-svcpage__index span { margin-left: auto; padding-left: 0.75rem; font-size: 0.8125rem; font-weight: 400; color: var(--muted-foreground); text-align: right; }
+.wd-svcpage__links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.9rem; font-size: 0.875rem; }
+.wd-svcpage__links a { color: var(--web); font-weight: 600; }
+.wd-svcpage__links a:hover { text-decoration: underline; }
+@media (max-width: 1279px) { .wd-svcpage__index span { display: none; } }
+.wd-wave { opacity: 0.72; --dot: color-mix(in oklab, var(--foreground) 78%, transparent); }
+
+/* ===== six more wave patterns, and the places a pattern can sit (wave.tsx). */
+/* moiré: two grids of dots, one turning a little over the other */
+.wd-wave.is-k6 > i { position: absolute; inset: -30%; flex: none; background: radial-gradient(circle, var(--dot) 0.8px, transparent 1.2px) 0 0 / 8px 8px; }
+.wd-wave.is-k6 > i:nth-child(2) { background-image: radial-gradient(circle, var(--c) 0.8px, transparent 1.2px); animation: wd-wave-moire 9s ease-in-out infinite alternate; }
+.wd-wave.is-k6 > i:nth-child(n + 3) { display: none; }
+/* ladder: lines growing out from the middle, one after another */
+.wd-wave.is-k7 { flex-direction: column; justify-content: center; gap: 5px; }
+.wd-wave.is-k7 > i { flex: none; height: 1px; background: linear-gradient(90deg, transparent, var(--dot) 25%, var(--c) 50%, var(--dot) 75%, transparent); animation: wd-wave-rung 1.8s ease-in-out calc(var(--i) * -0.15s) infinite alternate; }
+.wd-wave.is-k7 > i:nth-child(n + 15) { display: none; }
+/* chevrons: arrowheads lighting in turn, so the row seems to march */
+.wd-wave.is-k8 { align-items: center; justify-content: center; }
+.wd-wave.is-k8 > i { flex: none; width: 0.6rem; height: 0.6rem; margin-inline: 0.1rem; border-top: 1.5px solid var(--dot); border-right: 1.5px solid var(--dot); rotate: 45deg; animation: wd-wave-march 1.4s ease-in-out calc(var(--i) * -0.1s) infinite alternate; }
+.wd-wave.is-k8 > i:nth-child(6n + 4) { border-color: var(--c); }
+/* orbits: dotted rings, each turning against the next */
+.wd-wave.is-k9 > i { position: absolute; left: 62%; top: 50%; flex: none; width: calc((var(--i) + 1) * 1.7rem); height: calc((var(--i) + 1) * 1.7rem); margin: calc((var(--i) + 1) * -0.85rem) 0 0 calc((var(--i) + 1) * -0.85rem); border: 1.5px dotted var(--dot); border-radius: 50%; animation: wd-wave-turn calc(5s + var(--i) * 1.3s) ease-in-out infinite alternate; }
+.wd-wave.is-k9 > i:nth-child(even) { animation-direction: alternate-reverse; border-style: dashed; border-width: 1px; }
+.wd-wave.is-k9 > i:nth-child(3n) { border-color: var(--c); }
+.wd-wave.is-k9 > i:nth-child(n + 8) { display: none; }
+/* helix: two dots in each column trading places, each column a little behind the last */
+.wd-wave.is-k10 { align-items: stretch; }
+.wd-wave.is-k10 > i { position: relative; }
+.wd-wave.is-k10 > i::before, .wd-wave.is-k10 > i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--dot); animation: wd-wave-strand 1.9s ease-in-out var(--t) infinite alternate; }
+.wd-wave.is-k10 > i::after { background: var(--c); animation-direction: alternate-reverse; }
+.wd-wave.is-k10 > i:nth-child(4n)::before { box-shadow: 0 5px 0 -0.5px var(--dot), 0 10px 0 -1px var(--dot); }
+/* pulse grid: dots swelling along the diagonal */
+.wd-wave.is-k11 { display: grid; grid-template-columns: repeat(7, 1fr); place-items: center; padding: 6% 10%; }
+.wd-wave.is-k11 > i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--dot); animation: wd-wave-swell 1.5s ease-in-out calc((var(--i) - 6 * var(--r, 0)) * -0.17s) infinite alternate; }
+.wd-wave.is-k11 > i:nth-child(n + 8) { --r: 1; }
+.wd-wave.is-k11 > i:nth-child(n + 15) { --r: 2; }
+.wd-wave.is-k11 > i:nth-child(n + 22) { --r: 3; }
+.wd-wave.is-k11 > i:nth-child(5n + 2) { background: var(--c); }
+@keyframes wd-wave-moire { from { transform: rotate(-5deg) scale(1); } to { transform: rotate(5deg) scale(1.06); } }
+@keyframes wd-wave-rung { from { transform: scaleX(0.08); opacity: 0.35; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes wd-wave-march { from { opacity: 0.12; transform: translate(-2px, 2px); } to { opacity: 1; transform: translate(2px, -2px); } }
+@keyframes wd-wave-turn { from { transform: rotate(-50deg); } to { transform: rotate(50deg); } }
+@keyframes wd-wave-strand { from { transform: translateY(-0.8rem) scale(0.6); opacity: 0.5; } to { transform: translateY(0.8rem) scale(1.5); opacity: 1; } }
+@keyframes wd-wave-swell { from { transform: scale(0.35); opacity: 0.3; } to { transform: scale(1.7); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wd-wave > i::before, .wd-wave > i::after { animation: none !important; } }
+html[data-tt~="motion-off"] .wd-wave > i::before, html[data-tt~="motion-off"] .wd-wave > i::after { animation: none !important; }
+/* where it sits */
+.wd-wave--strip, .wd-wave--inline { position: relative; inset: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.wd-wave--strip { height: 3rem; margin-top: 0.85rem; }
+.wd-wave--inline { flex: 1; min-width: 2rem; height: 1.5rem; align-self: center; opacity: 0.6; }
+.wd-wave--side { inset: 0 0 0 auto; width: 46%; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 55%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 55%, #000 90%, transparent); opacity: 0.5; }
+.wd-wave--fill { inset: 0; height: auto; -webkit-mask: none; mask: none; opacity: 0.3; }
+.wd-wavehost { position: relative; overflow: hidden; }
+.wd-wavehost > :not(.wd-wave) { position: relative; z-index: 1; }
+.wd-wavehost:hover > .wd-wave { opacity: 0.95; }
+.wd-wavehost > .wd-wave { transition: opacity 0.4s ease; }
+.wd-faqgroup__head > .wd-faqgroup__count { margin-left: 0; }
+html.wd-lite .wd-wavehost:not(:hover) > .wd-wave > i, html.wd-lite .wd-wavehost:not(:hover) > .wd-wave > i::before, html.wd-lite .wd-wavehost:not(:hover) > .wd-wave > i::after { animation-play-state: paused; }
+/* patterns rest off screen (watchWaves), and the theme string can still them or remove them */
+.wd-wave.is-out > i, .wd-wave.is-out > i::before, .wd-wave.is-out > i::after { animation-play-state: paused !important; }
+html[data-tt~="patterns-still"] .wd-wave > i, html[data-tt~="patterns-still"] .wd-wave > i::before, html[data-tt~="patterns-still"] .wd-wave > i::after { animation-play-state: paused !important; }
+html[data-tt~="patterns-off"] .wd-wave { display: none !important; }
+.wd-wave--side { opacity: 0.38; }
+
+/* ===== twelve more wave patterns (k12 to k23). */
+/* tide: bars standing on the floor, rising and sinking in turn */
+.wd-wave.is-k12 { align-items: flex-end; gap: 2px; padding-inline: 6%; }
+.wd-wave.is-k12 > i { height: 72%; transform-origin: 50% 100%; background: linear-gradient(180deg, var(--c), var(--dot) 45%, transparent); animation: wd-wave-bar 1.6s ease-in-out var(--t) infinite alternate; }
+/* radar: a sweep swinging over still rings */
+.wd-wave.is-k13 > i { position: absolute; left: 62%; top: 50%; flex: none; width: calc(var(--i) * 2.2rem); height: calc(var(--i) * 2.2rem); margin: calc(var(--i) * -1.1rem) 0 0 calc(var(--i) * -1.1rem); border: 1px dotted var(--dot); border-radius: 50%; }
+.wd-wave.is-k13 > i:first-child { width: 9rem; height: 9rem; margin: -4.5rem 0 0 -4.5rem; border: 0; background: conic-gradient(from 0deg, transparent 0 72%, color-mix(in oklab, var(--c) 70%, transparent)); animation: wd-wave-sweep 4.5s ease-in-out infinite alternate; }
+.wd-wave.is-k13 > i:nth-child(n + 6) { display: none; }
+/* stairs: blocks climbing in steps, each a beat behind */
+.wd-wave.is-k14 { align-items: flex-end; padding: 0 6% 12%; }
+.wd-wave.is-k14 > i { height: 5px; margin-inline: 1px; background: var(--dot); animation: wd-wave-climb 2.4s steps(6) var(--t) infinite alternate; }
+.wd-wave.is-k14 > i:nth-child(4n + 1) { background: var(--c); }
+/* braid: three strands of dots crossing */
+.wd-wave.is-k15 { align-items: stretch; background: radial-gradient(circle, var(--dot) 0.8px, transparent 1.2px) 0 50% / 3.6% 100% repeat-x; }
+.wd-wave.is-k15 > i { position: relative; }
+.wd-wave.is-k15 > i::before, .wd-wave.is-k15 > i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--dot); animation: wd-wave-strand 1.9s ease-in-out var(--t) infinite alternate; }
+.wd-wave.is-k15 > i::after { background: var(--c); animation-delay: calc(var(--t) - 1.27s); }
+/* matrix: squares coming and going at their own pace */
+.wd-wave.is-k16 { display: grid; grid-template-columns: repeat(7, 1fr); place-items: center; padding: 6% 12%; }
+.wd-wave.is-k16 > i { flex: none; width: 9px; height: 9px; border: 1px solid var(--dot); animation: wd-wave-blink 1.7s ease-in-out calc(var(--i) * -0.37s) infinite alternate; }
+.wd-wave.is-k16 > i:nth-child(3n) { animation-duration: 1.1s; }
+.wd-wave.is-k16 > i:nth-child(3n + 1) { animation-duration: 2.3s; }
+.wd-wave.is-k16 > i:nth-child(5n + 1) { background: var(--c); border-color: var(--c); }
+/* stream: lines of dashes passing each other */
+.wd-wave.is-k17 { flex-direction: column; justify-content: center; gap: 6px; }
+.wd-wave.is-k17 > i { flex: none; height: 2px; width: 220%; background: repeating-linear-gradient(90deg, var(--dot) 0 14px, transparent 14px 34px, var(--c) 34px 38px, transparent 38px 60px); animation: wd-wave-stream calc(2.2s + var(--i) * 0.4s) linear infinite; }
+.wd-wave.is-k17 > i:nth-child(even) { animation-direction: reverse; }
+.wd-wave.is-k17 > i:nth-child(n + 11) { display: none; }
+/* nest: squares inside squares, turning against each other */
+.wd-wave.is-k18 > i { position: absolute; left: 62%; top: 50%; flex: none; width: calc((var(--i) + 1) * 1.45rem); height: calc((var(--i) + 1) * 1.45rem); margin: calc((var(--i) + 1) * -0.725rem) 0 0 calc((var(--i) + 1) * -0.725rem); border: 1px solid var(--dot); animation: wd-wave-turn calc(4s + var(--i) * 1.1s) ease-in-out infinite alternate; }
+.wd-wave.is-k18 > i:nth-child(even) { animation-direction: alternate-reverse; border-style: dotted; border-width: 1.5px; }
+.wd-wave.is-k18 > i:nth-child(3n + 1) { border-color: var(--c); }
+.wd-wave.is-k18 > i:nth-child(n + 7) { display: none; }
+/* pendulums: each a little slower than the last, so they drift in and out of step */
+.wd-wave.is-k19 { align-items: flex-start; padding-inline: 8%; }
+.wd-wave.is-k19 > i { position: relative; height: 78%; transform-origin: 50% 0; animation: wd-wave-swing calc(1.5s + var(--i) * 0.04s) ease-in-out infinite alternate; }
+.wd-wave.is-k19 > i::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 100%; background: linear-gradient(180deg, transparent, var(--dot)); }
+.wd-wave.is-k19 > i::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; margin-left: -1.5px; border-radius: 50%; background: var(--dot); }
+.wd-wave.is-k19 > i:nth-child(4n + 2)::after { background: var(--c); }
+/* zipper: teeth from above and below closing and opening along the row */
+.wd-wave.is-k20 { align-items: stretch; padding-inline: 6%; }
+.wd-wave.is-k20 > i { position: relative; }
+.wd-wave.is-k20 > i::before, .wd-wave.is-k20 > i::after { content: ''; position: absolute; left: 50%; width: 1.5px; height: 26%; margin-left: -0.75px; background: var(--dot); animation: wd-wave-tooth-a 1.6s ease-in-out var(--t) infinite alternate; }
+.wd-wave.is-k20 > i::before { bottom: 50%; }
+.wd-wave.is-k20 > i::after { top: 50%; background: var(--c); animation-name: wd-wave-tooth-b; }
+/* ring: dots round a circle swelling one after another, with a second ring answering */
+.wd-wave.is-k21 > i { position: absolute; left: 62%; top: 50%; flex: none; width: 0; height: 0; rotate: calc(var(--i) * 12.857deg); }
+.wd-wave.is-k21 > i::before, .wd-wave.is-k21 > i::after { content: ''; position: absolute; left: -2px; top: -2.6rem; width: 4px; height: 4px; border-radius: 50%; background: var(--dot); animation: wd-wave-swell 1.6s ease-in-out var(--t) infinite alternate; }
+.wd-wave.is-k21 > i::after { top: -3.9rem; width: 3px; height: 3px; background: var(--c); animation-direction: alternate-reverse; }
+/* comets: a light running back and forth along each line */
+.wd-wave.is-k22 { flex-direction: column; justify-content: space-evenly; padding-inline: 8%; }
+.wd-wave.is-k22 > i { position: relative; flex: none; height: 1px; background: color-mix(in oklab, var(--foreground) 16%, transparent); }
+.wd-wave.is-k22 > i::before { content: ''; position: absolute; left: 0; top: -1px; width: 22%; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--c)); animation: wd-wave-comet calc(2.4s + var(--i) * 0.3s) ease-in-out calc(var(--i) * -0.5s) infinite alternate; }
+.wd-wave.is-k22 > i:nth-child(even)::before { background: linear-gradient(90deg, transparent, var(--dot)); }
+.wd-wave.is-k22 > i:nth-child(n + 7) { display: none; }
+/* hatch: two sets of slanted lines sliding across each other */
+.wd-wave.is-k23 > i { position: absolute; inset: -40%; flex: none; background: repeating-linear-gradient(45deg, var(--dot) 0 1px, transparent 1px 9px); opacity: 0.6; animation: wd-wave-x 6s ease-in-out infinite alternate; }
+.wd-wave.is-k23 > i:nth-child(2) { background: repeating-linear-gradient(-45deg, var(--c) 0 1px, transparent 1px 11px); animation-duration: 8s; animation-direction: alternate-reverse; }
+.wd-wave.is-k23 > i:nth-child(n + 3) { display: none; }
+@keyframes wd-wave-sweep { from { transform: rotate(-150deg); } to { transform: rotate(150deg); } }
+@keyframes wd-wave-climb { from { transform: translateY(0); opacity: 0.45; } to { transform: translateY(-2.6rem); opacity: 1; } }
+@keyframes wd-wave-blink { from { opacity: 0.08; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes wd-wave-stream { to { transform: translateX(-60px); } }
+@keyframes wd-wave-swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes wd-wave-tooth-a { from { transform: translateY(-0.9rem); opacity: 0.35; } to { transform: translateY(0); opacity: 1; } }
+@keyframes wd-wave-tooth-b { from { transform: translateY(0.9rem); opacity: 0.35; } to { transform: translateY(0); opacity: 1; } }
+@keyframes wd-wave-comet { from { transform: translateX(-100%); } to { transform: translateX(455%); } }
+/* a pattern that takes whatever room is left at the foot of a column */
+.wd-wave--rest { position: relative; inset: auto; flex: 1 1 4.5rem; min-height: 4.5rem; max-height: 14rem; height: auto; margin-top: 1.25rem; -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+.wd-foot-wave { margin: 0; height: 2.25rem; opacity: 0.5; }
+/* the gallery of every kind, at /patterns/ */
+.wd-patterns { display: grid; gap: var(--tray); grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.wd-pattern { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 13rem; padding: 0.9rem 1rem; overflow: hidden; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); background: color-mix(in oklab, var(--foreground) 3%, var(--background)); }
+.wd-pattern > .wd-wave { height: 74%; opacity: 1; }
+.wd-pattern > :not(.wd-wave) { position: relative; z-index: 1; }
+.wd-pattern b { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 0.75rem; color: var(--go); }
+.wd-pattern span { font-family: var(--brand-font); font-weight: 700; font-size: 1.0625rem; }
+
+/* ===== desktop: the question groups sit two to a row. Inside a group the questions run in
+   one column, since each group is now half as wide. */
+@media (min-width: 1024px) {
+  #questions .wd-faq { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  #questions .wd-faq .wd-faq__cols { grid-template-columns: minmax(0, 1fr); }
+  #questions .wd-faq .wd-faq__cols > * + * { border-left: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+  #questions .wd-faq > .wd-more { grid-column: 1 / -1; }
+  #questions .wd-faqgroup { height: 100%; }
+}
+@keyframes wd-wave-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+.wd-wave.is-k23 > i { opacity: 0.32; }
+
+/* ===== What we build holds working samples (work-demos.tsx): small pieces of real
+   interface in place of drawings. Two ecommerce pieces show client stores as screenshots. */
+.wd-demowrap { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 12.5rem; padding: 1.9rem 0.9rem 0.9rem; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); background: color-mix(in oklab, var(--foreground) 4%, transparent); font-size: 0.8125rem; line-height: 1.4; }
+.wd-demo__tag { position: absolute; left: 0.9rem; top: 0.55rem; font-size: 0.625rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted-foreground); }
+.wd-demo__tag::before { content: ''; display: inline-block; width: 0.4rem; height: 0.4rem; margin-right: 0.4rem; border-radius: 50%; background: var(--go); }
+.wd-demo { display: flex; flex-direction: column; gap: 0.55rem; flex: 1; min-width: 0; padding: 0.75rem; border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); background: var(--background); }
+.wd-demo--center { align-items: center; justify-content: center; text-align: center; }
+.wd-demo__nav { display: flex; align-items: center; gap: 0.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+.wd-demo__nav b { margin-right: auto; font-family: var(--brand-font); }
+.wd-demo__body { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.wd-demo__h { font-family: var(--brand-font); font-weight: 700; font-size: 1.125rem; line-height: 1.15; letter-spacing: -0.02em; }
+.wd-demo__kicker { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--zap); }
+.wd-demo__note { font-size: 0.75rem; color: var(--muted-foreground); }
+.wd-demo__ok { font-size: 0.8125rem; color: var(--go); font-weight: 600; }
+.wd-demo__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.wd-demo__row--top { align-items: flex-start; gap: 0.9rem; flex-wrap: nowrap; }
+.wd-demo__count { margin-left: auto; color: var(--muted-foreground); }
+.wd-demo__list { display: grid; gap: 1px; }
+.wd-demo__item { display: flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); }
+.wd-demo__item > span:first-child { margin-right: auto; min-width: 0; }
+.wd-demo__item small { color: var(--muted-foreground); }
+.wd-demo__total { display: flex; justify-content: space-between; margin-top: auto; padding-top: 0.5rem; border-top: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); }
+.wd-demo__total b { font-family: var(--brand-font); font-size: 1rem; }
+.wd-dbtn { padding: 0.4rem 0.8rem; background: var(--web); color: #fff; font-weight: 600; font-size: 0.8125rem; }
+.wd-dbtn:hover { filter: brightness(1.12); }
+.wd-dlink { padding: 0.2rem 0.45rem; font-size: 0.75rem; color: var(--muted-foreground); border-bottom: 2px solid transparent; }
+.wd-dlink[aria-pressed='true'] { color: var(--foreground); border-bottom-color: var(--web); }
+.wd-dchip { padding: 0.2rem 0.55rem; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); font-size: 0.75rem; text-align: left; transition: background-color 0.2s ease, border-color 0.2s ease; }
+.wd-dchip:hover:not(:disabled) { border-color: var(--web); }
+.wd-dchip[aria-pressed='true'] { background: var(--web); border-color: var(--web); color: #fff; }
+.wd-dchip:disabled, .wd-dstep:disabled { opacity: 0.4; cursor: not-allowed; }
+.wd-dchip.is-s1 { border-color: var(--zap); color: var(--zap); }
+.wd-dchip.is-s2 { border-color: var(--web); color: var(--web); }
+.wd-dchip.is-s3 { border-color: var(--go); color: var(--go); }
+.wd-dstep { width: 1.4rem; height: 1.4rem; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); line-height: 1; }
+.wd-dstep:hover:not(:disabled) { border-color: var(--web); }
+.wd-din { width: 100%; padding: 0.35rem 0.55rem; border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent); background: transparent; font-size: 0.8125rem; color: inherit; }
+.wd-din:focus { outline: 2px solid var(--web); outline-offset: 1px; }
+select.wd-din { background: var(--background); }
+.wd-dline { display: flex; justify-content: space-between; gap: 0.5rem; width: 100%; padding: 0.35rem 0; text-align: left; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); font-weight: 600; }
+.wd-dline small { font-weight: 400; color: var(--muted-foreground); }
+.wd-demo__sum { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; margin-top: auto; }
+.wd-demo__sum dd { text-align: right; }
+.wd-demo__tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.wd-demo__tags li { padding: 0.1rem 0.4rem; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); font-size: 0.6875rem; }
+.wd-demo__meter { position: relative; display: flex; justify-content: space-between; padding: 0.35rem 0.5rem; border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent); overflow: hidden; }
+.wd-demo__meter::before { content: ''; position: absolute; inset: 0; background: color-mix(in oklab, var(--go) 26%, transparent); transform-origin: left; transform: scaleX(calc(1 - var(--v))); transition: transform 0.4s ease; }
+.wd-demo__meter > * { position: relative; }
+.wd-demo__table { width: 100%; border-collapse: collapse; }
+.wd-demo__table td { padding: 0.3rem 0.3rem 0.3rem 0; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent); }
+.wd-demo__table td:last-child { text-align: right; padding-right: 0; }
+.wd-demo__cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.wd-demo__cal button { padding: 0.25rem 0; border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); font-size: 0.75rem; }
+.wd-demo__cal button[aria-pressed='true'] { background: var(--web); border-color: var(--web); color: #fff; }
+.wd-demo__cal button:disabled { opacity: 0.3; }
+.wd-demo__stage { display: grid; place-items: center; width: 100%; height: 7.5rem; perspective: 600px; }
+.wd-demo__box { position: relative; width: 4.5rem; height: 4.5rem; transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+.wd-demo__box i { position: absolute; inset: 0; border: 1px solid color-mix(in oklab, var(--foreground) 55%, transparent); background: color-mix(in oklab, var(--web) 30%, transparent); }
+.wd-demo__box i:nth-child(1) { transform: translateZ(2.25rem); }
+.wd-demo__box i:nth-child(2) { transform: rotateY(180deg) translateZ(2.25rem); }
+.wd-demo__box i:nth-child(3) { transform: rotateY(90deg) translateZ(2.25rem); background: color-mix(in oklab, var(--go) 30%, transparent); }
+.wd-demo__box i:nth-child(4) { transform: rotateY(-90deg) translateZ(2.25rem); background: color-mix(in oklab, var(--go) 30%, transparent); }
+.wd-demo__box i:nth-child(5) { transform: rotateX(90deg) translateZ(2.25rem); background: color-mix(in oklab, var(--zap) 34%, transparent); }
+.wd-demo__box i:nth-child(6) { transform: rotateX(-90deg) translateZ(2.25rem); }
+.wd-demo__range { display: flex; align-items: center; gap: 0.5rem; width: 100%; font-size: 0.75rem; color: var(--muted-foreground); }
+.wd-demo__range input { flex: 1; accent-color: var(--web); }
+.wd-demo__crate { flex: none; width: 4.5rem; height: 4.5rem; margin: 0.5rem; background: var(--k); transform: scale(var(--s)); transform-origin: 50% 100%; transition: transform 0.3s ease, background-color 0.3s ease; box-shadow: inset 0 -1.2rem 0 rgb(0 0 0 / 0.22); }
+.wd-demo__crate[data-lid] { box-shadow: inset 0 -1.2rem 0 rgb(0 0 0 / 0.22), 0 -0.5rem 0 0 color-mix(in oklab, var(--k) 70%, #000); }
+.wd-demo__opts { display: grid; gap: 0.4rem; justify-items: start; }
+.wd-dswatch { width: 1.3rem; height: 1.3rem; border: 1px solid rgb(255 255 255 / 0.3); }
+.wd-dswatch[aria-pressed='true'] { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.wd-demo__scene { position: relative; overflow: hidden; justify-content: flex-end; min-height: 9rem; background: radial-gradient(14rem 10rem at calc(50% + var(--x) * 40%) calc(50% + var(--y) * 40%), color-mix(in oklab, var(--web) 40%, transparent), transparent 70%), var(--background); }
+.wd-demo__scene i { position: absolute; left: 50%; top: 45%; transition: transform 0.12s ease-out; }
+.wd-demo__scene .l0 { width: 7rem; height: 7rem; margin: -3.5rem; border: 1px dotted color-mix(in oklab, var(--foreground) 40%, transparent); border-radius: 50%; transform: translate(calc(var(--x) * -6px), calc(var(--y) * -6px)); }
+.wd-demo__scene .l1 { width: 4rem; height: 4rem; margin: -2rem; background: color-mix(in oklab, var(--go) 55%, transparent); transform: translate(calc(var(--x) * -16px), calc(var(--y) * -16px)) rotate(45deg); }
+.wd-demo__scene .l2 { width: 2.4rem; height: 2.4rem; margin: -1.2rem; border-radius: 50%; background: var(--zap); transform: translate(calc(var(--x) * -30px + 1.6rem), calc(var(--y) * -30px - 0.8rem)); }
+.wd-demo__scene .l3 { width: 1rem; height: 1rem; margin: -0.5rem; background: var(--ca); transform: translate(calc(var(--x) * -48px - 2.4rem), calc(var(--y) * -48px + 1rem)); }
+.wd-demo__scene .wd-demo__note { position: relative; }
+.wd-demo__chat { display: grid; gap: 0.4rem; flex: 1; align-content: start; }
+.wd-demo__chat .is-q { justify-self: end; width: fit-content; margin-left: auto; padding: 0.25rem 0.55rem; background: var(--web); color: #fff; }
+.wd-demo__chat .is-a { width: fit-content; max-width: 92%; margin-top: 0.3rem; padding: 0.3rem 0.55rem; border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent); }
+.wd-demo__chat .is-a small { display: block; margin-top: 0.15rem; color: var(--go); }
+.wd-demo__paper { padding: 0.6rem 0.7rem; border-left: 2px solid var(--zap); background: color-mix(in oklab, var(--foreground) 5%, transparent); font-size: 0.875rem; }
+.wd-dlabel { padding: 0.05rem 0.4rem; border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent); transition: color 0.3s ease, border-color 0.3s ease; }
+.wd-dlabel.is-sales { color: var(--go); border-color: var(--go); }
+.wd-dlabel.is-support { color: var(--zap); border-color: var(--zap); }
+.wd-dlabel.is-billing { color: var(--web); border-color: var(--web); }
+.wd-workshot { display: block; width: 100%; height: 100%; min-height: 11rem; object-fit: cover; object-position: 0 0; border-bottom: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); }
+.wd-workgrid .wd-workcard__pic { min-width: 0; }
+@media (min-width: 1024px) { .wd-workgrid.is-b :is(.is-p1, .is-p2) .wd-demowrap, .wd-workgrid.is-b :is(.is-p1, .is-p2) .wd-workshot { border-bottom: 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent); } }

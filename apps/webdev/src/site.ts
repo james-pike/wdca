@@ -8,17 +8,23 @@ export const SITE = {
     'webdev.ca designs, builds, markets and hosts fast websites for Canadian businesses.',
 };
 
-/** Sections of the home page that the header links to. */
+/** The topics the header links to. Each is a page of its own at `href`, with the fuller
+    version of the section the home page shows under `id`. Header links always go to the page. */
 export const NAV = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Process', href: '/#process' },
+  { label: 'Work', id: 'work', href: '/work/', sub: 'Five areas of work, with examples' },
+  { label: 'Speed', id: 'speed', href: '/speed/', sub: 'How every site stays fast' },
+  { label: 'Process', id: 'process', href: '/process/', sub: 'Four steps from first call to launch' },
+  { label: 'FAQ', id: 'questions', href: '/questions/', sub: 'Answers, grouped by subject' },
 ];
+
+/** The line under each service's name, as on the hero's tabs. */
+export const SERVICE_SUBS = ['Brand, pages, tokens', 'Sites, stores, portals', 'Search, content, email', 'Edge, domains, backups', 'Assistants, with limits'];
 
 /** Pages of their own. */
 export const PAGES = [
-  { label: 'About', href: '/about/' },
-  { label: 'Pricing', href: '/pricing/' },
-  { label: 'Contact', href: '/contact/' },
+  { label: 'About', href: '/about/', sub: 'Who we are and what we hold to' },
+  { label: 'Pricing', href: '/pricing/', sub: 'How projects are priced' },
+  { label: 'Contact', href: '/contact/', sub: 'Write to us' },
 ];
 
 /** Every home-page section, for the footer. */

@@ -1,4 +1,6 @@
 import { component$ } from '@builder.io/qwik';
+import { Wave } from '../wave';
+import { Link } from '@builder.io/qwik-city';
 import { Shapes } from '../shapes';
 import { FacePic } from '../service-cube';
 import { Accordion } from '@qwik-ui/styled';
@@ -97,7 +99,11 @@ const FaqCols = component$<{ group: number }>(({ group }) => {
   );
 });
 
-export const Faq = component$(() => {
+/** `full` is the Questions page, with every group. The home page shows the first three
+    and links to the rest. */
+export const Faq = component$<{ full?: boolean }>(({ full }) => {
+  const shown = full ? GROUPS.length : 3;
+  const total = GROUPS.reduce((n, g) => n + g.cols.flat().length, 0);
   return (
     <section id="questions" class="wd-section border-b">
       <Shapes items={[
@@ -120,22 +126,45 @@ export const Faq = component$(() => {
             <p class="wd-lead">
               Not here? Put it in the project brief and we will answer it with the reply.
             </p>
+              {/* The groups, as a list to jump from. */}
+              <ul class="wd-faqnav">
+                {GROUPS.map((g, gi) => (
+                  <li key={g.name}>
+                    <a href={`${gi < shown ? '' : '/questions/'}#faq-${g.name.toLowerCase()}`} class={`wd-faqnav__a is-g${gi % 4}`}>
+                      <span class="wd-faqnav__n">{String(gi + 1).padStart(2, '0')}</span>
+                      {g.name}
+                      <span class="wd-faqnav__count">{g.cols.flat().length}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <div class="wd-artstack wd-facestack wd-arts--faqt" aria-hidden="true">
                 {[5, 0, 1, 2, 3, 4].map((i, n) => (
                   <FacePic key={i} i={i} class={`wd-art a-${n}`} />
                 ))}
               </div>
+              <Wave k={19} c={1} mode="strip" />
             </div>
           </div>
 
           {/* Every group is on the page, one under another, each with its title. */}
           <div class="wd-faq min-w-0">
-            {GROUPS.map((g, gi) => (
-              <div key={g.name} class="wd-faqgroup">
-                <h3 class="wd-faqgroup__title">{g.name}</h3>
+            {GROUPS.slice(0, shown).map((g, gi) => (
+              <div key={g.name} id={`faq-${g.name.toLowerCase()}`} class={`wd-faqgroup is-g${gi % 4}`}>
+                <div class="wd-faqgroup__head">
+                  <span class="wd-faqgroup__n" aria-hidden="true">{String(gi + 1).padStart(2, '0')}</span>
+                  <h3 class="wd-faqgroup__title">{g.name}</h3>
+                  <Wave k={[2, 8, 10, 7, 3, 0][gi % 6]} c={gi} mode="inline" />
+                  <span class="wd-faqgroup__count">{g.cols.flat().length} questions</span>
+                </div>
                 <FaqCols group={gi} />
               </div>
             ))}
+            {!full && (
+              <Link href="/questions/" class="wd-more wd-more--cell">
+                All {total} questions, in {GROUPS.length} groups <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
         </div>
       </div>

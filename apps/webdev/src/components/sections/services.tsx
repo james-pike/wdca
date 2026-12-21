@@ -1,11 +1,11 @@
 import { component$, useContext, useSignal } from '@builder.io/qwik';
+import { Wave } from '../wave';
 import { Shapes } from '../shapes';
 import { Badge, Tabs, buttonVariants } from '@qwik-ui/styled';
 import { cn } from '@qwik-ui/utils';
 import { ServiceTabContext } from '../service-tab';
 import { FacePic } from '../service-cube';
 import { ThemeCells } from '../theme-tokens';
-import { TopicArt } from '../topic-art';
 
 export const SERVICES = [
   {
@@ -318,8 +318,25 @@ export const ServicePanel = component$<{ active: number }>(({ active }) => {
             <p class="wd-svcpage__body mt-3 text-muted-foreground">{s.body}</p>
           </>
         )}
-        <div class="wd-svcpage__art">
-          <FacePic key={`${active}-${detail ? picked : 'all'}`} i={active} art={detail ? <TopicArt tab={active} n={picked} /> : undefined} />
+        {/* The service's topics, to move between, and where to read more. */}
+        <div class="wd-svcpage__more">
+          <p class="wd-svcpage__morehead">In {s.name === 'AI' ? 'AI' : s.name.toLowerCase()}</p>
+          <ul class="wd-svcpage__index">
+            {s.items.map(([title, text], n) => (
+              <li key={title}>
+                <button type="button" aria-pressed={!!s.details && picked === n} onClick$={() => (pick.value = { tab: active, n })}>
+                  <b>{String(n + 1).padStart(2, '0')}</b>
+                  {title}
+                  <span>{text.split(/[,.]/)[0]}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p class="wd-svcpage__links">
+            <a href="/work/">See what we build →</a>
+            <a href="/process/">How a project runs →</a>
+            <a href="/questions/">Questions →</a>
+          </p>
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-2">
           <a href="#start" class={cn(buttonVariants({ look: 'primary', size: 'md' }), 'px-5')}>
@@ -329,6 +346,8 @@ export const ServicePanel = component$<{ active: number }>(({ active }) => {
             Good for: {s.fits}
           </Badge>
         </div>
+        {/* Whatever room is left under the words. */}
+        <Wave k={12 + active * 2 + (picked % 3)} c={active} mode="rest" />
       </div>
       <ul class={['wd-svcpage__items wd-cells wd-cycle grid sm:grid-cols-2', s.items.length > 4 && 'is-many']}>
         {/* Design: the cells hold the page's own theme string and its settings. */}
@@ -347,8 +366,8 @@ export const ServicePanel = component$<{ active: number }>(({ active }) => {
             }}
           >
             <span class="wd-svcpage__n" aria-hidden="true">{n + 1}</span>
-            {/* A small solid stands in each cell; hovering the cell lights it. */}
-            <Shapes items={[{ k: CELL_SOLIDS[n % CELL_SOLIDS.length], h: 1, s: { left: '1.75rem', top: '1.75rem', width: '7rem' } }]} />
+            {/* A pattern with a wave passing through it fills the cell's upper part. */}
+            <Wave k={n + active * 5} c={n} />
             <h3 class="flex items-center gap-2 font-bold">
               <span class="wd-tick" aria-hidden="true" />
               {title}

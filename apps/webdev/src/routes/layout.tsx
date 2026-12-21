@@ -1,6 +1,6 @@
 import { component$, Slot, useContextProvider, useSignal, useVisibleTask$ } from '@builder.io/qwik';
 import { useLocation } from '@builder.io/qwik-city';
-import { watchLineCaps, watchSpeed } from '../components/fit-lines';
+import { watchHeader, watchLineCaps, watchSpeed, watchWaves } from '../components/fit-lines';
 import { Footer } from '../components/footer';
 import { Header } from '../components/header';
 import { MotionList } from '../components/motion-list';
@@ -18,7 +18,7 @@ export default component$(() => {
   // eslint-disable-next-line qwik/no-use-visible-task
   useVisibleTask$(
     ({ cleanup }) => {
-      const stops = [watchLineCaps(), watchSpeed()];
+      const stops = [watchLineCaps(), watchSpeed(), watchHeader(), watchWaves()];
       cleanup(() => stops.forEach((stop) => stop()));
     },
     { strategy: 'document-ready' },

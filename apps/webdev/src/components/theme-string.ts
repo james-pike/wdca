@@ -28,6 +28,10 @@ const WIRED: SiteField[] = [
   /* Neutral is the site's base, so it needs no token; `base-navy` is this site's original blue-black and is not in the token site's schema. */
   { key: 'baseColor', label: 'Base', group: 'Colour', siteLabel: 'Neutral', options: [['base-navy', 'Navy'], ['base-slate', 'Slate'], ['base-gray', 'Gray'], ['base-zinc', 'Zinc'], ['base-stone', 'Stone']] },
   { key: 'primaryColor', label: 'Primary', group: 'Colour', swatch: true, options: PRIMARIES.map((c) => [`primary-${c}-600`, c]) },
+  /* Picked by hand, these two replace the colours the harmony would give. With either set,
+     the background glows and a few details blend the two or three theme colours. */
+  { key: 'secondaryColor', label: 'Secondary', group: 'Colour', siteLabel: 'Auto', swatch: true, options: PRIMARIES.map((c) => [`secondary-${c}-600`, c]) },
+  { key: 'tertiaryColor', label: 'Tertiary', group: 'Colour', siteLabel: 'Auto', swatch: true, options: PRIMARIES.map((c) => [`tertiary-${c}-600`, c]) },
   { key: 'harmony', label: 'Harmony', group: 'Colour', options: [['harmony-complementary', 'Complementary'], ['harmony-analogous', 'Analogous'], ['harmony-triadic', 'Triadic'], ['harmony-split', 'Split'], ['harmony-tetradic', 'Tetradic'], ['harmony-monochrome', 'Monochrome']] },
   { key: 'ink', label: 'Text contrast', group: 'Colour', options: [['ink-soft', 'Soft'], ['ink-strong', 'Strong']] },
   { key: 'accentStrength', label: 'Accent strength', group: 'Colour', options: [['accent-quiet', 'Quiet'], ['accent-loud', 'Loud']] },
@@ -49,6 +53,7 @@ const WIRED: SiteField[] = [
   { key: 'pageWidth', label: 'Page width', group: 'Shape and space', options: [['width-narrow', 'Narrow'], ['width-wide', 'Wide'], ['width-full', 'Full']] },
   { key: 'surface', label: 'Texture', group: 'Shape and space', options: [['texture-off', 'Plain']] },
   { key: 'motion', label: 'Animation', group: 'Motion', options: [['motion-calm', 'Calm'], ['motion-off', 'Off']] },
+  { key: 'patterns', label: 'Wave patterns', group: 'Motion', options: [['patterns-still', 'Still'], ['patterns-off', 'Off']] },
   { key: 'speed', label: 'Speed', group: 'Motion', options: [['speed-slow', 'Slow'], ['speed-fast', 'Fast']] },
   { key: 'hoverSpeed', label: 'Hover response', group: 'Motion', options: [['hover-instant', 'Instant'], ['hover-slow', 'Slow']] },
   { key: 'scrolling', label: 'Scrolling', group: 'Motion', siteLabel: 'Smooth', options: [['scroll-instant', 'Instant']] },
@@ -61,7 +66,7 @@ const WIRED: SiteField[] = [
 /* The order tokens are written in: the token site's schema order. */
 const SCHEMA_ORDER = ['font', 'baseColor', 'primaryColor', 'borderRadius', 'harmony', 'ink', 'selection', 'density', 'baseSize', 'lineHeight', 'headingWeight', 'headingTracking', 'headingCase', 'headingColor', 'focusStyle', 'scrollbar',
   /* fields this site adds to the token site's schema */
-  'accentStrength', 'bodyTracking', 'textAlign', 'headingFont', 'headingStyle', 'buttonShape', 'pageWidth', 'surface', 'motion', 'speed', 'hoverSpeed', 'scrolling', 'links', 'cursor'];
+  'accentStrength', 'bodyTracking', 'textAlign', 'headingFont', 'headingStyle', 'buttonShape', 'pageWidth', 'surface', 'motion', 'speed', 'hoverSpeed', 'scrolling', 'links', 'cursor', 'secondaryColor', 'tertiaryColor', 'patterns'];
 export const SITE_FIELDS: SiteField[] = WIRED;
 
 /* The setting cells on the Design page, after the one that holds the string itself. */

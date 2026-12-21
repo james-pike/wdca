@@ -82,3 +82,86 @@ export const watchSpeed = (): (() => void) => {
     document.removeEventListener('animationstart', one, true);
   };
 };
+
+/** The header follows the page. It marks the link of the section being read (`is-here`),
+    names that section beside the logo where the links are hidden, fills a thin line along
+    its lower edge as the page is read, and takes `is-scrolled` once the page has left the
+    top. Returns a function that stops it. */
+export function watchHeader(): () => void {
+  const header = document.querySelector<HTMLElement>('.wd-header');
+  if (!header) return () => {};
+  const IDS = ['services', 'work', 'speed', 'process', 'questions', 'start'];
+  let queued = false;
+  const run = () => {
+    queued = false;
+    const y = window.scrollY;
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    header.classList.toggle('is-scrolled', y > 8);
+    header.style.setProperty('--read', room > 0 ? Math.min(1, y / room).toFixed(4) : '0');
+    /* the section under a line a third of the way down the window */
+    const line = header.offsetHeight + window.innerHeight * 0.33;
+    let here = '';
+    for (const id of IDS) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= line) here = id;
+    }
+    let label = '';
+    for (const link of header.querySelectorAll<HTMLElement>('[data-spy]')) {
+      const on = link.dataset.spy === here;
+      link.classList.toggle('is-here', on);
+      if (on && !label) label = link.dataset.spyLabel ?? '';
+    }
+    const now = header.querySelector<HTMLElement>('.wd-headnow');
+    if (now && now.textContent !== label) now.textContent = label;
+  };
+  const queue = () => {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(run);
+    }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  run();
+  return () => {
+    window.removeEventListener('scroll', queue);
+    window.removeEventListener('resize', queue);
+  };
+}
+
+/** Wave patterns rest while they are off screen: each `.wd-wave` gets `is-out` when it
+    leaves the window, and global.css pauses it. Patterns added later (a tab opening, a
+    page change) are picked up as they arrive. Returns a function that stops it. */
+export function watchWaves(): () => void {
+  if (!('IntersectionObserver' in window)) return () => {};
+  const seen = new WeakSet<Element>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) e.target.classList.toggle('is-out', !e.isIntersecting);
+    },
+    { rootMargin: '80px' },
+  );
+  const scan = () => {
+    for (const el of document.querySelectorAll('.wd-wave')) {
+      if (!seen.has(el)) {
+        seen.add(el);
+        io.observe(el);
+      }
+    }
+  };
+  let queued = false;
+  const mo = new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    setTimeout(() => {
+      queued = false;
+      scan();
+    }, 300);
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  scan();
+  return () => {
+    io.disconnect();
+    mo.disconnect();
+  };
+}
